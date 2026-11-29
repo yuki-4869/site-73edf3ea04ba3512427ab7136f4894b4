@@ -83,7 +83,7 @@ StaticRollingHash();
 StaticRollingHash(const string& s);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+文字列 `s` から接頭ハッシュなどを前計算します。文字はバイト単位で扱います。
 
 **計算量**
 
@@ -93,7 +93,7 @@ StaticRollingHash(const string& s);
 StaticRollingHash(const vector<T>& v);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+整数列 `v` から接頭ハッシュなどを前計算します。位置は0始まりです。
 
 **計算量**
 
@@ -587,6 +587,10 @@ Hash after_reverse(int l,int r) const;
 | `Hash::r` | 逆方向の2本のハッシュ |
 | `Hash::pw` | 2本の基数の累乗 |
 | `Hash::len` | 列長 |
+
+### ハッシュの整数型
+
+`StaticRollingHash::u128` は `__uint128_t` で、剰余演算の中間積に使います。`MOD` は $2^{61}-1$ です。公開のハッシュ型と照会方法は上の各関数を参照してください。
 
 ## 使用例
 

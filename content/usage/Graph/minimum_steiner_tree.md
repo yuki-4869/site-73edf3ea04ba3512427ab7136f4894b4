@@ -1,19 +1,35 @@
 # 最小 Steiner 木
 
+非負重みの無向グラフで、指定した全頂点をつなぐ最小コストの木を求めます。木は指定外の頂点を通っても構いません。
+
 ## API
 
-`minimum_steiner_tree(n, edges, terminals)` は `optional<SteinerTreeResult>` を返します。`edges` は `vector<tuple<int,int,long long>>` で、順に無向辺の端点と重みです。`terminals` は指定頂点の `vector<int>` です。頂点・辺 ID は 0 始まりです。
+### minimum_steiner_tree
 
-| メンバ | 内容 |
-| --- | --- |
-| `result->weight` | 最小重みの `long long` |
-| `result->edge_ids` | 採用した入力辺 ID の `vector<int>` |
+```cpp
+std::optional<SteinerTreeResult> minimum_steiner_tree( int n, const std::vector<std::tuple<int,int,long long>>& edges, std::vector<int> terminals);
+```
 
-辺重みは非負。指定頂点は重複除外後で 20 個以下です。0 個・1 個なら重み 0。全てを連結できない場合や最小重みが `LLONG_MAX` 以上の場合は `nullopt` です。`codecf` では `<atcoder/dsu>` を追加します。
+`edges` の要素は `{u,v,w}` で、`terminals` は必ず連結する頂点の列です。指定頂点は重複を取り除きます。0個か1個なら重み0・辺なし。連結不可能、または最小重みが `LLONG_MAX` 以上なら `nullopt` を返します。
 
-## 計算量
+**制約**
 
-指定頂点の集合ごとに、同じ頂点を根とする部分解をマージし、多始点 Dijkstra で根を移動します。指定頂点数を $K$ とすると時間 $O(3^K N+2^K(N+M)\log(N+M+2))$、領域 $O(2^K N+M)$ です。
+- `n >= 0`、辺数は `INT_MAX` 以下。頂点と端点は0始まりで `[0,n)`。
+- 重みは非負、指定頂点は重複除外後20個以下。
+- `codecf` では `<atcoder/dsu>` を追加。
+
+**計算量**　異なる指定頂点数 $K$ として、時間 $O(3^K N+2^K(N+M)\log(N+M+2))$、領域 $O(2^K N+M)$。
+
+### SteinerTreeResult
+
+```cpp
+long long weight = 0;
+std::vector<int> edge_ids;
+```
+
+`weight` が最小総重み、`edge_ids` が採用した辺の0始まりの入力添字列です。
+
+**計算量**　各参照 $O(1)$
 
 ## 使用例
 

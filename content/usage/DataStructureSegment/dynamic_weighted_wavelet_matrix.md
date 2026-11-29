@@ -75,7 +75,7 @@ DynamicWeightedWaveletMatrix();
 DynamicWeightedWaveletMatrix( const vector<Key>& key, const vector<Val>& val, vector<Key> universe );
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`key[i]` と `val[i]` を同じ位置に対応させて構築します。`universe` に初期キーと将来設定するすべてのキーを含めます。
 
 **計算量**
 
@@ -85,7 +85,7 @@ DynamicWeightedWaveletMatrix( const vector<Key>& key, const vector<Val>& val, ve
 DynamicWeightedWaveletMatrix(const vector<Key>& a, vector<Key> universe) requires same_as<Key, Val>;
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`a[i]` を位置 `i` のキーと値の両方に使います。将来設定するキーも `universe` に含めます。`Key` と `Val` が同じ型のときに使用できます。
 
 **計算量**
 

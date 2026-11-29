@@ -97,6 +97,10 @@ ll centroid_one(const G& g,const vl& w);
 | `max_component[v]` | v削除後の最大成分値 |
 | `balance` | max_componentの最小値 |
 
+### 入力となる隣接要素と集計の仕組み
+
+隣接要素は整数の頂点番号または `pair<頂点番号,辺データ>` です。`centroid_to(v)` は整数をそのまま返し、`centroid_to(edge)` は組の第1要素を `ll` で返します。どちらも $O(1)$ です。`centroid_info_impl(g,w)` は頂点重み `w` を共通に処理する関数で、通常は同じ結果を `centroid_info(g,w)` で取得します。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

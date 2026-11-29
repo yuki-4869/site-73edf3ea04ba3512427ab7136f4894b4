@@ -1,14 +1,24 @@
 # 静的区間の異なる値の個数
 
+更新のない配列で、各区間に現れる値の種類数を一括で求めます。
+
 ## API
 
-`static_range_count_distinct(values, queries)` は、`vector<T>` と、`vector<pair<int,int>>` のクエリ列を受け取り、入力順の答えを `vector<int>` で返します。
+### static_range_count_distinct
 
-クエリ `{l,r}` は 0 始まりの半開区間です。空区間の答えは 0。比較と等値判定が整合する型 `T` を使います。静的な配列と全クエリを一度に渡すオフライン処理です。`codecf` では `<atcoder/fenwicktree>` を追加します。
+```cpp
+template<class T> std::vector<int> static_range_count_distinct(const std::vector<T>& values, const std::vector<std::pair<int,int>>& queries);
+```
 
-## 計算量
+`queries[k]={l,r}` に対し、`values[l] ... values[r-1]` に現れる異なる値の個数を `result[k]` に格納します。空区間なら0です。右端の昇順に走査し、値ごとの最終出現位置を Fenwick 木で数えます。
 
-右端を昇順に進め、各値の最新位置にだけ 1 を置いた Fenwick 木の区間和を取ります。時間 $O((N+Q)\log(N+2))$、領域 $O(N+Q)$ です。
+**制約**
+
+- 全クエリは0始まりの半開区間で `0 <= l <= r <= values.size()`。
+- `values.size() < INT_MAX`、`queries.size() <= INT_MAX`。値型の順序と等値判定は整合すること。
+- `codecf` では `<atcoder/fenwicktree>` を追加。
+
+**計算量**　時間 $O((N+Q)\log(N+2))$、領域 $O(N+Q)$。
 
 ## 使用例
 

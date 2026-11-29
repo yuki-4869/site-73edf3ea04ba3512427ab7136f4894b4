@@ -1,5 +1,18 @@
 # C++23での確認結果
 
+## 全ページの説明見直し（2026-11-29）
+
+公開コード [7bf3da2](https://github.com/yuki-4869/Algorithm/tree/7bf3da296e2f89ab1585bf9029f782e6ee8fcc37) のC++141本と素数表1件を、それぞれのページに対応付けて確認しました。C++23で掲載例141件、基本テンプレートと組み合わせた使用例415件をそれぞれコンパイル・実行し、計556件が成功しました。サイトの生成時には内部リンクと配布コードのハッシュも照合します。
+
+```sh
+python3 tests/check-library.py --source source --acl ac-library --output /tmp/algorithm-checks
+SOURCE_DIR=source npm run build
+npm run check
+SOURCE_DIR=source npm test
+```
+
+以下の表と計測値は、それぞれの改訂当時の記録です。
+
 ## 重複を除いた上位・下位2つ（2026-11-14）
 
 [Seg](DataStructureSegment/segtree_wrappers.md) にSegMaxSecond・SegMinSecond、[LazySeg](DataStructureSegment/lazy_segtree_wrappers.md) に区間加算版・区間代入版の計4型を追加しました。
@@ -187,7 +200,7 @@ python3 tests/check_examples.py \
   --acl /path/to/ac-library --output /tmp/segment_wrappers_examples
 ```
 
-## 結果
+## 初回整理時の結果
 
 | 確認内容 | 結果 |
 | --- | --- |
@@ -219,7 +232,7 @@ python3 tests/check_examples.py \
 コンパイルログと結果のJSONは指定した出力先に保存します。
 スクリプトの終了コード0は選択した掲載例（指定なしなら65件）とRangeSet・座標圧縮・遅延セグ木・Beats拡張の回帰ケースの成功を表します。元コードのエラーと個別の不具合確認はJSONの `raw` と `targeted` を参照してください。
 
-## 元ファイルのままではコンパイルできなかったもの
+## 初回整理時の旧ソースでコンパイルできなかったもの
 
 | 対象 | 原因 | 掲載例で行った対処 |
 | --- | --- | --- |
@@ -228,7 +241,7 @@ python3 tests/check_examples.py \
 | [全方位木DP](Tree/rerooting.md) | 未記入のDP identity()がreturn;のまま | 汎用クラスだけを使用するか、問題固有のDP例を完成 |
 | [動的連結性（オフライン）](Graph/offline_dynamic_connectivity.md) | 基本テンプレートのpマクロとp(n)が衝突 | 定義の前で#undef pを行う、またはマクロ名を変更 |
 
-`rerooting.cpp` の問題固有の型・演算は記入用の例です。汎用の `Rerooting` 本体を使う掲載例は成功しています。
+現在の公開コードでは上記の4本を実際の掲載例と基本テンプレートで確認しています。
 
 ## 旧版の再現結果と改訂後の状態
 

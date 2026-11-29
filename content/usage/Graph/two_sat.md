@@ -1,22 +1,75 @@
 # 2-SAT
 
+真偽変数で表した節をすべて満たす割り当てを求めます。ここで `(i,f)` はリテラル $x_i=f$ を表し、`f=false` なら否定です。ACLと同じ引数順で `add_clause` を呼べます。
+
 ## API
 
-`TwoSAT sat(n);` で0始まりの変数を `n` 個作ります。`(i,f)` は $x_i=f$ を表すリテラルです。追加した節はすべて同時に満たす必要があります。
+### コンストラクタ
 
-| 操作 | 返り値と内容 |
-| --- | --- |
-| `sat.add_clause(i,f,j,g)` | `void`。$(x_i=f)\lor(x_j=g)$ を追加 |
-| `sat.implies(i,f,j,g)` | `void`。$x_i=f$ なら $x_j=g$ を追加 |
-| `sat.force(i,f)` | `void`。$x_i=f$ を追加 |
-| `sat.satisfiable()` | `bool`。充足可能か |
-| `sat.answer()` | `vector<bool>`。割り当てを1つ取得 |
+```cpp
+explicit TwoSAT(int n);
+```
 
-`answer()` は最後の節の追加以降に `satisfiable()` が `true` を返した後に使います。変数数・節数はそれぞれ `INT_MAX/2` 以下です。
+0始まりで `n` 個の変数を作ります。変数0個・節0個でも充足可能です。
 
-## 計算量
+**制約**
 
-含意グラフの強連結成分を反復 DFS で求めます。変数数 $N$、節数 $M$ として、構築と解のコピーは $O(N)$、節の追加は償却 $O(1)$、充足判定と全体の領域は $O(N+M)$ です。
+- `0 <= n <= INT_MAX/2`
+
+**計算量**　時間・領域 $O(N+1)$
+
+### add_clause
+
+```cpp
+void add_clause(int i,bool f,int j,bool g);
+```
+
+$(x_i=f)\lor(x_j=g)$ を1節として追加します。
+
+**制約**
+
+- `0 <= i,j < n`。全操作で追加した節数は `INT_MAX/2` 以下。
+
+**計算量**　償却 $O(1)$
+
+### implies / force
+
+```cpp
+void implies(int i,bool f,int j,bool g);
+void force(int i,bool f);
+```
+
+`implies` は「$x_i=f$ なら $x_j=g$」を1節として追加します。`force` は $x_i=f$ を必須にする1節を追加します。
+
+**制約**
+
+- 指定する変数は `[0,n)`。
+
+**計算量**　各償却 $O(1)$
+
+### satisfiable
+
+```cpp
+bool satisfiable();
+```
+
+全節を同時に満たせるなら `true` を返し、割り当てを記録します。含意グラフを反復 DFS で探索します。
+
+**計算量**　変数数 $N$、節数 $M$ として時間・領域 $O(N+M)$。
+
+### answer
+
+```cpp
+vector<bool> answer()const;
+```
+
+最後の充足判定で得た割り当てを返します。`answer()[i]` が $x_i$ の値です。
+
+**制約**
+
+- 最後に節を追加した後の `satisfiable()` が `true` であること。
+
+**計算量**　$O(N)$
 
 ## 使用例
 

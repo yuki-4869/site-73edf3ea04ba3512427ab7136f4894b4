@@ -2,6 +2,10 @@
 
 [使い方の目次](index.md)
 
+## 詳細ページの読み方
+
+操作名の下のC++宣言には、引数の型・既定値・オーバーロードを記載します。続く説明で何を返すか、区間の開閉、構築や更新の順序を確認できます。計算量はその操作を1回呼んだときの値で、前計算・償却がある場合は個別に示します。型や演算の定義例はACLの [segtree](https://atcoder.github.io/ac-library/production/document_ja/segtree.html) と [lazy_segtree](https://atcoder.github.io/ac-library/production/document_ja/lazysegtree.html) も参照できます。
+
 ## コードの置き方
 
 このリポジトリは貼り付け用スニペット集です。基本テンプレートの型エイリアス・マクロを先に定義し、必要なクラス・関数をグローバルに、呼び出し例をmain等の関数内に置きます。
@@ -78,7 +82,7 @@ Nは要素・頂点数、Mは辺数、sigmaは異なる値数など、各ペー�
 
 | 使用するライブラリ | codecfへの追加 |
 | --- | --- |
-| マンハッタン最小全域木 | `#include <atcoder/dsu>` |
+| Kruskal法・マンハッタン最小全域木 | `#include <atcoder/dsu>` |
 | 極大周期区間の列挙・接尾辞配列とLCP | `#include <atcoder/string>` |
 | 静的区間の異なる値の個数・静的区間転倒数・長方形加算と点取得 | `#include <atcoder/fenwicktree>` |
 | 最小 Steiner 木 | `#include <atcoder/dsu>` |

@@ -136,6 +136,13 @@ void lct.apply(ll u,ll v,const F& f);
 遅延タグを残した状態でlink/cut・根指定LCA・kth・set・境界探索を使えます。
 setは、それまでの遅延更新を反映したうえで指定頂点だけを置き換えます。
 
+### 設定済みの型・写像
+
+- `lct_lazy::Sum` は `sum,len` を持ち、`op(a,b)` がそれぞれを加算、`e()` が `{0,0}` を返します。`add(f,x)` は `sum` に `f*len` を加えます。`compose_add(f,g)` は加算タグの和、`zero()` は恒等のタグ0です。
+- `minimum(a,b)` / `infinity()` は最小と単位元 `LLONG_MAX` です。`assign(f,x)` は `optional<ll>` のタグが値を持つときだけ代入します。`compose_assign(f,g)` は後から適用する `f` を優先し、`no_assign()` が恒等の `nullopt` です。
+
+各演算は $O(1)$ です。実運用では上記を設定済みの `LCTAddSum`、`LCTAssignMin` を使えます。
+
 ## 使用例
 
 ```cpp

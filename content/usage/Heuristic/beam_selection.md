@@ -1,23 +1,74 @@
 # ビーム探索の候補選択
 
-各層で候補を集め、評価の高い順にビーム幅まで返します。候補に保存するのは親の位置・操作・評価値・キーです。採用候補だけに操作を適用し、次の状態を生成できます。
+各層の候補からスコアの高い順にビーム幅まで取り出します。候補には親状態の位置と操作だけを保存し、採用した候補にだけ状態遷移を適用できます。以下、保持候補数を $U$、取り出す件数を $K=\min(\text{width},U)$ とします。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::BeamSelection<Move,Score>(width,deduplicate=false)` | 空の層を作成。 `Score` の既定値は `long long` | O(1) |
-| `beam.reserve(candidate_count)` | 候補領域を予約 | 期待O(1 + candidate_count + U) |
-| `beam.push(parent,move,score,key=0)` | 0-indexedの親番号と操作を登録。幅0なら追加しない | 償却期待O(1) |
-| `beam.take()` | `vector<Candidate>` をスコア降順で返す。同時に層を空にする | 期待O(1 + U + K log K) |
-| `beam.take_into(out)` | 同じ上位候補で `vector<Candidate>& out` を上書きし、層を空にする | 期待O(1 + U + K log K + 旧out.size()) |
-| `beam.clear()` | 現在の層を空にする | 通常O(1 + U) |
+### コンストラクタ
 
-`Candidate` の公開メンバーは `parent`、`move`、`score`、`key` です。Uは保持中の候補数、Kは `min(width,U)` です。計算量では操作型とスコア型の操作をO(1)とします。浮動小数のスコアにNaNを渡さないでください。
+```cpp
+explicit BeamSelection(std::size_t width, bool deduplicate = false);
+```
 
-重複排除には連続領域のハッシュ表を使い、層ごとに世代番号を更新して表を再利用します。世代番号が64 bitで一周するときだけ表全体を初期化します。候補・選択用の添字・ハッシュ表の領域は `clear()` や `take()` 後も再利用します。反復時は `take_into(out)` で出力領域も再利用できます。
+型は `ahc::BeamSelection<Move,Score>`（`Score=long long`）。`width` は一層に採用する最大件数、`deduplicate` はキーの重複排除の有無です。幅0では候補を受け付けません。
 
-重複排除を有効にした場合、同じ64 bitキーのうち最高スコアの候補だけを保持します。同キー・同点では先着、異なるキーで同点なら各キーの初回登録順です。キーを省略すると0になるため、重複排除を使う層では [Zobristハッシュ](zobrist_hash.md) または状態を一意に表すキーを渡してください。ハッシュを使う場合は衝突の可能性があります。
+**計算量**　$O(1)$
+
+### Candidate
+
+```cpp
+std::size_t parent;
+Move move;
+Score score;
+std::uint64_t key;
+```
+
+`parent` は前層の親の添字、`move` は遷移操作、`score` は評価値、`key` は重複判定用の64ビット値です。親の添字が指す状態は利用側で管理します。
+
+### reserve
+
+```cpp
+void reserve(std::size_t candidate_count);
+```
+
+候補、選択用の添字、重複排除用テーブルに指定件数分の容量を確保します。
+
+**計算量**　期待 $O(1+\text{candidate\_count}+U)$
+
+### push
+
+```cpp
+void push(std::size_t parent, Move move, Score score, std::uint64_t key = 0);
+```
+
+候補を追加します。重複排除時は同一キーの最高スコアだけを保存し、同一キー・同点なら先着を残します。キーを省略すると0です。[Zobristハッシュ](zobrist_hash.md)を使うときは衝突の可能性があります。
+
+**制約**
+
+- スコアには比較可能な値を渡す。浮動小数点の NaN は不可。
+
+**計算量**　償却期待 $O(1)$
+
+### take / take_into
+
+```cpp
+std::vector<Candidate> take();
+void take_into(std::vector<Candidate>& result);
+```
+
+上位候補をスコア降順で返し、現在の層を空にします。同点の別候補は初回登録順です。`take_into(out)` は既存の `out` を上書きして容量を再利用できます。
+
+**計算量**　期待 $O(1+U+K\log(K+1))$。`take_into` は上書き前の `out` の破棄分も加わります。
+
+### clear
+
+```cpp
+void clear();
+```
+
+現在の候補を破棄し、領域を次の層で再利用します。
+
+**計算量**　通常 $O(1+U)$。64ビットの世代番号が一周したときは表全体の初期化が加わります。
 
 ## 使用例
 

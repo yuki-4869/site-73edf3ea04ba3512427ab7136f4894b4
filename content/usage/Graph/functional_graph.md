@@ -36,7 +36,7 @@ struct FunctionalGraph;
 
 ## この実装の注意点
 
-末尾コメントは実装済みのAPIと一致するように整理済みです。サイクル情報をO(N)で前計算し、k回遷移には別ファイルのBinaryLiftingを使用します。
+閉路情報の前計算は $O(N)$ です。任意回数の遷移後の頂点を求めるには [Binary Lifting](binary_lifting.md) を使います。
 
 <a id="api-1"></a>
 
@@ -46,7 +46,7 @@ struct FunctionalGraph;
 FunctionalGraph(const vl& _to);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`_to[v]` を頂点 `v` の次の頂点とし、閉路と各頂点からの距離を前計算します。
 
 **計算量**
 
@@ -161,6 +161,10 @@ ll get_cycle_pos(ll v);
 | `dist[v]` | サイクルまでの距離 |
 | `root_cycle[v]` | 入口の頂点 |
 | `root_pos[v]` | 入口のサイクル内位置 |
+| `n` | 頂点数 |
+| `indeg[v]` | 閉路外の頂点を除去した後の入次数。閉路上なら1、閉路外なら0 |
+| `cycle_pos[v]` | 頂点 `v` 自身の閉路内位置。閉路外なら `-1` |
+| `rev[v]` | `to[u] == v` を満たす入力上の頂点 `u` の列 |
 
 ## 使用例
 

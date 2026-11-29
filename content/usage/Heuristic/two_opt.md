@@ -1,17 +1,61 @@
 # 最近傍法・巡回路2-opt
 
-最近傍法で初期巡回路を作り、区間反転で改善します。対称コストなら区間内の辺は反転前後で費用が同じなので、区間の両端につながる2辺だけで反転の差分を計算できます。
+閉じた巡回路のコスト評価と2-optです。巡回路には頂点IDを並べ、先頭を末尾に重ねず、末尾から先頭への辺も含めます。差分を使うので符号付きのコスト型を選び、加減算が型の範囲に収まるようにします。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::nearest_neighbor_tour(n,start,distance)` | `0..n-1` を巡回する `vector<int>`。同距離では小さい頂点を選ぶ | O(N²) |
-| `ahc::cycle_cost(tour,distance)` | 最後から先頭に戻る辺も含めた費用。0～1頂点は0 | O(N) |
-| `ahc::two_opt_delta(tour,l,r,distance)` | `[l,r)` 反転の「変更後 − 変更前」を返す | O(1) |
-| `ahc::two_opt_first_improvement(tour,distance,epsilon=0)` | 先頭を固定し、費用が `epsilon` より大きく減る反転を最初に見つけて適用。改善したら `true` | 最悪O(N²) |
+### nearest_neighbor_tour
 
-巡回路の末尾に始点を重複させません。反転操作は対称コスト専用で、 `0 <= l <= r <= N` の半開区間です。 `distance(u,v)` は同じ頂点対に対して一定の値を返し、ここではO(1)とします。中間和と差分に足りる符号付き型で返します。浮動小数の値は有限とし、 `epsilon` は非負です。N=0の最近傍法では `start=0` を渡します。反転を自分で適用する場合はO(r-l)です。改善手の探索中は左端側の既存辺の費用を再利用します。
+```cpp
+template<class Distance> std::vector<int> nearest_neighbor_tour(int n, int start, Distance&& distance);
+```
+
+`start` を先頭に、現在位置から未訪問の頂点で距離が最小のものを選び続けて初期巡回を作ります。同距離なら頂点番号が小さい方を先に選びます。
+
+**制約**
+
+- `n > 0` なら `0 <= start < n`。空の巡回は `n=0,start=0`。
+
+**計算量**　時間 $O(N^2+1)$、領域 $O(N+1)$
+
+### cycle_cost
+
+```cpp
+template<class Distance> auto cycle_cost(std::span<const int> tour, Distance&& distance);
+```
+
+閉路の全辺のコストの和を返します。巡回路の長さが0または1なら0です。
+
+**計算量**　$O(N+1)$
+
+### two_opt_delta
+
+```cpp
+template<class Distance> auto two_opt_delta(std::span<const int> tour, std::size_t left, std::size_t right, Distance&& distance);
+```
+
+半開区間 `[left,right)` を反転したときのコスト差（反転後−反転前）を返します。長さ1以下または全体の反転では0です。
+
+**制約**
+
+- 対称距離 `distance(u,v)==distance(v,u)`。
+- `0 <= left <= right <= tour.size()`
+
+**計算量**　$O(1)$
+
+### two_opt_first_improvement
+
+```cpp
+template<class Distance> bool two_opt_first_improvement( std::span<int> tour, Distance&& distance, std::remove_cvref_t<std::invoke_result_t<Distance&, int, int>> epsilon = 0 );
+```
+
+コストが `epsilon` を超えて減る反転を探索し、先頭の頂点を固定し、最初に見つかった1手だけを反映して `true` を返します。なければ `false` です。
+
+**制約**
+
+- 対称距離を使用し、`epsilon >= 0`。
+
+**計算量**　距離評価を定数時間として最悪 $O(N^2+1)$。
 
 ## 使用例
 

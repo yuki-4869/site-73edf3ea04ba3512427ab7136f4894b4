@@ -30,7 +30,7 @@ struct DSUonTree;
 DSUonTree(vector<vector<ll>> g,ll root=0);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+無向木 `g` を `root` で根付け、Euler 順・部分木サイズ・heavy child を前計算します。
 
 **計算量**
 
@@ -56,6 +56,10 @@ void run(Add add,Del del,Ans answer,ll root=0);
 | `euler[i]` | Euler順の頂点 |
 | `heavy[v]` | 最も大きい子部分木の根 |
 | `sz[v]` | 部分木頂点数 |
+
+### 探索時の表
+
+`g,n` は入力の木と頂点数、`timer` は Euler 順で登録した頂点数です。`dfs1(v,p)` が構築中に重い子と区間を計算し、`dfs2(v,p,keep,add,del,answer)` が `run` の処理を再帰で進めます。`keep` はサブツリーの状態を親へ残す指定です。通常はコンストラクタと `run` で初期化・実行します。
 
 ## 使用例
 

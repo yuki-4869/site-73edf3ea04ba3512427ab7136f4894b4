@@ -29,7 +29,7 @@ struct LiChaoTree;
 LiChaoTree();
 ```
 
-空の状態で構築します。
+座標範囲を持たない既定状態を作ります。挿入や照会に使うときは座標範囲を指定して構築します。
 
 **計算量**
 
@@ -39,7 +39,7 @@ LiChaoTree();
 LiChaoTree(T x_left, T x_right);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+整数座標の閉区間 `[x_left,x_right]` に、直線を1本も登録していない木を作ります。`x_left <= x_right` が必要です。
 
 **計算量**
 
@@ -86,6 +86,12 @@ T query(T x) const;
 **計算量**
 
 - O(log C)。
+
+## Line / identity
+
+`Line(a,b)` は $y=ax+b$ を表し、`line.get(x)` は `T` で値を返します。積と和が `T` に収まる整数を渡してください。`tree.identity()` は該当する直線がない場合の値で、最小値を求める型では `numeric_limits<T>::max()`、最大値を求める型では `numeric_limits<T>::lowest()` です。いずれも $O(1)$ です。
+
+`x_left,x_right` は座標範囲、`root` は根番号、`nodes` は直線と子へのリンクを持つ内部ノードの列です。直線の登録・問い合わせには下記の例のように `add_line`、`add_segment`、`query` を使います。
 
 ## 使用例
 

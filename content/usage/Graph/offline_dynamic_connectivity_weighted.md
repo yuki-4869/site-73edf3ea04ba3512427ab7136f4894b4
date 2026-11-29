@@ -47,7 +47,7 @@ struct OfflineDynamicConnectivity;
 UnionFindUndo(int sz, const vector<long long>& initial_ws);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`sz` 個の孤立頂点を作り、それぞれの頂点重みと成分和を `initial_ws[i]` で初期化します。初期重みの長さは `sz` です。
 
 **計算量**
 
@@ -57,7 +57,7 @@ UnionFindUndo(int sz, const vector<long long>& initial_ws);
 OfflineDynamicConnectivity(int V, int Q, const vector<long long>& initial_ws);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`V` 頂点、時刻 `[0,Q)` の空グラフを作り、各頂点の重みを `initial_ws[i]` で初期化します。初期重みの長さは `V` です。
 
 **計算量**
 
@@ -224,6 +224,12 @@ void run(const function<void(int)> &f, int k = 0, int l = 0, int r = -1);
 **計算量**
 
 - O((V+Q+I log Q) log V + コールバックの総時間)。
+
+## 登録情報・履歴
+
+`dc.uf` は走査中の `UnionFindUndo` です。コールバック内では `dc.uf.find(v)` と `dc.uf.component_sum(v)` を呼べます。独立に `UnionFindUndo` を使う場合は、直前の操作の種類に応じて `undo()` または `undo_change_weight()` を逆順に呼びます。同じ成分の `unite` も履歴を1操作分積みます。
+
+`data` は親または根に負の成分サイズを持つ表、`ws` は各頂点の現在の重み、`sum` は根ごとの成分和です。`history`、`history_sum`、`history_ws` は巻き戻し用の記録です。`edge` は端点対、`segsz` は時間セグメント木の葉数、`seg` と `seg_ws` は辺と重みの有効期間の格納先です。`pend`、`cnt`、`appear`、`cur_ws`、`ws_appear` は登録途中の区間・重複数・開始時刻の管理に使います。通常の登録には `insert`、`erase`、`update_weight` を使い、`add`、`add_ws` は実装中で時間セグメント木に区間を格納します。
 
 ## 使用例
 

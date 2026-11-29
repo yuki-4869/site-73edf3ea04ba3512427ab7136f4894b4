@@ -1,19 +1,68 @@
 # ビーム探索の経路復元
 
-[ビーム探索の候補選択](beam_selection.md) で採用した候補の親と操作を残し、最終ノードから操作列を復元します。各層の候補の `parent` は前層内の添字なので、 `previous_ids[candidate.parent]` で履歴ノードへ変換してから保存します。
+各状態に親IDと操作を保存し、選んだ状態の操作列を復元します。[候補選択](beam_selection.md) と組み合わせる場合、候補の親は前層内の添字なので `previous_ids[candidate.parent]` から履歴IDを求めます。状態本体を保存せずに、複数の枝が同じ親の履歴を共有できます。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::BeamTrace<Move> trace` | 根だけを持つ空の履歴 | O(1) |
-| `trace.root()`, `trace.size()` | 根のIDは0、要素数は根を除く | O(1) |
-| `trace.reserve(count)` | 操作ノードの領域を予約 | 最悪O(size) |
-| `trace.append(parent,move)` | 操作を記録し、新ノードの `NodeId` を返す | 償却O(1) |
-| `trace.path(id)` | 根からノードまでの `vector<Move>` | O(1+経路長) |
-| `trace.clear()` | 根以外を破棄 | O(size) |
+### 構築・ID
 
-`NodeId` は `size_t` です。親は根またはすでに登録したノードを指定します。 `path()` で操作を復元するには、コピー可能な `Move` が必要です。操作がO(1)サイズなら、領域は同時に保持した候補の最大件数に比例します。
+```cpp
+using NodeId = std::size_t;
+static constexpr NodeId root();
+std::size_t size() const;
+```
+
+`ahc::BeamTrace<Move> trace;` で空の履歴を作ります。根IDは0。追加したノードは1から連番で、`size()` に根は含まれません。
+
+**計算量**　いずれも $O(1)$
+
+### reserve
+
+```cpp
+void reserve(std::size_t count);
+```
+
+根を除くノード数 `count` に備えて領域を予約します。
+
+**計算量**　再確保のとき $O(\text{size})$
+
+### append
+
+```cpp
+NodeId append(NodeId parent, Move move);
+```
+
+`parent` から `move` で進んだ状態を登録し、新しいIDを返します。
+
+**制約**
+
+- 親IDは根または同じ履歴の登録済みノード。
+
+**計算量**　償却 $O(1)$
+
+### path
+
+```cpp
+std::vector<Move> path(NodeId node) const;
+```
+
+根から `node` までの操作を実行順にコピーして返します。根の経路は空です。操作型 `Move` をコピーできる必要があります。
+
+**制約**
+
+- 取得対象は根または同じ履歴の登録済みノード。
+
+**計算量**　経路長を $L$ として $O(L+1)$
+
+### clear
+
+```cpp
+void clear();
+```
+
+根を除く全ノードを破棄します。以前のIDは以降の経路復元に使えません。
+
+**計算量**　$O(\text{size})$
 
 ## 使用例
 

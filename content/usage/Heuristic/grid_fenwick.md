@@ -1,19 +1,76 @@
 # 2次元Fenwick木
 
-グリッドに1点加算しながら、長方形の和を何度も取得します。加減算できる型であれば、整数・modintなどを使えます。
+2次元の点加算と長方形和を扱います。座標は0始まりの行・列で、和を取る範囲は半開です。型 `T` は零元、加減算を持ち、途中の和が表現できるものを選びます。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::GridFenwick<T>(H,W)` | すべて0で構築 | O(1+HW) |
-| `ahc::GridFenwick(initial)` | 長方形の `vector<vector<T>>` から構築 | O(1+H+HW) |
-| `fw.height()`, `fw.width()` | 高さと幅 | O(1) |
-| `fw.add(r,c,delta)` | 1点加算 | O(log(H+1)log(W+1)) |
-| `fw.prefix_sum(r,c)` | `[0,r) × [0,c)` の和 | O(1+log(H+1)log(W+1)) |
-| `fw.sum(top,left,bottom,right)` | `[top,bottom) × [left,right)` の和 | O(1+log(H+1)log(W+1)) |
+### コンストラクタ
 
-座標は0-indexedで、和を取る長方形は半開区間です。空の長方形の和は0です。初期配列が空のときは0×0として構築します。型Tには0と加減算が必要で、中間値もTに収めます。領域はO(1+HW)です。
+```cpp
+GridFenwick(int height, int width);
+explicit GridFenwick(const std::vector<std::vector<T>>& initial);
+```
+
+`(height,width)` は全て `T{}`、`(initial)` は渡した2次元配列の値で初期化します。
+
+**制約**
+
+- 縦横は非負。配列は全行が同じ長さで、空配列なら縦幅・横幅とも0。
+
+**計算量**　初期値なし $O(1+HW)$。配列からは $O(1+H+HW)$。領域 $O(1+HW)$。
+
+### height / width
+
+```cpp
+int height() const;
+int width() const;
+```
+
+行数・列数を返します。
+
+**計算量**　$O(1)$
+
+### add
+
+```cpp
+void add(int r, int c, T delta);
+```
+
+`(r,c)` の値に `delta` を加えます。
+
+**制約**
+
+- `0 <= r < H`、`0 <= c < W`
+
+**計算量**　$O(\log(H+1)\log(W+1))$
+
+### prefix_sum
+
+```cpp
+T prefix_sum(int r, int c) const;
+```
+
+$[0,r)\times[0,c)$ の和を返します。空範囲の和は `T{}` です。
+
+**制約**
+
+- `0 <= r <= H`、`0 <= c <= W`
+
+**計算量**　$O(1+\log(H+1)\log(W+1))$
+
+### sum
+
+```cpp
+T sum(int top, int left, int bottom, int right) const;
+```
+
+$[\text{top},\text{bottom})\times[\text{left},\text{right})$ の長方形和を返します。空範囲も指定できます。
+
+**制約**
+
+- `0 <= top <= bottom <= H`、`0 <= left <= right <= W`
+
+**計算量**　$O(1+\log(H+1)\log(W+1))$
 
 ## 使用例
 

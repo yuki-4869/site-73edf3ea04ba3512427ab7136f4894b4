@@ -46,7 +46,7 @@ struct AhoCorasick;
 AhoCorasick();
 ```
 
-空の状態で構築します。
+パターンを持たないトライを作ります。根のノード番号は0で、作成直後の `size()` は1です。
 
 **計算量**
 
@@ -60,7 +60,7 @@ AhoCorasick();
 int char_id(char c) const;
 ```
 
-文字cを0..SIGMA-1に変換します。
+文字 `c` を `c - BASE` に対応する0始まりの文字番号として返します。`BASE` から連続する `SIGMA` 文字を登録・走査に使います。既定は英小文字です。
 
 **計算量**
 
@@ -88,7 +88,7 @@ int add(const string& s);
 void build();
 ```
 
-failure link と遷移を構築
+failure link と全ての文字の遷移を構築します。全パターンを追加した後に1回呼びます。呼び出し後、`transition` と各種照合を使えます。
 
 **計算量**
 
@@ -102,7 +102,7 @@ failure link と遷移を構築
 int transition(int state, char c) const;
 ```
 
-文字 c を1文字読んだ後の状態
+状態 `state` で文字 `c` を1文字読んだ後のノード番号を返します。走査は状態0から開始します。`build()` 後に `[0,size())` の状態とアルファベット内の文字を渡します。
 
 **計算量**
 
@@ -116,11 +116,11 @@ int transition(int state, char c) const;
 long long count_all(const string& s) const;
 ```
 
-text 中の全パターンの出現数の合計 重複パターンも別々に数える オーバーラップする出現も数える
+テキスト `s` に出現した全登録パターンの回数を合計します。重複登録は各IDで数え、出現区間が重なっていても数えます。`build()` 後にアルファベット内の文字だけを含む `s` を渡します。
 
 **計算量**
 
-- O(|text|)。
+- テキスト長を $L$ として $O(L)$。
 
 <a id="api-7"></a>
 
@@ -130,7 +130,7 @@ text 中の全パターンの出現数の合計 重複パターンも別々に�
 vector<long long> count_each( const string& s ) const;
 ```
 
-各登録パターンの出現回数を登録ID順のvector<long long>で返します。重複登録も別々のIDで返します。
+各登録パターンの出現回数を登録ID順のvector<long long>で返します。重複登録も別々のIDで返します。`build()` 後にアルファベット内の文字だけを含む `s` を渡します。
 
 **計算量**
 
@@ -144,7 +144,7 @@ vector<long long> count_each( const string& s ) const;
 bool contains(const string& s) const;
 ```
 
-登録パターンの少なくとも1つがtextに出現するかを返します。
+登録パターンの少なくとも1つがテキスト `s` に出現するかを返します。`build()` 後に使い、空のテキストでは `false` です。
 
 **計算量**
 
@@ -191,9 +191,10 @@ int pattern_count() const;
 | `ac.nodes[v].fail` | ノード `v` の failure link の行き先 | `build()` 後 |
 | `ac.nodes[v].terminal_count` | ノード `v` を終端とする登録パターンの個数 | 登録時から |
 | `ac.nodes[v].match_count` | ノード `v` にいるとき、末尾に一致する登録パターンの個数 | `build()` 後 |
+| `ac.built` | `build()` を実行済みなら `true` | 構築直後から |
 | `ac.nodes[v].next[k]` | 文字番号 `k` を読んだ後の遷移先。`k` は `ac.char_id(c)` で求める | `build()` 後 |
 
-添字による参照はいずれも `O(1)` です。`terminal_node` の長さは `ac.pattern_count()`、`build()` 後の `bfs_order` の長さは `ac.size()` です。重複登録では ID ごとに `terminal_node` の要素があり、ノード番号は同じになります。
+各要素の型は `AhoCorasick<...>::Node` です。既定構築した `Node{}` は `fail=0`、両カウンタ0、全 `next` が `-1` です。`build()` 前の `next[k]` はトライの直接の子（存在しなければ `-1`）です。DP などからはこれらのメンバを読み取って利用します。添字による参照はいずれも `O(1)` です。`terminal_node` の長さは `ac.pattern_count()`、`build()` 後の `bfs_order` の長さは `ac.size()` です。重複登録では ID ごとに `terminal_node` の要素があり、ノード番号は同じになります。
 
 ## 使用例
 

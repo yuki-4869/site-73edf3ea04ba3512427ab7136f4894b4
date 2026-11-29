@@ -1,26 +1,80 @@
 # 焼き鈍し法・山登り法
 
-スコアを最大化します。近傍による差分を渡すと、受理時だけ状態に操作を適用します。非悪化手は常に受理し、悪化手は `exp(delta / temperature)` の確率で受理します。温度0で使うと、同点を許す山登りになります。
+スコアを最大化する焼きなましです。近傍の差分だけを先に求め、手を受理したときに状態を更新します。最小化したいときは、符号反転が可能な型を使って評価値を反転します。温度を変える型と、整数スコアで悪化量ごとの確率を再利用する型があります。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::AnnealingSchedule(start,finish)` | 始点と終点の温度を設定 | O(1) |
-| `schedule(progress)` | 温度を `double` で返す。両端が正なら幾何補間、片端が0なら線形補間 | O(1) |
-| `ahc::AnnealingLossTable(max_loss,temp=0)` | 悪化量1から `max_loss` までを前計算 | O(1+max_loss) |
-| `table.set_temperature(temp)` | 同じ表サイズで、確率を再計算 | O(1+max_loss) |
-| `table.temperature()`, `table.max_loss()` | 温度と前計算の最大悪化量 | O(1) |
-| `table.probability(loss)` | 非負の整数悪化量の受理確率。0なら1 | O(1) |
-| `ahc::Annealing<State,Score>(initial,score)` | 現在状態と最良状態を初期化。型は引数から推論可能 | 状態コピー1回 |
-| `sa.state()`, `sa.best_state()` | 現在・最良状態の `const State&` | O(1) |
-| `sa.score()`, `sa.best_score()` | 現在・最良スコア | O(1) |
-| `sa.try_move(delta,temperature,sample,apply)` | 近傍を受理して `apply(state)` を呼んだら `true` | O(1)とコールバック。最良更新時は状態コピー |
-| `sa.try_move(delta,table,sample,apply)` | 64 bit以下の符号付き整数スコアで表を再利用 | 通常版と同じ |
+### AnnealingSchedule
 
-`delta` は「変更後 − 変更前」です。最小化では評価値の符号を反転し、差分と総和が収まる符号付き型を使います。 `sample()` は `[0,1)` の一様乱数で、正温度の悪化手の判定時にだけ呼びます。状態は独立にコピーできる必要があります。同じ最良スコアでは先に到達した状態を保持します。
+```cpp
+AnnealingSchedule(double start, double finish);
+double operator()(double progress) const;
+```
 
-温度は非負有限、浮動小数のスコア・差分・経過率は有限とします。補間の経過率は端で切り詰めます。固定回数で回せば乱数のseedと合わせて再現しやすくなります。
+始温度と終温度を指定します。`schedule(progress)` は経過率を $[0,1]$ に収めて温度を求めます。両端が正のとき対数空間で補間し、片端が0なら線形補間します。
+
+**制約**
+
+- 両温度は有限かつ非負。経過率に NaN は不可。
+
+**計算量**　構築と評価は $O(1)$
+
+### AnnealingLossTable
+
+```cpp
+explicit AnnealingLossTable(std::size_t max_loss, double temperature = 0);
+void set_temperature(double temperature);
+double temperature() const;
+std::size_t max_loss() const;
+```
+
+`[1,max_loss]` の整数悪化量について受理確率を前計算します。温度変更は同じサイズの表を再計算します。`temperature()` と `max_loss()` は表の設定を返します。
+
+**制約**
+
+- 温度は有限かつ非負。
+
+**計算量**　構築と温度変更 $O(1+\text{max\_loss})$、取得 $O(1)$
+
+### probability
+
+```cpp
+long double probability(std::uint64_t loss) const;
+```
+
+正の悪化量 $L$ の受理確率は $\exp(-L/T)$。表の外は式をその場で評価します。悪化量0なら1、正の悪化量で温度0なら0です。
+
+**計算量**　$O(1)$
+
+### Annealing / 状態の取得
+
+```cpp
+Annealing(State initial_state, Score initial_score);
+const State& state() const;
+Score score() const;
+const State& best_state() const;
+Score best_score() const;
+```
+
+初期状態とそのスコアで構築します。`State` は独立にコピーできる型を使います。現在状態・最良状態は `const State&`、スコアは値として取得します。最良状態はより高いスコアになったときに更新されます。
+
+**計算量**　構築は状態のコピー1回。取得 $O(1)$。
+
+### try_move
+
+```cpp
+template<class Sample, class Apply> bool try_move(Score delta, double temperature, Sample&& sample, Apply&& apply);
+template<class Sample, class Apply> bool try_move(Score delta, const AnnealingLossTable& table, Sample&& sample, Apply&& apply) requires (std::signed_integral<Score> && sizeof(Score) <= sizeof(std::uint64_t));
+```
+
+`delta` は変更後から変更前を引いた差分です。非負なら受理し、負なら温度に従って判定します。受理時だけ `apply(State&)` を1回呼び、`true` を返します。`sample()` は悪化判定で使う $[0,1)$ の乱数を返します。
+
+**制約**
+
+- 差分と更新後のスコアは `Score` に収まること。浮動小数点では有限値を使う。
+- 表を渡す版は符号付きの64ビット以下の整数スコア。温度を直接渡す場合は有限かつ非負。
+
+**計算量**　コールバックの時間に加え $O(1)$。最良更新時には状態をコピーします。
 
 ## 使用例
 

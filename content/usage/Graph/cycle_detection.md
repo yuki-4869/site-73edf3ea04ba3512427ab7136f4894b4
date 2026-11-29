@@ -1,19 +1,46 @@
 # 有向・無向グラフの閉路復元
 
+有向・無向グラフで閉路を1つ見つけ、通る頂点と辺IDを返します。複数の閉路がある場合はいずれか1つを返し、なければ `nullopt` を返します。
+
 ## API
 
-`directed_cycle(n,edges)` と `undirected_cycle(n,edges)` は、それぞれ有向・無向グラフから閉路を1つ求め、`optional<GraphCycle>` を返します。`edges` の型は `vector<pair<int,int>>`。頂点番号と辺 ID は0始まりです。無向辺は片方向だけ登録します。
+### directed_cycle
 
-| メンバ | 内容 |
-| --- | --- |
-| `result->vertices` | `vector<int>`。閉路順の頂点。末尾に始点を繰り返さない |
-| `result->edge_ids` | `vector<int>`。入力順の辺 ID。長さを $L$ とすると、`edge_ids[i]` は `vertices[i]` から `vertices[(i+1)%L]` への辺 |
+```cpp
+inline optional<GraphCycle> directed_cycle(int n,const vector<pair<int,int>>& edges);
+```
 
-閉路がなければ `nullopt`。非連結グラフ、自己ループ（長さ1）、無向多重辺による閉路（長さ2）にも対応します。
+`edges[e]={u,v}` で有向辺 `u -> v` を登録します。自己ループは長さ1の閉路です。
 
-## 計算量
+**制約**
 
-頂点数 $N$、辺数 $M$ として時間・領域ともに $O(N+M)$。深いグラフにも反復 DFS で対応します。
+- `n >= 0`、各頂点は `[0,n)`、辺数は `INT_MAX` 以下。
+
+**計算量**　時間・領域 $O(N+M)$
+
+### undirected_cycle
+
+```cpp
+inline optional<GraphCycle> undirected_cycle(int n,const vector<pair<int,int>>& edges);
+```
+
+`edges[e]={u,v}` で無向辺を1回だけ登録します。自己ループのほか、同じ頂点対の2本の辺でも長さ2の閉路を構成できます。
+
+**制約**
+
+- `n >= 0`、各頂点は `[0,n)`、辺数は `INT_MAX` 以下。
+
+**計算量**　時間・領域 $O(N+M)$
+
+### GraphCycle
+
+```cpp
+vector<int> vertices,edge_ids;
+```
+
+両配列は同じ長さ $L$ です。頂点列は始点を末尾に繰り返さず、`edge_ids[i]` は `vertices[i]` と `vertices[(i+1)%L]` の間を移動する辺の0始まり入力添字です。
+
+**計算量**　参照 $O(1)$、全走査 $O(L)$
 
 ## 使用例
 

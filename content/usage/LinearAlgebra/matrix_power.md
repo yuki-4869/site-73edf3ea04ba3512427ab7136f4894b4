@@ -52,6 +52,17 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 | `powers.pow(k)` | $A^k$ | $O(N^2+\max(0,q-1)T(N))$ |
 | `powers.pow_apply(k, v)` | `vector<value_type>` で $A^k v$ | $O(N+qN^2)$ |
 
+### 型エイリアスと添字の制約
+
+- `MatrixMod<Mod>::value_type` は `std::uint32_t`、`SemiringMatrix<Ops>::value_type` は `Ops::value_type` です。どちらの `size_type` も `std::size_t` です。
+- `MatrixPower<Matrix>::value_type`、`size_type` は元の行列型と同じです。
+- `A[i]` は行の先頭を指します。型は可変行列なら `value_type*`、`const` 行列なら `const value_type*`。各要素は `0 <= i < A.rows()`、`0 <= j < A.cols()` の範囲で取得・設定します。
+- `A+B` は行数・列数がそれぞれ一致し、`A*B` と `A.mul_classic(B)` は `A.cols() == B.rows()` を満たす必要があります。`A.apply(v)` と `A.pow_apply(k,v)` は `v.size() == A.cols()` が必要です。これらの累乗版および `MatrixPower` には正方行列を渡します。
+
+### 行列をグラフの遷移として使う
+
+列ベクトルの `v[from]` から `(A.apply(v))[to]` へ寄与を送る場合は、辺 `from -> to` を `A[to][from]` に格納します。その規約では `A.pow(k)[to][from]` が長さちょうど `k` の遷移を集約した値です。行を出発点、列を終点とする規約で要素だけを参照する場合は `A[from][to]` と `A.pow(k)[from][to]` を対にします。
+
 ## 使用例
 
 フィボナッチ数 $F_{10}$、$F_0+\cdots+F_9$ と、辺数を指定した最小コスト・到達可否を求めます。

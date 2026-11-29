@@ -61,7 +61,7 @@ struct LinearSieve;
 LinearSieve(ll n);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`[0,n]` の整数について最小素因数、素数の列・番号・累積個数を構築します。
 
 **計算量**
 
@@ -327,6 +327,10 @@ vmi multiple_mobius(vmi a,const LinearSieve& S);
 **計算量**
 
 - O(N log log N)。
+
+## 前計算した素数の情報
+
+`LinearSieve::primes` は上限以下の素数を昇順に格納した `vl`、`pi[x]` は $x$ 以下の素数の個数です。`mn[x]` は最小素因数、`id[x]` は素数なら `primes` 内の0始まり位置、合成数なら `-1` です。配列を添字で参照する範囲は `[0,n]` です。`LinearSieve::splitmix64(x)` は素因数ハッシュで使う64ビットの混合関数で、同じ `x` には同じ値を返し、計算時間は $O(1)$ です。
 
 ## 使用例
 

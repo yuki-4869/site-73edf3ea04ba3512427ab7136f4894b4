@@ -30,11 +30,11 @@ struct OfflineDynamicConnectivity;
 OfflineDynamicConnectivity(ll n,ll T);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`n` 頂点、時刻 `[0,T)` の空グラフを作ります。`n >= 0`、`T >= 1` が必要です。各時刻の追加・削除・連結判定を登録してから `solve()` を呼びます。
 
 **計算量**
 
-- O(N+T)。
+- 時間・領域 $O(T)$。頂点用の Union-Find は `solve()` で構築します。
 
 ## OfflineDynamicConnectivity::add
 
@@ -83,6 +83,21 @@ vector<ll> solve();
 **計算量**
 
 - O(N+T+I log T log N+C log N)。
+
+## 登録情報と巻き戻し用の型
+
+`n` は頂点数、`T` は時刻数、`qcnt` は連結判定の登録数です。`Query{u,v,id}` と `qs[t]` に時刻ごとの照会を保持します。`open` はまだ削除されていない辺と追加時刻、`seg` は各辺の有効期間を分けて持つ時間セグメント木です。`norm(u,v)` は端点を昇順に並べた辺キーを返し、`addseg` と `dfs` はそれぞれ辺の配置とセグメント木の走査に使います。
+
+必要なら `OfflineDynamicConnectivity::RUF uf(n);` で、内部と同じ巻き戻し付き Union-Find を単独で利用できます。
+
+| 操作 | 返り値・制約 | 計算量 |
+| --- | --- | --- |
+| `uf.root(x)` / `uf.same(u,v)` | 代表元 / 同じ成分か。添字は `[0,n)` | $O(\log(N+2))$ |
+| `uf.unite(u,v)` | 成分を結合。異なる成分のときだけ履歴を積む | $O(\log(N+2))$ |
+| `uf.snapshot()` | 現在の併合履歴数 | $O(1)$ |
+| `uf.rollback(s)` | 同じ履歴上で取得した `s` まで戻す | 取り消した併合数に比例 |
+
+`parent_` と `sz` は親・成分サイズの内部表、`hist` は成功した併合の履歴です。
 
 ## 使用例
 

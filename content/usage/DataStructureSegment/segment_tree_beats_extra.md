@@ -167,6 +167,10 @@ AND / ORも交互に適用するとビットが再び変化し得ます。あら
 
 長さ0やムーブ元にもprod(0,0)、sum(0,0)、all_sumと空区間更新を使用できます。点アクセスは範囲外です。
 
+### SegBitwiseBeats の値型とタグ
+
+`SegBitwiseBeats::ull` は `unsigned long long`、`ALL` は値に使う下位63ビットがすべて1のマスク、`INF` は `LLONG_MAX` です。`Node::lazy_and` と `lazy_or` は子に未反映の更新で、変換を式にすると `(x & lazy_and) | lazy_or` です。集約には `sum,mn,mx,bor,band,len` を参照します。
+
 ## 使用例
 
 ソースをグローバルに置き、cassertをincludeしてmain内で実行します。

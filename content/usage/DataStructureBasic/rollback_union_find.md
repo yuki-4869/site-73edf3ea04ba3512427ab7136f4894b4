@@ -55,7 +55,7 @@ RollbackUnionFind();
 explicit RollbackUnionFind(int n);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`[0,n)` の孤立頂点を `n` 個持つ状態を作ります。履歴は空で `time() == 0` です。
 
 **計算量**
 
@@ -200,6 +200,10 @@ vector<vector<int>> groups() const;
 **計算量**
 
 - O(N log N)。
+
+## 履歴・親配列
+
+`n` は頂点数、`component_count` は連結成分数です。`parent_or_size[v]` は根なら成分サイズの負値、それ以外なら親を表します。`history` の `History{x,parent_x,y,parent_y}` に併合前の情報を保存します。併合に失敗した場合も1件積みます。過去の状態に戻すときは `time()` と `rollback(t)` を使って親と成分数を同時に復元します。
 
 ## 使用例
 

@@ -40,7 +40,7 @@ StirlingSecond();
 StirlingSecond(int n, ll MOD);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`n` を上限として第二種 Stirling 数を用意します。`MOD` は結果をとる法です。
 
 **計算量**
 
@@ -69,6 +69,10 @@ S(n,k) mod MODをlong longで返します。
 **計算量**
 
 - O(1)。
+
+## 法と取得範囲
+
+`StirlingSecond::dmint` は `atcoder::dynamic_modint<-1>` です。`S[i][j]` に前計算値があり、`max_n` は構築時の上限です。同じIDの動的 modint と法を共有します。複数の表を同時に使う場合は同じ法を指定します。既定構築後は `init(n,MOD)` を呼び、`1 <= MOD <= INT_MAX` とします。負の添字または `k>n` は0ですが、`n>max_n` の正の範囲は前計算してから参照します。
 
 ## 使用例
 

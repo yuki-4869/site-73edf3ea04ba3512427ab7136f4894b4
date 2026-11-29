@@ -81,7 +81,7 @@ StringWaveletMatrix();
 explicit StringWaveletMatrix(vector<string> s);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+全行を同じ列数の0/1文字列として読み込み、行ごとに辞書順キーを構築します。
 
 **計算量**
 

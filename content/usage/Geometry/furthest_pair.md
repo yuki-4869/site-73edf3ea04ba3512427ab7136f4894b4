@@ -1,19 +1,33 @@
 # 平面上の最遠点対
 
+整数座標の点から、ユークリッド距離が最大の2点を求めます。先に [凸包](convex_hull.md) を貼ります。
+
 ## API
 
-`furthest_pair(points)` に点列 `vector<pll>` を渡すと、`FurthestPairResult` が返ります。
+### furthest_pair
 
-| メンバ | 内容 |
-| --- | --- |
-| `first`, `second` | 最遠の 2 点の元の入力順の添字 `int` |
-| `distance_squared` | 最大ユークリッド距離の二乗 `__int128` |
+```cpp
+FurthestPairResult furthest_pair(const std::vector<pll>& points);
+```
 
-各座標成分は絶対値が $10^{18}$ 以下の整数。重複座標を含んでも使えます。点が 2 個未満なら添字は両方 `-1`、距離二乗は 0 です。先に [凸包](convex_hull.md) を貼ります。
+`points[i]={x,y}` を受け取り、元の添字で点対を返します。複数の最遠対があれば、そのうち1組を返します。重複座標の点も別の添字として扱います。
 
-## 計算量
+**制約**
 
-凸包を構築し、回転キャリパーで対蹠点を調べます。時間 $O(N\log(N+2))$、領域 $O(N)$ です。
+- 両座標の絶対値は $10^{18}$ 以下の整数。
+
+**計算量**　凸包と回転キャリパーで時間 $O(N\log(N+2))$、領域 $O(N)$。
+
+### FurthestPairResult
+
+```cpp
+int first = -1, second = -1;
+__int128 distance_squared = 0;
+```
+
+`first,second` は選んだ2点の0始まりの入力添字です。`distance_squared` は距離の二乗です。点が2個未満なら添字は両方 `-1`、二乗距離は0です。
+
+**計算量**　各参照 $O(1)$
 
 ## 使用例
 

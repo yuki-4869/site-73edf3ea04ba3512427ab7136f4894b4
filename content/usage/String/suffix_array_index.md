@@ -1,22 +1,75 @@
 # 接尾辞配列・LCP
 
+ある文字列の接尾辞の辞書順と、2つの接尾辞の共通接頭辞長（LCP）を調べます。添字は0始まりで、文字は符号なしの1バイトとして比較します。`codecf` では `<atcoder/string>` を追加します。
+
 ## API
 
-`SuffixArrayIndex index(s);` で `string_view` を受け取ります。文字を符号なしの1バイトとして比較します。
+### コンストラクタ
 
-| 操作 | 返り値と内容 | 時間 |
-| --- | --- | --- |
-| `index.sa()` | `const vector<int>&`。辞書順の接尾辞開始位置 | $O(1)$ |
-| `index.adjacent_lcp()` | `const vector<int>&`。`sa[i]` と `sa[i+1]` の LCP | $O(1)$ |
-| `index.rank(i)` | `int`。位置 `i` の接尾辞の辞書順順位 | $O(1)$ |
-| `index.lcp(i,j)` | `int`。位置 `i,j` の接尾辞の共通接頭辞長 | $O(\log(N+2))$ |
-| `index.compare(l1,r1,l2,r2)` | `int`。半開区間2つの部分文字列の辞書順比較（小・等・大の順に `-1,0,1`） | $O(\log(N+2))$ |
+```cpp
+explicit SuffixArrayIndex(string_view s);
+```
 
-添字は0始まり。空接尾辞を `sa()` と `rank()` に含めず、`lcp` では $i=N$ または $j=N$ を空接尾辞として指定できます。長さは $2^{29}$ 以下で、空文字列にも対応します。`codecf` では `<atcoder/string>` を追加します。
+`s` をコピーして接尾辞配列・隣接 LCP・区間最小用の木を構築します。空文字列も渡せます。
 
-## 計算量
+**制約**
 
-ACLで接尾辞配列と隣接 LCP を構築し、LCP の区間最小値をセグメント木で求めます。構築・領域は $O(N+256)$ です。
+- `s.size() <= (1 << 29)`
+
+**計算量**　時間・領域 $O(N+256)$
+
+### sa / adjacent_lcp
+
+```cpp
+const vector<int>& sa()const;
+const vector<int>& adjacent_lcp()const;
+```
+
+`sa()[k]` は辞書順 $k$ 番目の接尾辞の開始位置で、空接尾辞は含みません。`adjacent_lcp()[k]` は `sa()[k]` と `sa()[k+1]` の LCP で、長さは `max(0,N-1)` です。
+
+**計算量**　参照取得 $O(1)$
+
+### rank
+
+```cpp
+int rank(int i)const;
+```
+
+位置 `i` に始まる接尾辞の辞書順の順位を返します。`sa()[rank(i)] == i` になります。
+
+**制約**
+
+- `0 <= i < N`
+
+**計算量**　$O(1)$
+
+### lcp
+
+```cpp
+int lcp(int i,int j)const;
+```
+
+位置 `i,j` の接尾辞に共通する先頭の文字数を返します。同位置なら `N-i`。位置 `N` は空接尾辞として指定できます。
+
+**制約**
+
+- `0 <= i,j <= N`
+
+**計算量**　$O(\log(N+2))$
+
+### compare
+
+```cpp
+int compare(int l1,int r1,int l2,int r2)const;
+```
+
+部分文字列 `s[l1:r1]` と `s[l2:r2]` を辞書順で比較します。前者が小さい、等しい、大きいとき順に `-1,0,1` です。
+
+**制約**
+
+- 両区間は半開で `0 <= l <= r <= N`。空部分文字列も可。
+
+**計算量**　$O(\log(N+2))$
 
 ## 使用例
 

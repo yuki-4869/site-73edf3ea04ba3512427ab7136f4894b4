@@ -1,17 +1,36 @@
 # 行列式・逆行列
 
+素数 mod の `modint` など、厳密な体の上で正方行列の行列式と逆行列を求めます。両関数とも値渡しです。以後使わない行列なら `std::move(a)` で渡せます。
+
 ## API
 
-| 操作 | 返り値と内容 |
-| --- | --- |
-| `matrix_determinant(a)` | `T`。行列式 |
-| `matrix_inverse(a)` | `optional<vector<vector<T>>>`。逆行列。特異なら `nullopt` |
+### matrix_determinant
 
-`a` は正方形の `vector<vector<T>>`。非零成分での除算を使うため、素数 mod の `modint` など厳密な体を指定します。空行列の行列式は1、逆行列は空行列です。入力は値渡しなので、不要になった行列は `std::move(a)` で渡せます。
+```cpp
+template<class T> T matrix_determinant(vector<vector<T>> a);
+```
 
-## 計算量
+行列式を要素と同じ型 `T` で返します。特異行列では0、0行0列では1です。
 
-行列式は行交換の符号と主成分の積を追いながら消去し、逆行列は単位行列と合わせて掃き出します。時間 $O(N^3)$、領域 $O(N^2)$ です。
+**制約**
+
+- 全行の要素数は行数と同じ。全ての非零要素で除算できる厳密な体を使う。
+
+**計算量**　時間 $O(N^3+1)$、領域 $O(N^2+1)$。
+
+### matrix_inverse
+
+```cpp
+template<class T> optional<vector<vector<T>>> matrix_inverse(vector<vector<T>> a);
+```
+
+逆行列を返し、特異行列なら `nullopt` です。0行0列の逆行列は空行列です。
+
+**制約**
+
+- 正方行列を渡し、厳密な体を使う。
+
+**計算量**　時間 $O(N^3+1)$、領域 $O(N^2+1)$。
 
 ## 使用例
 

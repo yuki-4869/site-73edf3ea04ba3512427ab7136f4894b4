@@ -97,6 +97,10 @@ void clear();
 
 - O(H)。
 
+## Line と直線の保持方法
+
+公開型 `Line` の `a,b` が傾きと切片で、`get(x)` は値を `i128`（`__int128_t`）で返します。直線評価は $O(1)$ です。`lines` は候補直線の `deque` です。`normalize(a,b)` は最大化の場合に両係数を符号反転し、`unnecessary(x,y,z)` はその正規化後の3本について中央の直線を除去できるかを判定します。どちらも $O(1)$ です。利用時は `add_line` と `query` を介して直線集合を操作します。`has_last_slope,last_slope` と `has_last_x,last_x` は単調性検査用の履歴で、`clear()` でリセットされます。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

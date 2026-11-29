@@ -1,12 +1,22 @@
 # 符号付き floor_sum
 
+傾きと切片が負の場合にも使える整数の床関数和です。
+
 ## API
 
-`floor_sum_signed(n,m,a,b)` は $\sum_{i=0}^{n-1}\lfloor(ai+b)/m\rfloor$ を `__int128` で返します。各引数は `long long`、$0\le n\le2^{32}$、$m>0$。負の $a,b$ に対応し、分子が負でも負の無限大方向に丸めます。$n=0$ の答えは0です。
+### floor_sum_signed
 
-## 計算量
+```cpp
+inline __int128 floor_sum_signed(ll n,ll m,ll a,ll b);
+```
 
-$a,b$ を非負剰余に直して商の寄与を足し、残りをユークリッドの互除法のように縮めます。時間 $O(\log(m+1))$、領域 $O(1)$ です。
+`n` は項数、`m` は分母、`a` は傾き、`b` は切片です。$\sum_{i=0}^{n-1}\lfloor(ai+b)/m\rfloor$ を `__int128` で返します。分子が負でも床関数は負の無限大へ丸めるので、たとえば $\lfloor -1/5\rfloor=-1$ です。$n=0$ は0です。
+
+**制約**
+
+- $0\le n\le 2^{32}$、$m>0$。`a,b` は `long long` の全範囲。
+
+**計算量**　時間 $O(\log(m+1))$、領域 $O(1)$。
 
 ## 使用例
 

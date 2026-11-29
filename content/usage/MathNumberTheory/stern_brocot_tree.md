@@ -1,22 +1,79 @@
 # Stern–Brocot 木
 
-正の有理数を $1/1$ を根とする二分木で表します。経路を `L`・`R` の連長圧縮で持てば、深さが大きくても少ない操作で処理できます。
+正の有理数を $1/1$ を根とする二分木で表します。分数は分子・分母の順で、入力は正の整数の組です。約分前でも渡せます。$K$ は連長圧縮後の経路長です。
 
 ## API
 
-`SternBrocot::Fraction` は `pair<long long,long long>` で、分子・分母の順です。`SternBrocot::Path` は `vector<pair<char,long long>>` で、方向と連続回数の組です。
+### Fraction / Path
 
-| 操作 | 戻り値と内容 | 時間 |
-| --- | --- | --- |
-| `SternBrocot::encode(f)` | `Path`。根から `f` への圧縮経路 | $O(K+1)$ |
-| `SternBrocot::decode(path)` | `Fraction`。経路の終点 | $O(K+1)$ |
-| `SternBrocot::lca(f, g)` | `Fraction`。根からの経路の共通接頭辞の終点 | $O(K_f+K_g+1)$ |
-| `SternBrocot::ancestor(f, d)` | `optional<Fraction>`。深さ $d$ の祖先。深すぎると `nullopt` | $O(K+1)$ |
-| `SternBrocot::range(f)` | `pair<Fraction,Fraction>`。自身を含む部分木を表す開区間の下限と上限 | $O(K+1)$ |
+```cpp
+using Fraction = std::pair<long long,long long>;
+using Path = std::vector<std::pair<char,long long>>;
+```
 
-$K$ は圧縮後の経路長です。`encode` は連続する移動を Euclid の互除法の商でまとめ、$K=O(\log(\max(a,b)+1))$ です。根の深さは 0。`range` は 0 を `{0,1}`、正の無限大を `{1,0}` で返します。
+`Fraction` は分子・分母の組、`Path` は `{方向,連続回数}` の列です。`L` は左、`R` は右で、根への経路は空です。
 
-分数の入力は正の分子・分母を使います。約分前の入力も扱えます。経路の方向は `L` または `R`、各回数は正です。`decode` の結果は分子・分母とも `long long` に収まる必要があります。
+### encode
+
+```cpp
+Path encode(Fraction fraction);
+```
+
+根から `fraction` への連長圧縮した経路を返します。互除法で連続する移動をまとめます。
+
+**制約**
+
+- 分子・分母は正。
+
+**計算量**　$O(K+1)$。$K$ は分子・分母の最大値に対して対数以下。
+
+### decode
+
+```cpp
+Fraction decode(const Path& path);
+```
+
+根から `path` をたどった終点を既約分数で返します。
+
+**制約**
+
+- 方向は `L` または `R`、回数は正。復元後の分子・分母はともに `long long` に収まる。
+
+**計算量**　$O(K+1)$
+
+### lca
+
+```cpp
+Fraction lca(Fraction a, Fraction b);
+```
+
+根からの経路の最長共通接頭辞をたどった頂点を既約分数で返します。
+
+**計算量**　$O(K_a+K_b+1)$
+
+### ancestor
+
+```cpp
+std::optional<Fraction> ancestor(Fraction fraction, long long depth);
+```
+
+根を深さ0として、`fraction` の深さ `depth` にある祖先を既約分数で返します。`fraction` 自身の深さより大きければ `nullopt`。
+
+**制約**
+
+- `depth >= 0`
+
+**計算量**　$O(K+1)$
+
+### range
+
+```cpp
+std::pair<Fraction,Fraction> range(Fraction fraction);
+```
+
+`fraction` を根とする部分木に含まれる分数全体を開区間として返します。下限0を `{0,1}`、上限の正の無限大を `{1,0}` で表します。
+
+**計算量**　$O(K+1)$
 
 ## 使用例
 

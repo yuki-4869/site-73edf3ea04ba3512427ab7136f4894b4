@@ -104,7 +104,7 @@ DynamicRollingHash();
 explicit DynamicRollingHash(const string&s);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+文字列 `s` でハッシュ列を初期化します。文字はバイト単位で扱います。
 
 **計算量**
 
@@ -114,7 +114,7 @@ explicit DynamicRollingHash(const string&s);
 explicit DynamicRollingHash(const vector<T>&a);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+整数列 `a` でハッシュ列を初期化します。位置は0始まりです。
 
 **計算量**
 
@@ -907,6 +907,14 @@ string to_string_chars();
 | `Hash::r` | 逆方向の2本のハッシュ |
 | `Hash::pw` | 2本の基数の累乗 |
 | `Hash::len` | 列長 |
+
+### ハッシュの整数型
+
+`DynamicRollingHash::u128` は `__uint128_t` で、剰余演算の中間積に使います。`MOD` は $2^{61}-1$ です。公開のハッシュ型と照会方法は上の各関数を参照してください。
+
+### スコープ終了時
+
+`~DynamicRollingHash()` は自身のノードをすべて解放します。破棄にかかる時間はその時点の要素数に比例します。
 
 ## 使用例
 

@@ -1,14 +1,24 @@
 # 静的区間転倒数
 
+更新のない配列で、各区間の転倒数をまとめて計算します。先に [Mo's algorithm](../Search/mo.md) を貼ります。
+
 ## API
 
-`static_range_inversions(a,queries)` に `vector<T>` の配列、`vector<pair<int,int>>` のクエリを渡すと、入力順の答えを `vl`（`vector<long long>`）で返します。
+### static_range_inversions
 
-各クエリ `{l,r}` は0始まりの半開区間で、$l\le i<j<r$、$a_i>a_j$ となる組を数えます。同値と空区間の寄与は0です。型 `T` の比較と等値判定を整合させます。[Mo's algorithm](../Search/mo.md) を先に貼り、`codecf` では `<atcoder/fenwicktree>` を追加します。
+```cpp
+template<class T> vl static_range_inversions(const vector<T>& values,const vector<pair<int,int>>& queries);
+```
 
-## 計算量
+`queries[k]={l,r}` に対し、$l\le i<j<r$ かつ $\text{values}_i>\text{values}_j$ の組数を `result[k]` に格納します。等しい値の組と空区間の答えは0です。Mo の両端移動に合わせて Fenwick 木で値の頻度を管理します。
 
-Mo の左右端を動かすたび、圧縮した値の頻度を Fenwick 木で調べます。配列長 $N$、クエリ数 $Q$ に対して、時間 $O((N\sqrt{Q+1}+Q)\log(N+2)+Q\log(Q+2))$、領域 $O(N+Q)$ です。
+**制約**
+
+- 全クエリは0始まりの半開区間で `0 <= l <= r <= values.size()`。
+- 配列長と照会数は `int` に収まり、型 `T` の順序と等値判定は整合すること。
+- `codecf` では `<atcoder/fenwicktree>` を追加。
+
+**計算量**　配列長 $N$、照会数 $Q$ として、時間 $O((N\sqrt{Q+1}+Q)\log(N+2)+Q\log(Q+2))$、領域 $O(N+Q)$。
 
 ## 使用例
 

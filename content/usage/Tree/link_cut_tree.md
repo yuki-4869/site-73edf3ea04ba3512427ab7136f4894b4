@@ -111,6 +111,10 @@ auto e=[](){return pair<mint,mint>{1,0};};
 
 この場合、prodで得た `{a,b}` は `a*x+b` として使います。`prod(u,v)` と `prod(v,u)` は一般に異なります。
 
+### 設定済みモノイドの関数
+
+`lct_monoid::sum` / `zero`、`minimum` / `infinity`、`maximum` / `negative_infinity` は、順に和・最小・最大の結合と単位元です。単位元は0、`LLONG_MAX`、`LLONG_MIN`。いずれも $O(1)$ です。
+
 ## 使用例
 
 ```cpp

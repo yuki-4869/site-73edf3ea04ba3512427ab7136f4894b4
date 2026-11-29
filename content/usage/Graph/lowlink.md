@@ -52,7 +52,7 @@ LowLink();
 explicit LowLink(int n);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+頂点 `[0,n)`、辺0本の無向グラフを作ります。`add_edge` で辺を追加し、`build` を呼ぶと結果を取得できます。
 
 **計算量**
 
@@ -66,7 +66,7 @@ explicit LowLink(int n);
 int add_edge(int a, int b);
 ```
 
-無向辺a-bを追加します。LCAで辺重みwを省略した場合は1です。LowLinkでは追加した辺のIDを返します。
+無向辺 `a-b` を1本追加し、追加順の0始まりの辺IDを返します。自己ループや多重辺もそれぞれ別のIDです。以前に `build()` 済みなら、結果を取得する前に再度 `build()` を呼びます。
 
 **制約**
 
@@ -84,7 +84,7 @@ int add_edge(int a, int b);
 void build();
 ```
 
-LowLink を構築
+全連結成分で反復 DFS を行い、訪問順 `ord`、LowLink 値 `low`、橋・関節点を更新します。辺が0本の頂点も孤立成分として数えます。
 
 **計算量**
 
@@ -140,7 +140,7 @@ int connected_components() const;
 bool is_articulation(int v) const;
 ```
 
-v が関節点なら true
+`v` が関節点、つまりその頂点を取り除くと連結成分数が増えるとき `true` を返します。`build()` 後に `0 <= v < n` の頂点を指定します。
 
 **計算量**
 
@@ -154,7 +154,7 @@ v が関節点なら true
 bool is_bridge(int id) const;
 ```
 
-辺 id が橋なら true
+辺 `id` を取り除くと連結成分数が増えるとき `true` を返します。`build()` 後に `add_edge()` が返した有効な辺IDを指定します。
 
 **計算量**
 
@@ -172,6 +172,10 @@ bool is_bridge(int id) const;
 | `dfs_edges` | DFS木の辺 |
 | `dfs_edge_ids` | DFS木の辺ID |
 | `edges[id]` | 追加した辺の両端 |
+| `graph[v]` | `{隣接頂点,辺ID}` の隣接リスト。自己ループも両方向分を登録 |
+| `parent[v]`, `parent_edge[v]` | DFS木の親と親辺。各成分の根ではともに `-1` |
+| `articulation[v]`, `bridge[id]` | 関節点・橋の真偽値 |
+| `n`, `components` | 頂点数、構築後の連結成分数 |
 
 ## 使用例
 

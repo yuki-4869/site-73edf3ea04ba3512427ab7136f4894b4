@@ -1,20 +1,61 @@
 # 0-1 BFS・Dial法
 
-辺重みが非負整数の有向グラフで、多始点最短路を求めます。小さい重みでは循環バケットを使い、実際の辺重みが大きいときはradix heapへ切り替えます。辺重みが0か1のときは頂点数と辺数に線形です。
+非負の小さい整数重みで、複数の始点からの最短距離と経路を求めます。`edges[v]` の要素は `{行き先,重み}` です。片方向の登録は有向辺として扱います。頂点は0始まりで、始点集合には重複や空集合を指定できます。以下、頂点数を $N$、辺数を $M$、始点数を $S$ とします。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::dial_shortest_paths(edges,starts,max_edge)` | 距離と親を持つ `BoundedShortestPaths` | 循環バケット O(N+M+S+NC)、radix heap O((N+M)B+S) |
-| `ahc::zero_one_bfs(edges,starts)` | 0-1重みの上記操作 | O(N+M+S) |
-| `result.distance[v]` | 最短距離の `long long`。未到達なら-1 | O(1) |
-| `result.parent[v]` | 最短経路上の直前頂点。始点と未到達は-1 | O(1) |
-| `result.path(v)` | 最短経路の `optional<vector<int>>`。未到達は `nullopt` | O(1+経路長) |
+### dial_shortest_paths
 
-頂点は0-indexedで、NはINT_MAX以下です。 `edges[u]` は `vector<pair<int,int>>` で、要素は（行き先, コスト）です。無向辺は両方向に追加します。重みは `[0,max_edge]` で、0-1 BFSでは0か1を渡します。 `starts` は始点集合で、Sは列の長さです。同距離経路の選択順は指定しません。`max_edge` が4096以上の場合は辺の重みを確認します。4096以上の辺があれば64個のradix heapバケットを使い、空の距離を一つずつ進める処理を省きます。それ以外では循環バケットを使います。
+```cpp
+BoundedShortestPaths dial_shortest_paths( const std::vector<std::vector<std::pair<int,int>>>& edges, std::span<const int> starts, int max_edge );
+```
 
-Cは循環バケットで使う重み上限、Bは処理中に登録する最大距離のビット数に1を足した値で最大64です。使用領域は入力を除き、循環バケットでO(N+M+C)、64 bit固定のradix heapでO(N+M)です。
+`max_edge` を重みの上限として多始点最短路を計算します。循環バケットを使い、上限が4096以上で実際にも重み4096以上の辺がある場合は radix heap に切り替えます。
+
+**制約**
+
+- 頂点数は `INT_MAX` 以下、全頂点は `[0,N)`、全辺重みは `[0,max_edge]`。
+
+**計算量**　$C=\text{max\_edge}$ として、循環バケットは時間 $O(N+M+S+NC)$・領域 $O(N+M+C)$。radix heap は距離のビット数を $B$ として時間 $O((N+M)(B+1)+S)$・領域 $O(N+M)$。
+
+### zero_one_bfs
+
+```cpp
+BoundedShortestPaths zero_one_bfs( const std::vector<std::vector<std::pair<int,int>>>& edges, std::span<const int> starts );
+```
+
+重みが0か1の場合の多始点最短路です。
+
+**制約**
+
+- 全頂点は `[0,N)`、全辺重みは0または1。
+
+**計算量**　時間 $O(N+M+S)$、追加領域 $O(N+M)$
+
+### distance / parent
+
+```cpp
+std::vector<long long> distance;
+std::vector<int> parent;
+```
+
+`distance[v]` は最も近い始点からの距離で、到達不能なら `-1`。`parent[v]` は最短経路の直前の頂点で、始点と到達不能頂点では `-1` です。
+
+**計算量**　参照 $O(1)$
+
+### path
+
+```cpp
+std::optional<std::vector<int>> path(int target) const;
+```
+
+始点から `target` までの頂点列を両端込みで返します。到達不能なら `nullopt`。同じ距離の経路が複数ある場合はいずれか1つです。
+
+**制約**
+
+- `0 <= target < N`
+
+**計算量**　経路長を $L$ として $O(L+1)$
 
 ## 使用例
 

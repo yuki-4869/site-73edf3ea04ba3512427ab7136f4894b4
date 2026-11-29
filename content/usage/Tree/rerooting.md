@@ -29,7 +29,7 @@ struct Rerooting;
 
 ## この実装の注意点
 
-Rerootingとmake_rerootingをグローバルに置き、問題固有の型・演算を引数で渡します。未記入の演算例は実装本体から外し、末尾コメントに最遠距離の基本例をまとめています。
+隣接リストの登録順で `merge` を行うため、結合が可換である必要はありません。無向辺の両向きで異なる変換を使う場合は、`lift(dp,data,from,to)` の `from,to` で移動方向を扱います。
 
 ## コンストラクタ
 
@@ -37,7 +37,7 @@ Rerootingとmake_rerootingをグローバルに置き、問題固有の型・演
 Rerooting( int n, DP identity, Merge merge, Lift lift, AddVertex add_vertex );
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`n` 頂点を作り、結合の単位元 `identity`、結合 `merge`、辺を越える変換 `lift`、頂点を含める変換 `add_vertex` を保存します。先に無向木の辺を追加してから `build` を呼びます。
 
 **計算量**
 
@@ -49,7 +49,7 @@ Rerooting( int n, DP identity, Merge merge, Lift lift, AddVertex add_vertex );
 int add_edge(int a, int b, const E& data);
 ```
 
-辺データdata付きの無向辺a-bを追加し、辺IDを返します。
+端点 `a,b` と辺データ `data` を登録し、0始まりの辺IDを返します。端点は `[0,n)` です。
 
 **計算量**
 
@@ -84,7 +84,11 @@ auto make_rerooting( int n, DP identity, Merge merge, Lift lift, AddVertex add_v
 | 名前 | 内容 |
 | --- | --- |
 | `answer[v]` | vを根とした答え |
-| `subdp[v]` | buildの内部rootに対するvの部分木側DP |
+| `subdp[v]` | 最後に指定した `root` で根付けたときの、`v` の部分木側DP |
+| `Edge{to,id,data}`, `graph[v]` | 行き先、辺ID、辺データを持つ無向木の隣接リスト |
+| `n`, `edge_count` | 頂点数と登録辺の数 |
+| `parent[v]`, `parent_edge[v]` | 探索根に対する親・親辺。根ではどちらも `-1` |
+| `order` | `build` 時に親が子より先に並ぶ探索順 |
 
 ## 使用例
 

@@ -1,22 +1,70 @@
 # 区間集約付き deque（SWAG）
 
-deque の両端に対する追加・削除を行い、現在の全要素の集約を取得できます。`SwagDeque<S,op,e> dq;` を空の状態で構築します。
+両端から出し入れできる列の集約を要素順に取得します。`SwagDeque<S,op,e> dq;` で空の列を作ります。`op(S a,S b)` は結合的で、`e()` は単位元です。非可換な演算にも対応します。
 
 ## API
 
-| 操作 | 返り値と内容 |
-| --- | --- |
-| `dq.push_front(x)`, `dq.push_back(x)` | `void`。先頭・末尾への追加 |
-| `dq.pop_front()`, `dq.pop_back()` | `void`。先頭・末尾を削除 |
-| `dq.front()`, `dq.back()` | `const S&`。先頭・末尾の要素 |
-| `dq.all_prod()` | `S`。先頭から末尾への順序の集約。空なら `e()` |
-| `dq.size()`, `dq.empty()` | `size_t` の要素数、`bool` の空判定 |
+### push_front / push_back
 
-`op` は結合則を満たし、`e()` を単位元とします。可換性は不要です。先頭・末尾の参照と削除は、要素があるときに行います。参照は deque を更新するまで使えます。
+```cpp
+void push_front(S x);
+void push_back(S x);
+```
 
-## 計算量
+要素 `x` を先頭・末尾に追加します。
 
-両端操作は償却 $O(1)$、その他の操作は $O(1)$。保持した最大要素数を $N$ とすると領域は $O(N)$ です。要素のコピー・ムーブと集約演算が定数時間の場合の計算量です。
+**計算量**　償却 $O(1)$
+
+### pop_front / pop_back
+
+```cpp
+void pop_front();
+void pop_back();
+```
+
+先頭・末尾の要素を1個取り除きます。
+
+**制約**
+
+- 列は非空。
+
+**計算量**　償却 $O(1)$
+
+### front / back
+
+```cpp
+const S& front() const;
+const S& back() const;
+```
+
+先頭・末尾の要素を `const S&` で参照します。列を更新したら参照を取り直します。
+
+**制約**
+
+- 列は非空。
+
+**計算量**　$O(1)$
+
+### all_prod
+
+```cpp
+S all_prod() const;
+```
+
+先頭から末尾に向かって `op` を適用した結果を返します。空なら `e()` を返します。
+
+**計算量**　$O(1)$
+
+### size / empty
+
+```cpp
+std::size_t size() const;
+bool empty() const;
+```
+
+現在の要素数と空判定を返します。
+
+**計算量**　各 $O(1)$。使用領域は保持した最大要素数を $N$ として $O(N+1)$。
 
 ## 使用例
 

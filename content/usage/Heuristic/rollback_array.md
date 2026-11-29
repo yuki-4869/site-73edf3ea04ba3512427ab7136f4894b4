@@ -1,20 +1,65 @@
 # 巻き戻せる配列
 
-近傍を試す前に履歴の位置を記録し、評価後に試した点代入だけをまとめて取り消せます。全配列のコピーを避けたい深さ優先探索や、試し適用を伴う局所探索向けです。
+配列の一点代入を履歴に保存し、同じ配列の過去の状態まで巻き戻します。履歴の枝を捨てたら、その先で取得したスナップショットも破棄します。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::RollbackArray<T>(n,initial=T{})` | 全要素を同じ値で初期化 | O(N) |
-| `ahc::RollbackArray(vector<T>)` | 初期列を受け取る。型推論可 | コピーO(N)、move O(1) |
-| `a.size()`, `a.get(i)` | 要素数、値のコピー | O(1) |
-| `a.snapshot()` | 現在の位置を示す `Snapshot`（`size_t`） | O(1) |
-| `a.set(i,value)` | 変更前の値を記録して代入 | 償却O(1) |
-| `a.rollback(snapshot)` | 以降の代入を逆順に取り消す | O(取消件数) |
-| `a.clear_history()` | 現在値を残し、履歴を破棄 | O(履歴件数) |
+### コンストラクタ・Snapshot
 
-添字は `[0,size())` です。同じ値を代入しても履歴を1件記録します。取り消された分岐のスナップショットと、 `clear_history()` より前のスナップショットは再利用しません。値のコピーと代入をO(1)とした計算量です。領域は初期配列に加えて同時に保持した履歴の最大件数に比例します。
+```cpp
+explicit RollbackArray(std::size_t n, T initial = T{});
+explicit RollbackArray(std::vector<T> values);
+using Snapshot = std::size_t;
+```
+
+`(n,initial)` は全要素を同じ値に設定し、`(values)` は初期配列を受け取ります。`Snapshot` は履歴の長さを表す型です。
+
+**計算量**　要素数を $N$ として $O(N+1)$。配列をムーブして渡す場合は $O(1)$。
+
+### size / get
+
+```cpp
+std::size_t size() const;
+T get(std::size_t index) const;
+```
+
+配列長と、指定位置の値のコピーを返します。
+
+**制約**
+
+- `get` の添字は `[0,size())`。
+
+**計算量**　$O(1)$（値のコピーが定数時間の場合）
+
+### snapshot / set
+
+```cpp
+Snapshot snapshot() const;
+void set(std::size_t index, T value);
+```
+
+現在の位置を `snapshot()` で記録します。`set` は位置 `index` を `value` で上書きし、同じ値でも更新前の履歴を1件積みます。
+
+**制約**
+
+- `set` の添字は `[0,size())`。
+
+**計算量**　取得 $O(1)$、更新は償却 $O(1)$
+
+### rollback / clear_history
+
+```cpp
+void rollback(Snapshot version);
+void clear_history();
+```
+
+`rollback(version)` はそこから先の代入を逆順に取り消します。`clear_history()` は値を保ったまま履歴を破棄し、現在位置を履歴の始点にします。
+
+**制約**
+
+- 巻き戻し先は同じ配列の現在の履歴上のスナップショット。
+
+**計算量**　取り消し・破棄の件数に比例。
 
 ## 使用例
 

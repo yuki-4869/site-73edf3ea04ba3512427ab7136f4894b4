@@ -1,20 +1,46 @@
 # 時間計測（AHC）
 
-`steady_clock` で実時間を計ります。入力時間も予算に含める場合は、入力前にタイマーを作成します。
+単調増加する `std::chrono::steady_clock` で実時間をミリ秒単位で計測します。入出力も計測に含めるなら入力前に作ります。
 
 ## API
 
-| API | 返り値・使い方 |
-| --- | --- |
-| `ahc::Timer(limit_ms)` | 現時刻を基準に計測開始。予算は有限かつ非負のミリ秒 |
-| `timer.reset()` | 同じ制限時間で現在時刻から再計測 |
-| `timer.limit_ms()` | 設定した予算 |
-| `timer.elapsed_ms()` | 経過時間 |
-| `timer.remaining_ms()` | 残り時間。期限以降は0 |
-| `timer.expired()` | 期限に達していれば `true` |
-| `timer.progress()` | 経過率 `[0,1]`。0 msの予算なら1 |
+### コンストラクタ / reset
 
-時間と経過率は `double` です。全操作がO(1)です。時間確認を間引く場合は、1バッチの最悪時間と出力にかかる時間を予算から差し引きます。
+```cpp
+explicit Timer(double limit_ms);
+void reset();
+```
+
+構築した時点を起点とします。`reset()` は同じ時間予算のまま起点を現在に移します。
+
+**制約**
+
+- `limit_ms` は有限な非負値。
+
+**計算量**　$O(1)$
+
+### limit_ms / elapsed_ms / remaining_ms
+
+```cpp
+double limit_ms() const;
+double elapsed_ms() const;
+double remaining_ms() const;
+```
+
+時間予算、起点からの経過時間、現在の残り時間をそれぞれミリ秒で返します。残り時間の下限は0です。
+
+**計算量**　$O(1)$
+
+### expired / progress
+
+```cpp
+bool expired() const;
+double progress() const;
+```
+
+期限に達したか、経過時間が予算に占める割合を返します。割合は最大1で、予算0なら作成直後から期限切れで割合1です。
+
+**計算量**　$O(1)$
 
 ## 使用例
 

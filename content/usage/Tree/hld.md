@@ -59,7 +59,7 @@ HLD();
 explicit HLD(int n);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`[0,n)` に `n` 頂点を作ります。`add_edge` で木を作り、`build` で根を指定します。
 
 **計算量**
 
@@ -219,6 +219,10 @@ aからbの順に {l,r,reversed} を返します。reversed=falseはl→r-1、tr
 | `depth[v]` | 根からの辺数 |
 | `size[v]` | 部分木頂点数 |
 | `head[v]` | heavy pathの先頭 |
+
+### 隣接リスト
+
+`HLD::graph[v]` の各要素は`int` の隣接頂点番号です。辺の登録は `add_edge` を使い、必要な表を `build` で作ります。
 
 ## 使用例
 

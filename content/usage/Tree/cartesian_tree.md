@@ -41,7 +41,7 @@ CartesianTree();
 CartesianTree(const vector<T>& v);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`v` の各位置を頂点とする最小 Cartesian Tree を構築します。
 
 **計算量**
 

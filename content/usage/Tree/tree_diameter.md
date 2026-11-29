@@ -56,7 +56,7 @@ TreeDiameter();
 TreeDiameter(const graph& g);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`g` を重みなしの無向木として前計算します。隣接頂点は `g[v]` に格納します。
 
 **計算量**
 
@@ -76,7 +76,7 @@ WeightedTreeDiameter();
 WeightedTreeDiameter(const Graph& g);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`g` を非負の重みを持つ無向木として前計算します。各隣接要素は `{to,weight}` です。
 
 **計算量**
 

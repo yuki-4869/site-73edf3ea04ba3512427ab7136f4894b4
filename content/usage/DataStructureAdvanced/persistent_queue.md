@@ -1,20 +1,63 @@
 # 永続キュー
 
-末尾追加と先頭削除を行う FIFO キューです。更新の結果を版として受け取り、過去のどの版からでも新しい版を作れます。
+FIFO キューの末尾追加と先頭削除を行います。更新結果の `Version` を保存すると、どの版からも別の履歴に分岐できます。空版以外は、同じ `PersistentQueue<T>` が発行した版を渡します。
 
 ## API
 
-`PersistentQueue<T> q(P)` は、全ての版を通して高々 $P$ 回の `push` が行われるものとして記憶域を予約します。空の版は `PersistentQueue<T>::Version{}` で作ります。
+### コンストラクタ・Version
 
-| 操作 | 戻り値と内容 | 時間 |
-| --- | --- | --- |
-| `q.push(v, x)` | `Version`。版 `v` の末尾に `x` を追加した版 | $O(\log(P+2))$ |
-| `q.front(v)` | `T`。版 `v` の先頭要素をコピーして返す | $O(\log(P+2))$ |
-| `q.pop(v)` | `Version`。版 `v` の先頭を削除した版 | $O(1)$ |
-| `q.size(v)` | `int`。版 `v` の要素数 | $O(1)$ |
-| `q.empty(v)` | `bool`。版 `v` が空なら真 | $O(1)$ |
+```cpp
+explicit PersistentQueue(int max_pushes);
+Version() = default;
+```
 
-`front` と `pop` は空の版に使えません。空版と、そのインスタンスが発行した版を渡します。表の計算量は `T` のコピー・ムーブを $O(1)$ とします。予約する領域は $O(P\log(P+2))$。各版の値は末尾ノードと長さの組なので保持に $O(1)$ です。先頭は末尾から長さ分だけダブリングでさかのぼって求めます。
+`max_pushes` に全版を通した `push` の総回数の上限を指定します。`Version{}` が空の版です。版のコピーに要素のコピーは発生しません。
+
+**制約**
+
+- 上限は非負。
+
+**計算量**　予約領域 $O(P\log(P+2))$、版の構築・コピー $O(1)$。$P$ は `max_pushes`。
+
+### push
+
+```cpp
+Version push(Version version, T value);
+```
+
+`version` の末尾に `value` を追加した新しい版を返します。渡した版は引き続き使えます。
+
+**制約**
+
+- 構築時に指定した全版の追加回数上限を超えない。
+
+**計算量**　$O(\log(P+2))$
+
+### front / pop
+
+```cpp
+T front(Version version) const;
+Version pop(Version version) const;
+```
+
+`front` は先頭要素のコピーを返します。`pop` は先頭を除いた新しい版を返します。要素が1個なら空版を返します。
+
+**制約**
+
+- 空でない版を渡す。
+
+**計算量**　`front` は $O(\log(P+2))$、`pop` は $O(1)$。
+
+### size / empty
+
+```cpp
+int size(Version version) const;
+bool empty(Version version) const;
+```
+
+指定した版の要素数・空判定を返します。
+
+**計算量**　$O(1)$
 
 ## 使用例
 

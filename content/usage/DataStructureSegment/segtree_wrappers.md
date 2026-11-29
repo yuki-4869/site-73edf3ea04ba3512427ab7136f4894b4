@@ -98,7 +98,7 @@ SegMaxSubarrayは空部分列を認めません。SegAffineはf[r-1]∘...∘f[l
 SegMinMax(const vector<ll>&a);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`a[i]` を葉 `{a[i],a[i]}` に変換し、区間最小値と最大値を同時に管理します。
 
 **計算量**
 
@@ -108,7 +108,7 @@ SegMinMax(const vector<ll>&a);
 SegArgMax(const vector<ll>&a);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`a[i]` を値と0始まりの位置を持つ葉に変換し、区間最大値とその最左位置を管理します。
 
 **計算量**
 
@@ -118,7 +118,7 @@ SegArgMax(const vector<ll>&a);
 SegArgMin(const vector<ll>&a);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`a[i]` を値と0始まりの位置を持つ葉に変換し、区間最小値とその最左位置を管理します。
 
 **計算量**
 
@@ -128,7 +128,7 @@ SegArgMin(const vector<ll>&a);
 SegMaxSubarray(const vector<ll>&a);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`a[i]` を長さ1の非空区間として初期化し、最大連続部分列和を管理します。
 
 **計算量**
 
@@ -138,7 +138,7 @@ SegMaxSubarray(const vector<ll>&a);
 SegBracket(const string&s);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+`s` の各文字を括弧1個の状態に変換します。`'('` と `')'` で構成される文字列を渡します。
 
 **計算量**
 

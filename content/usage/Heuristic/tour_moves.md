@@ -1,16 +1,50 @@
 # 巡回路の交換・挿入近傍
 
-閉路を順序列で表し、交換または1点移動で変更される辺だけを計算します。移動方向によってコストが異なる場合にも使えます。対称コストの区間反転は [巡回路2-opt](two_opt.md) で扱えます。
+閉じた巡回路の交換・移動を扱います。配列には頂点IDを巡回順に並べ、末尾から先頭にも辺があるとみなします。`distance(u,v)` は有向コストにも対応します。対称コストでの区間反転は [巡回路2-opt](two_opt.md) を使います。差分の型はコスト型に従い、減算と合計を表せる符号付き整数などを使います。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::tour_swap_delta(tour,i,j,distance)` | 添字 `i,j` の交換による「変更後 − 変更前」 | O(1) |
-| `ahc::tour_relocate_delta(tour,from,after,distance)` | 1点移動による「変更後 − 変更前」 | O(1) |
-| `ahc::tour_relocate(tour,from,after)` | `from` の頂点を `after` の頂点の直後へ移す | O(1+差の絶対値) |
+### tour_swap_delta
 
-添字はすべて変更前の列に対する0-indexedです。閉路の末尾に始点を重複させません。 `after` が `from` または閉路上の直前の位置なら差分は0で、操作は列を変更しません。交換の適用には `std::swap` を使います。交換は、2位置が閉路上で隣接する場合に3辺、その他では4辺を直接評価します。頂点数が2以下なら交換差分は0です。費用関数 `distance(u,v)` は同じ頂点対に対して一定で、ここでは定数時間を想定します。費用の中間和と差分が収まる符号付き型を返してください。
+```cpp
+template<class Distance> auto tour_swap_delta(std::span<const int> tour, std::size_t i, std::size_t j, Distance&& distance);
+```
+
+添字 `i,j` の頂点を交換したときのコスト差（変更後−変更前）を返します。配列は参照だけで読むため、採用時は自分で交換します。
+
+**制約**
+
+- `i,j` は `[0,tour.size())`。
+
+**計算量**　コスト評価を定数時間として $O(1)$
+
+### tour_relocate_delta
+
+```cpp
+template<class Distance> auto tour_relocate_delta(std::span<const int> tour, std::size_t from, std::size_t after, Distance&& distance);
+```
+
+元の添字 `from` の頂点を、元の添字 `after` の頂点の直後に移した場合のコスト差を返します。同一点指定やもともと直後にある場合、差は0です。
+
+**制約**
+
+- `from,after` は移動前の `[0,tour.size())`。
+
+**計算量**　コスト評価を定数時間として $O(1)$
+
+### tour_relocate
+
+```cpp
+void tour_relocate(std::span<int> tour, std::size_t from, std::size_t after);
+```
+
+`tour_relocate_delta` と同じ移動を配列に反映します。`after` は元の配列の添字です。
+
+**制約**
+
+- `from,after` は移動前の `[0,tour.size())`。
+
+**計算量**　$O(|\text{from}-\text{after}|+1)$
 
 ## 使用例
 

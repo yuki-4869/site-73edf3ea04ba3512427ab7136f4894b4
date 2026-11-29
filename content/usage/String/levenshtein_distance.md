@@ -7,10 +7,15 @@
 ## levenshtein_distance
 
 ```cpp
-levenshtein_distance(a, b);  // std::size_t
+// (1)
+template<class SeqA, class SeqB>
+auto levenshtein_distance(const SeqA& a, const SeqB& b)
+    -> decltype(a.size(), b.size(), std::size_t{});
+// (2)
+std::size_t levenshtein_distance(std::string_view a, std::string_view b);
 ```
 
-- `std::string`、`std::string_view`、文字列リテラル、`std::vector<T>`、`std::array<T, N>` などを渡せます。
+- (1) は `std::string`、`std::vector<T>`、`std::array<T,N>` などの列、(2) は `std::string_view` に変換できる文字列を受け取ります。どちらも最小編集回数を `std::size_t` で返します。
 - 文字列リテラルは `std::string_view` として扱います。汎用版では両方の列が `size()` と `operator[]` を持ち、要素を両方向から `==` で等値比較できる必要があります。入力は変更しません。
 - `std::string` に格納した UTF-8 はバイト単位で比較します。Unicode コードポイント単位の距離は、デコード済みの `std::u32string` を渡して求められます。
 - 両方とも空なら `0`、片方だけ空ならもう片方の長さを返します。

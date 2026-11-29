@@ -1,20 +1,68 @@
 # 動的な重み付き抽選
 
-各IDに非負の整数重みを持たせ、重みの総和から抽選します。重みの更新が混ざるケースや、不採用になった候補の重みを0にして抽選対象から外すケースに使えます。
+各要素の非負整数重みを更新し、重み付きの順序で指定順位に対応する添字を取得します。抽選では全重みが正のとき `select(rng.below(total()))` とすると、各添字は重みに比例した確率で選ばれます。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::WeightedSampler(n)` | 全重み0で構築 | O(N) |
-| `ahc::WeightedSampler(weights)` | `span<const Weight>` から構築 | O(N) |
-| `ws.size()`, `ws.total()`, `ws.weight(i)` | 要素数、重みの総和、1要素の重み | O(1) |
-| `ws.set(i,value)` | 指定した重みを置換 | O(log N) |
-| `ws.select(rank)` | `rank` が属する要素の添字 | O(log N) |
+### コンストラクタ・Weight
 
-`Weight` は `uint64_t` です。全重みの和も `uint64_t` に収めます。 `select(rank)` は累積和が初めて `rank` を超える0-indexedの添字を返します。 `rank` の範囲は `[0,ws.total())` で、全重み0のときは抽選を行いません。 `rng.below(ws.total())` を渡すと重みに比例した抽選になります。領域はO(N)です。Fenwick木の葉数を次の2冪まで広げ、追加した葉の重みを0にします。抽選の二分探索で範囲チェックと重みに応じた分岐を省けます。Fenwick木の要素数は元の要素数の2倍未満です。
+```cpp
+explicit WeightedSampler(std::size_t n);
+explicit WeightedSampler(std::span<const Weight> weights);
+using Weight = std::uint64_t;
+```
 
-構築時や重み更新時に、総重みの8分の7以上を占める要素が見つかれば、その要素の抽選範囲を保持します。その範囲の `rank` ではO(1)で添字を返します。
+`(n)` は全重み0、`(weights)` は列をコピーして線形時間で構築します。
+
+**制約**
+
+- 重みの合計は `UINT64_MAX` 以下。
+
+**計算量**　時間・領域 $O(N+1)$
+
+### size / weight / total
+
+```cpp
+std::size_t size() const;
+Weight weight(std::size_t i) const;
+Weight total() const;
+```
+
+要素数、位置 `i` の重み、全重みを返します。
+
+**制約**
+
+- `weight` の `i` は `[0,size())`。
+
+**計算量**　$O(1)$
+
+### set
+
+```cpp
+void set(std::size_t i, Weight value);
+```
+
+位置 `i` の重みを `value` に置き換えます。0にすればその添字は抽選から外れます。
+
+**制約**
+
+- `0 <= i < size()`。更新後の合計が `UINT64_MAX` 以下。
+
+**計算量**　$O(\log(N+2))$
+
+### select
+
+```cpp
+std::size_t select(Weight rank) const;
+```
+
+添字を重みの回数ずつ並べた列の0始まり `rank` 番目を返します。重み0の位置は飛ばします。構築・更新時に全体の8分の7以上を占める要素を検出した場合、その要素の区間では $O(1)$ で返せます。
+
+**制約**
+
+- `0 <= rank < total()`
+
+**計算量**　$O(\log(N+2))$
 
 ## 使用例
 

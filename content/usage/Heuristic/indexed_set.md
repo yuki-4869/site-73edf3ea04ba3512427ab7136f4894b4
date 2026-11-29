@@ -1,20 +1,69 @@
 # 整数IDの動的集合
 
-`0..universe-1` のうち、現在有効なIDを密な配列で保持します。候補の追加・削除が多く、有効なIDから一様に1つ選びたいときに使えます。
+範囲 $[0,U)$ の整数を持つ集合です。ランダムに要素を選ぶ用途では非空を確認し、`values()` の添字を一様に選びます。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::IndexedSet(universe)` | 0以上の `universe` で空集合を構築 | O(universe) |
-| `active.size()`, `active.empty()` | 要素数、空なら `true` | O(1) |
-| `active.values()` | 要素列への `span<const int>` | O(1) |
-| `active.contains(id)` | 所属していれば `true` | O(1) |
-| `active.insert(id)` | 新規に追加したら `true` | 償却O(1) |
-| `active.erase(id)` | 削除できたら `true` | O(1) |
-| `active.clear()` | 全要素を削除 | O(size) |
+### コンストラクタ
 
-IDは0-indexedです。削除時に列の末尾要素を空いた位置に移すため、列の順序は変わります。 `values()` は変更後に取得し直します。非空なら `values()[rng.below(active.size())]` で一様に抽選できます。 `rng.below()` は [高速乱数](random.md) の整数抽選です。領域はO(universe)です。
+```cpp
+explicit IndexedSet(int universe);
+```
+
+`universe` を上限とする空集合を作ります。
+
+**制約**
+
+- `universe >= 0`
+
+**計算量**　時間・領域 $O(U+1)$
+
+### size / empty
+
+```cpp
+int size() const;
+bool empty() const;
+```
+
+集合の要素数と空判定を返します。
+
+**計算量**　$O(1)$
+
+### values
+
+```cpp
+std::span<const int> values() const;
+```
+
+保持中の全要素を `span` で参照します。削除では末尾と入れ替えるため順序は変わります。集合を更新した後は参照を取り直します。
+
+**計算量**　取得 $O(1)$、全走査 $O(\text{size})$
+
+### contains / insert / erase
+
+```cpp
+bool contains(int value) const;
+bool insert(int value);
+bool erase(int value);
+```
+
+`contains` は所属判定。`insert` と `erase` は集合が変わったときに `true`、すでに挿入済みまたは未登録なら `false`。
+
+**制約**
+
+- `0 <= value < universe`
+
+**計算量**　挿入は償却 $O(1)$。所属判定と削除は $O(1)$。
+
+### clear
+
+```cpp
+void clear();
+```
+
+全要素を取り除きます。同じ範囲に再度追加できます。
+
+**計算量**　削除する要素数に比例。
 
 ## 使用例
 

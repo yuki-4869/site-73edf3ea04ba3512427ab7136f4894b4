@@ -1,18 +1,62 @@
 # 動的2次元空間バケット
 
-平面を正方形のバケットに区切り、点のIDを保持します。動く点が多く、狭い長方形の中にある点を繰り返し取得するときに使えます。
+ID付きの点を整数座標に置き、移動・削除と長方形内の列挙を行います。異なるIDが同座標にあってもよく、負の座標にも対応します。
 
 ## API
 
-| API | 返り値・使い方 | 計算量 |
-| --- | --- | --- |
-| `ahc::SpatialBuckets2D(universe,bucket_size)` | 空の点集合を構築。辺長は正 | O(universe) |
-| `points.get(id)` | `optional<Point>`。未登録で `nullopt` | O(1) |
-| `points.set(id,x,y)` | 点を登録、または既存の点を移動 | 償却期待O(1) |
-| `points.erase(id)` | 点を削除し、登録済みなら `true` | 期待O(1) |
-| `points.query_box(x0,y0,x1,y1)` | `[x0,x1) × [y0,y1)` 内のID列 | 期待O(1+B+K) |
+### コンストラクタ・Point
 
-`Point` は `pair<int,int>` です。IDは `[0,universe)`、負座標も使えます。異なるIDを同じ座標に登録できます。長方形端点は `long long` なので、座標 `INT_MAX` を含めるには右端を `1LL+INT_MAX` にできます。出力順は任意です。Bは調べるバケット数、Kは範囲をチェックする点数です。箱が広く、交差するバケット数が登録バケット数を超えるときは全登録点を走査します。使用領域はO(universe)です。
+```cpp
+SpatialBuckets2D(int universe, int bucket_size);
+using Point = std::pair<int,int>;
+```
+
+`[0,universe)` のIDを持つ空の集合を作ります。`bucket_size` は1個のバケットの一辺の長さ。`Point` は `{x,y}` です。
+
+**制約**
+
+- `universe >= 0`、`bucket_size > 0`
+
+**計算量**　時間・領域 $O(\text{universe}+1)$
+
+### get / set
+
+```cpp
+std::optional<Point> get(int id) const;
+void set(int id, int x, int y);
+```
+
+`get` は指定IDの座標を返します。未登録なら `nullopt`。`set` は点の新規登録または移動を行います。
+
+**制約**
+
+- IDは `[0,universe)`、座標は `int`。
+
+**計算量**　取得 $O(1)$、登録は償却期待 $O(1)$
+
+### erase
+
+```cpp
+bool erase(int id);
+```
+
+指定IDを削除します。存在すれば `true`、未登録なら `false` です。
+
+**制約**
+
+- IDは `[0,universe)`。
+
+**計算量**　期待 $O(1)$
+
+### query_box
+
+```cpp
+std::vector<int> query_box(long long x0, long long y0, long long x1, long long y1) const;
+```
+
+$[x_0,x_1)\times[y_0,y_1)$ 内の点のIDを任意順で返します。空の箱は空配列です。箱が広い場合は登録済みバケットを走査します。右端を `1LL+INT_MAX` にすると、座標 `INT_MAX` を含められます。
+
+**計算量**　調べるバケット数・点数を $B,K$ として期待 $O(1+B+K)$。
 
 ## 使用例
 

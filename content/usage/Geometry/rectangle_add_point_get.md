@@ -1,19 +1,50 @@
 # 長方形加算・点取得
 
+座標平面で長方形に重みを加え、点に集まった重みの和を求めます。問い合せる点だけを最初に登録します。登録後の `add` と `get` は任意の順に呼べます。`T` は ACL の Fenwick 木が使える整数型または `modint` などを指定し、整数の途中計算と符号反転は型に収めます。`codecf` では `<atcoder/fenwicktree>` を追加します。
+
 ## API
 
-`RectangleAddPointGet<T> data(points);` で、照会に使う座標を `vector<pll>` でまとめて登録します。座標は `long long` で、点の重複は可です。
+### コンストラクタ
 
-| 操作 | 返り値と内容 |
-| --- | --- |
-| `data.add(l,d,r,u,w)` | `void`。半開長方形 `[l,r)×[d,u)` に重み `w` を加算 |
-| `data.get(x,y)` | `T`。登録済みの点 `(x,y)` に、これまでの追加が与えた重みの和 |
+```cpp
+explicit RectangleAddPointGet(vector<pll> query_points);
+```
 
-`l<=r`、`d<=u`。面積0の長方形は寄与0です。長方形の座標は構築時に不要です。重み型 `T` は ACL Fenwick 木で使える `long long` や `modint` などを使います。整数では符号反転と計算途中の和が型に収まるようにします。`codecf` では `<atcoder/fenwicktree>` を追加します。
+`query_points` に照会点 `{x,y}` を列挙します。重複可で、長方形の位置は後から指定できます。
 
-## 計算量
+**制約**
 
-登録点数を $P$ とすると、座標圧縮した2次元 Fenwick 木の構築は $O(P\log^2(P+2))$、領域は $O(P\log(P+2))$。加算・取得はそれぞれ $O(\log^2(P+2))$ です。
+- 登録点数は `INT_MAX` 以下。
+
+**計算量**　登録点数 $P$ として時間 $O(P\log^2(P+2))$、領域 $O(P\log(P+2))$。
+
+### add
+
+```cpp
+void add(ll left,ll bottom,ll right,ll top,T weight);
+```
+
+半開長方形 `[left,right) × [bottom,top)` に `weight` を加えます。幅または高さが0なら寄与はありません。
+
+**制約**
+
+- `left <= right`、`bottom <= top`
+
+**計算量**　$O(\log^2(P+2))$
+
+### get
+
+```cpp
+T get(ll x,ll y);
+```
+
+点 `(x,y)` を含む、これまでに追加した長方形の重みの合計を返します。点が左辺・下辺上なら含み、右辺・上辺上なら含みません。
+
+**制約**
+
+- 構築時に登録した点を指定。
+
+**計算量**　$O(\log^2(P+2))$
 
 ## 使用例
 

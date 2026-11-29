@@ -1,14 +1,23 @@
 # 木の距離別頂点対数
 
+重みなし無向木の頂点対を距離ごとに数えます。先に [重心分解](centroid_decomposition.md) を貼ります。
+
 ## API
 
-`tree_distance_frequency(g)` は重みなし無向木の隣接リスト `graph` を受け取り、長さ $N$ の `vector<long long>` を返します。`result[d]` は距離 $d$ の無順序頂点対の数です。同じ頂点を 2 回選ぶ組を除くため、`result[0]` は 0 です。
+### tree_distance_frequency
 
-各辺を両方向に登録します。頂点は 0 始まりで、空入力にも対応します。整数畳み込みの長さ制限に合わせて $N\le 2^{23}$ です。先に [重心分解](centroid_decomposition.md) を貼り、`codecf` では `<atcoder/convolution>` を追加します。
+```cpp
+std::vector<long long> tree_distance_frequency(const graph& g);
+```
 
-## 計算量
+`g` は無向木の隣接リストです。戻り値は長さ $N$ で、`result[d]` は異なる2頂点からなる距離 `d` の無順序対の個数です。`result[0]` は0。空の入力は空配列を返します。重心ごとに深さの頻度を畳み込み、同じ枝内で完結する組を引きます。
 
-各重心で、全ての深さの頻度の自己畳み込みから、同じ枝に属する組の寄与を引きます。残るのはその重心を通るパスの数です。時間 $O(N\log^2(N+2))$、領域 $O(N\log(N+2))$ です。
+**制約**
+
+- 非空なら連結な無向木。各辺を両方向に登録し、頂点は0始まり。
+- $N\le 2^{23}$。`codecf` では `<atcoder/convolution>` を追加。
+
+**計算量**　時間 $O(N\log^2(N+2))$、領域 $O(N\log(N+2))$。
 
 ## 使用例
 

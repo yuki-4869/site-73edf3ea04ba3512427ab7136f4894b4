@@ -36,7 +36,7 @@ Mo();
 explicit Mo(int n);
 ```
 
-指定したサイズ・初期データ・演算でオブジェクトを構築します。
+配列長 `n` を設定し、クエリの登録列を空にします。`n >= 0` が必要です。
 
 **計算量**
 
@@ -73,7 +73,7 @@ void run( AddLeft add_left, AddRight add_right, RemoveLeft remove_left, RemoveRi
 void run( Add add, Remove remove, Output output );
 ```
 
-並べ替えた各クエリでoutput(id)を呼びます。5引数版は左右を別操作、3引数版は左右共通操作です。
+並べ替えた各クエリで `output(id)` を呼び、`id` は登録順です。5引数版は左右別に追加・削除を行い、3引数版は左右で同じ処理を使います。端を動かす順は `add_left(--L)`、`add_right(R++)`、`remove_left(L++)`、`remove_right(--R)`。各コールバックは値ではなく配列の添字を受け取ります。
 
 **計算量**
 
@@ -90,6 +90,10 @@ int size() const;
 **計算量**
 
 - O(1)。
+
+## 登録クエリと実行順
+
+`n` は配列長、`left[id]` と `right[id]` は登録した半開区間の端点です。`order` に `build()` が求めた処理順のクエリIDが入ります。これらは参照に使えます。クエリは左右の配列を直接書き換えず `add_query` で登録します。
 
 ## 使用例
 

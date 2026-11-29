@@ -180,6 +180,26 @@ ll node_count(ll v) const;
 
 - O(1)。
 
+## BinaryTrie::get_node / get_prefix_node
+
+```cpp
+ll get_node(ll x) const;
+ll get_prefix_node(ll prefix, int digits) const;
+```
+
+`get_node(x)` は現在の値 `x` を表す葉の番号を返します。`get_prefix_node(prefix,digits)` は、現在の値を `B+1` ビットに広げたときの上位 `digits` ビットをたどり、対応するノード番号を返します。どちらも `xor_all` の結果を反映し、該当する値がなければ `-1` です。根の番号は0で、非空時の `get_prefix_node(0,0)` が根です。
+
+**制約**
+
+- `0 <= x < (1LL << (B+1))`
+- `0 <= digits <= B+1`、`0 <= prefix < (1LL << digits)`
+
+**計算量**　完全一致は $O(B+1)$、上位桁は $O(1+\text{digits})$。
+
+### ノード番号と内部ビット
+
+`B` は最上位ビット位置（60）です。公開型 `N` の `ch[0]` と `ch[1]` は内部表現での子番号（未割当は `-1`）、`cnt` はその下の現在の要素数です。`t` はノード配列、`lazy` は全体 XOR マスクです。内部のビットをたどる `child(v,bit)` と、XOR 済みの値で検索する上記2関数を使い分けます。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -187,7 +207,11 @@ ll node_count(ll v) const;
 ```cpp
 BinaryTrie bt; bt.insert(5); bt.insert(10);
 assert(bt.min_xor(7)==2 && bt.kth(0)==5);
-bt.xor_all(3); assert(bt.count(6)==1); bt.erase(6);
+bt.xor_all(3);
+assert(bt.get_node(6)!=-1 && bt.count(6)==1);
+auto prefix=bt.get_prefix_node(3,BinaryTrie::B);  // 上位60ビットが3
+assert(bt.node_count(prefix)==1);
+bt.erase(6);
 assert(bt.size()==1);
 ```
 

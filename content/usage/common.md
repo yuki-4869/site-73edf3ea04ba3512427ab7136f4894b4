@@ -79,8 +79,8 @@ Nは要素・頂点数、Mは辺数、sigmaは異なる値数など、各ペー�
 | 使用するライブラリ | codecfへの追加 |
 | --- | --- |
 | マンハッタン最小全域木 | `#include <atcoder/dsu>` |
-| 極大周期区間の列挙 | `#include <atcoder/string>` |
-| 静的区間の異なる値の個数 | `#include <atcoder/fenwicktree>` |
+| 極大周期区間の列挙・接尾辞配列とLCP | `#include <atcoder/string>` |
+| 静的区間の異なる値の個数・静的区間転倒数・長方形加算と点取得 | `#include <atcoder/fenwicktree>` |
 | 最小 Steiner 木 | `#include <atcoder/dsu>` |
 | 木の距離別頂点対数・ワイルドカード付き文字列照合 | `#include <atcoder/convolution>` |
 | セグ木ラッパー・汎用セグ木雛形 | `#include <atcoder/segtree>` |

@@ -23,6 +23,9 @@ OUT.mkdir(parents=True,exist_ok=True)
 SITE = Path(__file__).resolve().parents[1]
 TEMPLATES = {'code':'template.cpp','codet':'Templates/multiple_test_cases.cpp','codecf':'Templates/codeforces.cpp'}
 HEADERS = {
+    'Geometry/rectangle_add_point_get.cpp':['atcoder/fenwicktree'],
+    'DataStructureBasic/static_range_inversions.cpp':['atcoder/fenwicktree'],
+    'String/suffix_array_index.cpp':['atcoder/string'],
     'DataStructureBasic/static_range_count_distinct.cpp':['atcoder/fenwicktree'],
     'Graph/minimum_steiner_tree.cpp':['atcoder/dsu'],
     'Tree/tree_distance_frequency.cpp':['atcoder/convolution'],
@@ -36,6 +39,7 @@ HEADERS = {
     'Snippets/lazy_segtree_custom.cpp':['atcoder/lazysegtree'],
 }
 PASTE_DEPENDENCIES = {
+    'DataStructureBasic/static_range_inversions.cpp':'Search/mo.cpp',
     'Geometry/furthest_pair.cpp':'Geometry/convex_hull.cpp',
     'Tree/tree_distance_frequency.cpp':'Tree/centroid_decomposition.cpp',
     'MathNumberTheory/summatory_totient.cpp':'MathNumberTheory/linear_sieve.cpp',

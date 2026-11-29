@@ -127,5 +127,17 @@
   "MathNumberTheory/summatory_totient.cpp": "b44db6f0aa90ebbe4cb65a79e9796fa047763215",
   "String/wildcard_pattern_matching.cpp": "6128e0cd3b4042ba0e4ad23c0120b2d9dc1dcbc8",
   "Tree/rooted_subtree_isomorphism.cpp": "2c527c66e9f5c938fb9b354e5e3ce4eeaf3c591d",
-  "Tree/tree_distance_frequency.cpp": "38bbe049968843887cd8b0af4660adb2441b2cef"
+  "Tree/tree_distance_frequency.cpp": "38bbe049968843887cd8b0af4660adb2441b2cef",
+  "DataStructureBasic/static_range_inversions.cpp": "95af95d86f7dc74a27c41e7430bbe51a0a0060d6",
+  "DataStructureSegment/dual_segtree.cpp": "9c6ec0c8d912dd367a3c00624ee805ab7947cb95",
+  "DiscreteConvexity/min_plus_convolution_convex.cpp": "b2a83bec7833d2fb6d18b8ec8a3c0fb4c25f7871",
+  "Geometry/rectangle_add_point_get.cpp": "559ad8cc14b31a321b7369f06ec1f8e60fa8ed8a",
+  "Graph/cycle_detection.cpp": "ce65a9e14317dfb398c391730a7f5e4f01a01f93",
+  "Graph/two_sat.cpp": "a0591dd692788f4d5cac88b1ea91c753a6c7096d",
+  "LinearAlgebra/matrix_det_inverse.cpp": "9406a248a573da575dc83cb9cdee96690f4c2db1",
+  "MathNumberTheory/enumerate_quotients.cpp": "4e0cbc6fddb17f2b1751589e4905d88c65a351e7",
+  "MathNumberTheory/floor_sum_signed.cpp": "340baccd6165561e2584e6d67fcac0c584dfcd63",
+  "MathNumberTheory/kth_root_integer.cpp": "196a36fafddb4bb3fe90e8c543d603c7ae50cb75",
+  "String/suffix_array_index.cpp": "4346e3b20f343fef5d401e4b8c597fe3f8f146ef",
+  "String/z_array.cpp": "2accb3f49f366fac06b45686eb1c938e8bb067f3"
 }

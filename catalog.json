@@ -84,6 +84,13 @@
     "categoryId": "DataStructureBasic"
   },
   {
+    "title": "静的区間転倒数",
+    "path": "DataStructureBasic/static_range_inversions.cpp",
+    "description": "更新のない配列の任意区間で厳密な転倒数を一括計算",
+    "category": "基礎データ構造",
+    "categoryId": "DataStructureBasic"
+  },
+  {
     "title": "Disjoint Sparse Table",
     "path": "DataStructureSegment/disjoint_sparse_table.cpp",
     "description": "静的な結合的区間積をO(1)で取得、非可換演算にも対応",
@@ -147,6 +154,13 @@
     "categoryId": "DataStructureSegment"
   },
   {
+    "title": "双対セグメント木",
+    "path": "DataStructureSegment/dual_segtree.cpp",
+    "description": "区間に写像を適用し、1点の値を取得・上書き",
+    "category": "区間データ構造",
+    "categoryId": "DataStructureSegment"
+  },
+  {
     "title": "動的連結性（オンライン）",
     "path": "DataStructureAdvanced/dynamic_connectivity.cpp",
     "description": "辺の追加・削除、連結判定、成分サイズ・集計",
@@ -206,6 +220,13 @@
     "title": "Deque CHT",
     "path": "DiscreteConvexity/deque_cht.cpp",
     "description": "傾きの追加順とqueryの x の順序に制約",
+    "category": "CHT・離散凸性",
+    "categoryId": "DiscreteConvexity"
+  },
+  {
+    "title": "片側凸の min-plus 畳み込み",
+    "path": "DiscreteConvexity/min_plus_convolution_convex.cpp",
+    "description": "片方が凸な列の min-plus 畳み込みを単調性で高速に計算",
     "category": "CHT・離散凸性",
     "categoryId": "DiscreteConvexity"
   },
@@ -318,6 +339,20 @@
     "title": "最小 Steiner 木",
     "path": "Graph/minimum_steiner_tree.cpp",
     "description": "少数の指定頂点を最小コストでつなぎ、入力辺 ID を復元",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "2-SAT",
+    "path": "Graph/two_sat.cpp",
+    "description": "OR節・含意・値の固定から、充足判定と割り当てを取得",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "有向・無向グラフの閉路復元",
+    "path": "Graph/cycle_detection.cpp",
+    "description": "閉路を1つ検出し、順に通る頂点と入力辺IDを復元",
     "category": "グラフ",
     "categoryId": "Graph"
   },
@@ -504,6 +539,27 @@
     "categoryId": "MathNumberTheory"
   },
   {
+    "title": "符号付き floor_sum",
+    "path": "MathNumberTheory/floor_sum_signed.cpp",
+    "description": "負の係数を含む床関数の和を整数で正確に計算",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "床商の区間列挙",
+    "path": "MathNumberTheory/enumerate_quotients.cpp",
+    "description": "⌊N/i⌋ が一定の区間を両端付きで列挙",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "整数 k 乗根",
+    "path": "MathNumberTheory/kth_root_integer.cpp",
+    "description": "uint64_t 全域の k 乗根を整数演算で切り捨て",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
     "title": "第二種スターリング数",
     "path": "MathCombinatorics/stirling_second.cpp",
     "description": "ACL dynamic_modint を使用",
@@ -549,6 +605,13 @@
     "title": "行列累乗",
     "path": "LinearAlgebra/matrix_power.cpp",
     "description": "mod・min-plus・真偽値の累乗、ベクトルへの適用、累乗和、複数クエリ用の二乗前計算",
+    "category": "線形代数",
+    "categoryId": "LinearAlgebra"
+  },
+  {
+    "title": "行列式・逆行列",
+    "path": "LinearAlgebra/matrix_det_inverse.cpp",
+    "description": "素数 mod などの厳密な体上で行列式と逆行列を計算",
     "category": "線形代数",
     "categoryId": "LinearAlgebra"
   },
@@ -721,6 +784,20 @@
     "categoryId": "String"
   },
   {
+    "title": "Zアルゴリズム",
+    "path": "String/z_array.cpp",
+    "description": "文字列や値の列で各位置からの共通接頭辞長を一括計算",
+    "category": "文字列",
+    "categoryId": "String"
+  },
+  {
+    "title": "接尾辞配列・LCP",
+    "path": "String/suffix_array_index.cpp",
+    "description": "接尾辞の順位と共通接頭辞長、部分文字列の辞書順を取得",
+    "category": "文字列",
+    "categoryId": "String"
+  },
+  {
     "title": "偏角ソート",
     "path": "Geometry/argument_sort.cpp",
     "description": "整数座標の点を偏角順に整列",
@@ -794,6 +871,13 @@
     "title": "平面上の最遠点対",
     "path": "Geometry/furthest_pair.cpp",
     "description": "整数座標点の最大ユークリッド距離を回転キャリパーで計算",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
+    "title": "長方形加算・点取得",
+    "path": "Geometry/rectangle_add_point_get.cpp",
+    "description": "照会点を先に登録して長方形加算と点取得を任意の順で処理",
     "category": "幾何",
     "categoryId": "Geometry"
   },

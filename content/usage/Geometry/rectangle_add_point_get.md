@@ -16,7 +16,9 @@ explicit RectangleAddPointGet(vector<pll> query_points);
 
 - 登録点数は `INT_MAX` 以下。
 
-**計算量**　登録点数 $P$ として時間 $O(P\log^2(P+2))$、領域 $O(P\log(P+2))$。
+先に点を $x$ で圧縮し、$y$ の昇順に点を処理します。各Fenwick木の座標列に昇順・重複なしで追加できるため、座標列を木ごとにソートする処理が省けます。
+
+**計算量**　登録点数 $P$ として時間・領域 $O(P\log(P+2))$。
 
 ### add
 

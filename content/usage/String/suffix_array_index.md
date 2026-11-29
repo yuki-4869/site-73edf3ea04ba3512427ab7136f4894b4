@@ -10,7 +10,7 @@
 explicit SuffixArrayIndex(string_view s);
 ```
 
-`s` をコピーして接尾辞配列・隣接 LCP・区間最小用の木を構築します。空文字列も渡せます。
+`s` をコピーして接尾辞配列と隣接LCPを求め、隣接LCPの区間最小値を引けるようにします。各ブロック内の最小値候補をビット集合にし、ブロック間は疎テーブルで照会します。ブロック幅は文字列長のビット幅に応じて選びます。空文字列も渡せます。
 
 **制約**
 
@@ -55,7 +55,7 @@ int lcp(int i,int j)const;
 
 - `0 <= i,j <= N`
 
-**計算量**　$O(\log(N+2))$
+**計算量**　$O(1)$
 
 ### compare
 
@@ -69,7 +69,7 @@ int compare(int l1,int r1,int l2,int r2)const;
 
 - 両区間は半開で `0 <= l <= r <= N`。空部分文字列も可。
 
-**計算量**　$O(\log(N+2))$
+**計算量**　$O(1)$
 
 ## 使用例
 
@@ -77,6 +77,8 @@ int compare(int l1,int r1,int l2,int r2)const;
 SuffixArrayIndex index("banana");
 if(index.sa()!=vector<int>{5,3,1,0,4,2})std::abort();
 if(index.lcp(1,3)!=3||index.compare(1,4,3,6)!=0)std::abort();
+SuffixArrayIndex repeated(string(96,'a'));
+if(repeated.lcp(2,61)!=35)std::abort();
 ```
 
 Library Checker の対応問題  [suffixarray](https://judge.yosupo.jp/problem/suffixarray)

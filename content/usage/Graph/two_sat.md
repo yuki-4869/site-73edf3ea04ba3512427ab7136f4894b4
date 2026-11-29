@@ -16,7 +16,7 @@ explicit TwoSAT(int n);
 
 - `0 <= n <= INT_MAX/2`
 
-**計算量**　時間・領域 $O(N+1)$
+**計算量**　$O(1)$
 
 ### add_clause
 
@@ -53,9 +53,9 @@ void force(int i,bool f);
 bool satisfiable();
 ```
 
-全節を同時に満たせるなら `true` を返し、割り当てを記録します。含意グラフを反復 DFS で探索します。
+全節を同時に満たせるなら `true` を返し、割り当てを記録します。含意グラフの隣接先を連続した配列に並べ、反復DFSで探索します。節の追加がない場合は、充足可能・不可能のどちらも前回の結果を再利用します。
 
-**計算量**　変数数 $N$、節数 $M$ として時間・領域 $O(N+M)$。
+**計算量**　変数数 $N$、節数 $M$ として初回と節追加後は時間・領域 $O(N+M)$。前回結果を再利用できるときは時間 $O(1)$。
 
 ### answer
 
@@ -79,6 +79,9 @@ sat.add_clause(0,false,1,true);
 sat.implies(0,true,1,true);
 sat.force(0,true);
 if(!sat.satisfiable()||sat.answer()!=vector<bool>{true,true})std::abort();
+if(!sat.satisfiable())std::abort();
+sat.force(0,false);
+if(sat.satisfiable()||sat.satisfiable())std::abort();
 ```
 
 Library Checker の対応問題  [two_sat](https://judge.yosupo.jp/problem/two_sat)

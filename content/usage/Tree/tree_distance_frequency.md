@@ -10,7 +10,7 @@
 std::vector<long long> tree_distance_frequency(const graph& g);
 ```
 
-`g` は無向木の隣接リストです。戻り値は長さ $N$ で、`result[d]` は異なる2頂点からなる距離 `d` の無順序対の個数です。`result[0]` は0。空の入力は空配列を返します。重心ごとに深さの頻度を畳み込み、同じ枝内で完結する組を引きます。
+`g` は無向木の隣接リストです。戻り値は長さ $N$ で、`result[d]` は異なる2頂点からなる距離 `d` の無順序対の個数です。`result[0]` は0。空の入力は空配列を返します。重心ごとに深さの頻度を畳み込み、同じ枝内で完結する組を引きます。頻度列の自乗は順NTTを1回だけ行います。係数の上限は頻度の合計と最大頻度の積です。1つの法で正確に復元できるときはその剰余を使い、上限が法以上なら2つの法から中国剰余定理で復元します。
 
 **制約**
 
@@ -25,6 +25,10 @@ std::vector<long long> tree_distance_frequency(const graph& g);
 graph g={{1},{0,2},{1,3},{2}};
 auto count=tree_distance_frequency(g);
 if(count!=std::vector<long long>{0,3,2,1})std::abort();
+graph path(101);
+for(int v=1;v<101;++v){path[v-1].push_back(v);path[v].push_back(v-1);}
+auto path_count=tree_distance_frequency(path);
+if(path_count[65]!=36||path_count[100]!=1)std::abort();
 ```
 
 [Library Checker の対応問題](https://judge.yosupo.jp/problem/frequency_table_of_tree_distance)

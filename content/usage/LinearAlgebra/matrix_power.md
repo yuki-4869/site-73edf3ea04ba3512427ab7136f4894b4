@@ -11,7 +11,7 @@
 | `MatrixMinPlus` | `min` | 加算 | `MatrixMinPlus::zero()`（未到達） | `0` |
 | `MatrixBool` | OR | AND | `0` | `1` |
 
-- `MatrixMod<>` の既定値は `998244353`。`MatrixMod<1000000007>` も使えます。`2 <= Mod <= 2^30` で、合成数 mod にも対応します。`A[i][j]` に代入する値と、ベクトルの値は $[0,\mathrm{Mod})$ に正規化してください。符号付き整数を行列に代入するには `set` を使います。
+- `MatrixMod<>` の既定値は `998244353`。`MatrixMod<1000000007>` も使えます。`2 <= Mod <= 2^30` で、合成数 mod にも対応します。`A[i][j]` に代入する値と、列ベクトルの値は $[0,\mathrm{Mod})$ に正規化してください。構築後に符号付き整数を代入するには `set` を使います。
 - `MatrixMinPlus` の値型は `long long` です。未到達値は `LLONG_MAX` で、負の辺重みも使えます。途中で実際に加える有限値の和は `long long` に収まり、かつ `LLONG_MAX` 未満である必要があります。平行辺は最小の重みを入れます。min-plus の単位行列は対角が `0`、それ以外が未到達です。
 - `MatrixBool` の行列・ベクトルは `uint8_t` の `0` と `1` を使います。
 - 独自の `SemiringMatrix<Ops>` には `Ops::value_type`、`zero()`、`one()`、`add(a,b)`、`mul(a,b)` を定義します。行列の積や累乗が成立する半環の演算を指定し、値型には `bool` 以外で等値比較できる型を使います。
@@ -23,6 +23,7 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 | 操作 | 戻り値と処理 | 計算量 |
 | --- | --- | --- |
 | `M A(h, w)` | $h\times w$ の零行列を構築 | $O(hw)$ |
+| `MatrixMod<Mod> A(a)` | `vector<vector<T>>` の各要素を取り込んで構築 | $O(1+h+hw)$ |
 | `A.rows()`, `A.cols()` | `size_type` の行数、列数 | $O(1)$ |
 | `A[i]` | `value_type*` または `const value_type*`。`A[i][j]` で要素を参照 | $O(1)$ |
 | `A.set(i, j, x)` | `void`。符号付き 64 bit 整数 `x` を正規化して代入。`MatrixMod` 専用 | $O(1)$ |
@@ -36,6 +37,12 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 | `A.pow(k)` | $A^k$ | $O(N^2+(L+q)T(N))$ |
 | `A.pow_apply(k, v)` | `vector<value_type>` で $A^kv$ | $O(N+\max(0,L-1)T(N)+qN^2)$ |
 | `A.pow_sum(k)` | `pair<M, M>` で $\bigl(A^k,\sum_{0\le i<k}A^i\bigr)$ | $O(N^2+(L+q)T(N))$ |
+
+`MatrixMod<Mod> A(a)` の `a` には、`vvl` や `vector<vmi>` を直接渡せます。各行の長さは同じにしてください。外側の `vector` が空なら $0\times 0$、$h$ 個の行がすべて空なら $h\times 0$ になります。
+
+- 整数型の要素は、負の値も含めて $[0,\mathrm{Mod})$ に正規化します。
+- modint 型は ACL の `static_modint` と `dynamic_modint` に対応します。`T::mod()` は `Mod` と一致させ、各要素の `val()` が返す剰余を取り込みます。`mint` は基本テンプレートで `modint998244353` の別名なので、`vector<vmi>` には `MatrixMod<>` を使えます。`1000000007` の modint には `MatrixMod<1000000007>` を指定します。
+- 構築すると要素は行列にコピーされます。行の長さや modint の法が一致しないときはメッセージを出さず停止します。
 
 累乗の対象は正方行列で、指数は `uint64_t` です。`pow(0)` は単位行列、`pow_apply(0,v)` は `v`、`pow_sum(0)` は単位行列と零行列を返します。
 `pow_sum` の第2要素は、min-plus では長さ $0$ から $k-1$ まででの最小コスト、真偽値ではそのいずれかの長さで到達可能かを表します。$k=0$ の和は空です。
@@ -65,15 +72,20 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 
 ## 使用例
 
+入力をそのまま取り込むなら `MatrixMod<> A(cin_vvl(h, w));` と書けます。
+
 フィボナッチ数 $F_{10}$、$F_0+\cdots+F_9$ と、辺数を指定した最小コスト・到達可否を求めます。
 
 ```cpp
-MatrixMod<> A(2, 2);
-A[0][0] = A[0][1] = A[1][0] = 1;
+vvl a = {{1, 1}, {1, 0}};
+MatrixMod<> A(a);
+vector<vmi> b = {{1, 1}, {1, 0}};
+MatrixMod<> B(b);
 auto fib = A.pow_apply(10, {0, 1});
 auto [power, sum] = A.pow_sum(10);
 MatrixPower powers(A, 1000);
 assert(fib[0] == 55 && power[0][1] == 55 && sum[0][1] == 88);
+assert(B.pow(10)[0][1] == 55);
 assert(powers.pow_apply(10, {0, 1}) == fib);
 
 MatrixMinPlus cost(3, 3);

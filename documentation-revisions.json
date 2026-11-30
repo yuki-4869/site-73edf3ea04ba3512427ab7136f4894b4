@@ -90,7 +90,7 @@
   "Graph/general_matching.cpp": "1bbea0c12a109339bc347ba0334a9fbc4793b6dd",
   "Geometry/rectangle_union_area.cpp": "2b84e946511a02ef1c2e1a8e166c2d3d6069f7cb",
   "String/suffix_automaton.cpp": "46c34ccbfb5f6cd16ec6685bb1e7b1fca33b5a31",
-  "LinearAlgebra/matrix_power.cpp": "1323b3e33d394f5889bb3b6b16b2e71ec0e5bd04",
+  "LinearAlgebra/matrix_power.cpp": "d5023d316d02002949cddf72b25e4f08b2f02ebc",
   "String/levenshtein_distance.cpp": "73dfbd793e813406e11694e486f3d6eb7d236d4c",
   "Graph/kruskal.cpp": "a7aff37374688aa84a3388e3375eaf4f12bd3499",
   "Heuristic/beam_selection.cpp": "073e6710e3b23b08c8b1cb057f3ded8ec4ca82fc",

@@ -604,7 +604,7 @@
   {
     "title": "行列累乗",
     "path": "LinearAlgebra/matrix_power.cpp",
-    "description": "mod・min-plus・真偽値の累乗、ベクトルへの適用、累乗和、複数クエリ用の二乗前計算",
+    "description": "vvl・vector<vmi>からのmod行列構築、mod・min-plus・真偽値の累乗、累乗和、ベクトルへの適用、二乗前計算",
     "category": "線形代数",
     "categoryId": "LinearAlgebra"
   },

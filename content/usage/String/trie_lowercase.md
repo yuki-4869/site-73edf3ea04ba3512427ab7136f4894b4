@@ -35,6 +35,7 @@ L=操作対象文字列の長さ、V=作成済みノード数。Node::cntは接�
 - [TrieAZ::empty](#api-16)
 - [TrieAZ::reserve](#api-17)
 - [TrieAZ::clear](#api-18)
+- [グラフへの変換](#api-19)
 
 </details>
 
@@ -303,6 +304,23 @@ void clear();
 
 - O(ノード数)。
 
+<a id="api-19"></a>
+
+## グラフへの変換
+
+どの関数も根を `0` とするTrieの親子関係を使い、ノード番号をそのまま頂点番号にします。頂点数は `node_count()` です。`go` だけで作ったノードや、文字列削除後に残ったノードも含みます。作成直後や `clear()` の直後は根1頂点だけを返します。
+
+| 関数 | 戻り値 | 辺の向き |
+| --- | --- | --- |
+| `to_graph() const` | `graph` | 親と子の両方向 |
+| `to_weighted_graph() const` | `Graph` | 親と子の両方向 |
+| `to_oneway_graph(bool parent_to_child) const` | `graph` | `true` は親→子、`false` は子→親 |
+| `to_oneway_weighted_graph(bool parent_to_child) const` | `Graph` | `true` は親→子、`false` は子→親 |
+
+`graph` の辺は隣接頂点番号、`Graph` の辺は `{行き先, 1}` です。両方向版は [HLD](../Tree/hld.md) に直接渡せます。
+
+**計算量**　各ノードの `SIG` 個の遷移を走査するので、時間は $O(\mathrm{SIG}\cdot V)$、出力領域は $O(V)$ です。
+
 ## 取得できる情報
 
 | 名前 | 内容 |
@@ -326,6 +344,14 @@ TrieAZ t; t.insert("apple"); t.insert("apple");
 assert(t.count("apple")==2);
 assert(t.prefix_count("a")==2);
 assert(t.erase("apple") && t.count("apple")==1);
+ll child = t.find("a");
+graph g = t.to_graph();
+Graph G = t.to_weighted_graph();
+graph down = t.to_oneway_graph(true);
+Graph up = t.to_oneway_weighted_graph(false);
+assert(g[0] == vl{child} && g[child][0] == 0);
+assert((G[0] == vp{{child, 1}} && up[child] == vp{{0, 1}}));
+assert(down[0] == vl{child} && up[0].empty());
 ```
 
 ## メモリ
@@ -334,6 +360,6 @@ O(SIG×V)。
 
 ## 使用例の確認状況
 
-GCC 13.3.0、`-std=c++23` とACLで、掲載例のコンパイル・実行および `assert` の成功を確認しました。
+`code`・`codet`・`codecf` との組み合わせと掲載例をC++23でコンパイル・実行しました。
 
 元コードの未修正時の結果・検証条件は [C++23での確認結果](../validation.md) を参照してください。

@@ -12,7 +12,7 @@ in[v]はEuler順、out[v]は部分木区間の右端。edge=trueは辺を集約�
 
 **共通の前提**
 
-- 連結な無向木。0<=頂点<N。add_edge後にbuild(root)。辺の値は深い側の頂点のin位置に置きます。
+- 頂点番号は $[0,N)$ です。分解の対象は $N\ge 1$ の連結な無向木です。辺の値を集計する場合は、深い側の頂点の `in` 位置に置きます。
 
 <details>
 <summary>API一覧</summary>
@@ -65,6 +65,20 @@ explicit HLD(int n);
 
 - O(N)。
 
+```cpp
+template<class Edge>
+explicit HLD(const vector<vector<Edge>>& g, int root = 0);
+```
+
+基本テンプレートの `graph` または `Graph` を渡すと、隣接リストを取り込んで `root` を根とするHL分解まで行います。構築直後から `lca` や `path` を使えます。
+
+- `graph` の要素は隣接頂点番号です。`Graph` の要素は `{行き先, 重み}` です。分解には行き先を使い、`dist_edges` はパスの辺数を返します。
+- 各無向辺を双方の隣接リストに1回ずつ入れます。`0 <= root < g.size()` とし、頂点数・頂点番号は `int` に収まる必要があります。
+
+**計算量**
+
+- 時間・領域ともに $O(N)$。
+
 <a id="api-2"></a>
 
 ## HLD::add_edge
@@ -73,7 +87,7 @@ explicit HLD(int n);
 void add_edge(int a, int b);
 ```
 
-無向辺a-bを追加します。LCAで辺重みwを省略した場合は1です。LowLinkでは追加した辺のIDを返します。
+無向辺 `a-b` を双方の隣接リストに追加します。辺を追加して木を作った後に `build` を呼びます。
 
 **制約**
 
@@ -91,7 +105,7 @@ void add_edge(int a, int b);
 void build(int root = 0);
 ```
 
-root を根として HL 分解
+`root` を根としてHL分解します。構築済みの木を別の根で分解し直す場合にも使えます。
 
 **計算量**
 
@@ -213,28 +227,35 @@ aからbの順に {l,r,reversed} を返します。reversed=falseはl→r-1、tr
 
 | 名前 | 内容 |
 | --- | --- |
+| `n` | 頂点数 |
 | `in[v],out[v]` | 部分木の半開区間 |
 | `rev[i]` | Euler位置から頂点への逆写像 |
 | `parent[v]` | 親（根は-1） |
 | `depth[v]` | 根からの辺数 |
 | `size[v]` | 部分木頂点数 |
 | `head[v]` | heavy pathの先頭 |
+| `heavy[v]` | heavy child。葉なら `-1` |
 
 ### 隣接リスト
 
-`HLD::graph[v]` の各要素は`int` の隣接頂点番号です。辺の登録は `add_edge` を使い、必要な表を `build` で作ります。
+`HLD::graph[v]` の各要素は `int` の隣接頂点番号です。
 
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
 
 ```cpp
-HLD h(4); h.add_edge(0,1); h.add_edge(1,2); h.add_edge(1,3); h.build();
+graph g = {{1}, {0, 2, 3}, {1}, {1}};
+Graph G = {{{1, 5}}, {{0, 5}, {2, 8}, {3, 13}}, {{1, 8}}, {{1, 13}}};
+HLD h(g), hw(G, 1);
 assert(h.lca(2,3)==1 && h.dist_edges(2,3)==2);
+assert(hw.parent[1]==-1 && hw.lca(2,3)==1 && hw.dist_edges(2,3)==2);
 int len=0; for(auto [l,r]:h.path(2,3)) len+=r-l;
 assert(len==3);
 auto [l,r]=h.subtree(1); assert(r-l==3);
 ```
+
+[Trie](../String/trie_lowercase.md) から作った木は `HLD h(trie.to_graph());` または `HLD h(trie.to_weighted_graph());` で渡せます。
 
 ## メモリ
 
@@ -242,6 +263,6 @@ O(N)。
 
 ## 使用例の確認状況
 
-GCC 13.3.0、`-std=c++23` とACLで、掲載例のコンパイル・実行および `assert` の成功を確認しました。
+`code`・`codet`・`codecf` との組み合わせと掲載例をC++23でコンパイル・実行しました。
 
 元コードの未修正時の結果・検証条件は [C++23での確認結果](../validation.md) を参照してください。

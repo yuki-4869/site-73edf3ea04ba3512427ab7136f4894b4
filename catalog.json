@@ -373,7 +373,7 @@
   {
     "title": "Heavy-Light Decomposition",
     "path": "Tree/hld.cpp",
-    "description": "パスを区間分解。非可換演算向けの順序にも対応",
+    "description": "graph・GraphからHL分解し、パスを区間に分割。非可換演算向けの順序にも対応",
     "category": "木",
     "categoryId": "Tree"
   },
@@ -744,28 +744,28 @@
   {
     "title": "Trie（英小文字）",
     "path": "String/trie_lowercase.cpp",
-    "description": "本文の文字写像は a..z",
+    "description": "英小文字のTrie。接頭辞の集計とgraph・Graphへの変換",
     "category": "文字列",
     "categoryId": "String"
   },
   {
     "title": "Trie（英小文字・英大文字）",
     "path": "String/trie_letters.cpp",
-    "description": "本文のクラス名は TrieAzAZ",
+    "description": "英小文字と英大文字のTrie。接頭辞の集計とgraph・Graphへの変換",
     "category": "文字列",
     "categoryId": "String"
   },
   {
     "title": "Trie（数字）",
     "path": "String/trie_digits.cpp",
-    "description": "文字 0..9",
+    "description": "数字のTrie。接頭辞の集計とgraph・Graphへの変換",
     "category": "文字列",
     "categoryId": "String"
   },
   {
     "title": "Trie（英小文字・数字）",
     "path": "String/trie_lowercase_digits.cpp",
-    "description": "本文の文字写像は a..z と 0..9",
+    "description": "英小文字と数字のTrie。接頭辞の集計とgraph・Graphへの変換",
     "category": "文字列",
     "categoryId": "String"
   },

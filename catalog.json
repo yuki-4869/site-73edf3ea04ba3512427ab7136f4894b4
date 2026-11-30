@@ -812,6 +812,13 @@
     "categoryId": "Search"
   },
   {
+    "title": "個数制限付きナップサック（単調キュー）",
+    "path": "Search/bounded_knapsack.cpp",
+    "description": "重量・価値・在庫数から全容量の最大価値を単調キューDPで求める",
+    "category": "探索・オフライン処理",
+    "categoryId": "Search"
+  },
+  {
     "title": "Mo法",
     "path": "Search/mo.cpp",
     "description": "オフライン区間クエリ。add/remove/output を指定",

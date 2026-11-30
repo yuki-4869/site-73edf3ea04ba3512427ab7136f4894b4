@@ -139,5 +139,6 @@
   "MathNumberTheory/floor_sum_signed.cpp": "b5c4e3e29e4c0e848c0df214d638705f836ed555",
   "MathNumberTheory/kth_root_integer.cpp": "809fb9e012fd24a9f41c4e5ba9b106ff00da7464",
   "String/suffix_array_index.cpp": "46f402eefdbb390e5803a0ad4dfdace741c2ca6a",
-  "String/z_array.cpp": "2accb3f49f366fac06b45686eb1c938e8bb067f3"
+  "String/z_array.cpp": "2accb3f49f366fac06b45686eb1c938e8bb067f3",
+  "Search/bounded_knapsack.cpp": "352bd2c898bf75baea8110c25885121279e19c6c"
 }

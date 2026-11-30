@@ -1,6 +1,6 @@
 # XOR基底
 
-[説明書の目次](../index.md) · [コード](../../../LinearAlgebra/xor_basis.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/LinearAlgebra/xor_basis.cpp)
+[説明書の目次](../index.md) · [コード](../../../LinearAlgebra/xor_basis.cpp)
 
 挿入した整数の部分集合XORで作れる値を、GF(2)線形基底で管理します。
 
@@ -59,7 +59,7 @@ XorBasis();
 bool insert(T x);
 ```
 
-xが独立なら基底へ追加しtrue、既存基底で表せればfalse。
+xが独立なら基底へ追加しtrue、既存基底で表せればfalse。消去の各段では現在値の最上位の1の位置に直接進みます。
 
 **計算量**
 
@@ -73,7 +73,7 @@ xが独立なら基底へ追加しtrue、既存基底で表せればfalse。
 bool contains(T x) const;
 ```
 
-xが基底の部分集合XORで作れるかを返します。0は常にtrue。
+xが基底の部分集合XORで作れるかを返します。0は常にtrue。挿入と同じく最上位の1から調べます。
 
 **計算量**
 

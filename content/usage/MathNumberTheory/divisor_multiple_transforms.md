@@ -1,6 +1,6 @@
 # 約数・倍数ゼータ／メビウス変換
 
-[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/divisor_multiple_transforms.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/MathNumberTheory/divisor_multiple_transforms.cpp)
+[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/divisor_multiple_transforms.cpp)
 
 整数配列の約数・倍数方向の和とその逆変換を求めます。
 
@@ -20,7 +20,7 @@ N=変換上限、D=xの約数個数。
 inline vector<long long> prime_list(long long n);
 ```
 
-n以下の素数を昇順で返します。
+n以下の素数を昇順で返します。2を先に追加し、奇数だけをエラトステネスの篩で走査します。
 
 **計算量**
 

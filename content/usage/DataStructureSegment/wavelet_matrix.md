@@ -1,6 +1,6 @@
 # Wavelet Matrix
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureSegment/wavelet_matrix.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DataStructureSegment/wavelet_matrix.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureSegment/wavelet_matrix.cpp)
 
 静的配列の区間内で、値の頻度・k番目・前後の値を取得します。
 
@@ -42,7 +42,7 @@ struct WaveletMatrix;
 
 ## この実装の注意点
 
-構築後の点更新はありません。値の上限は排他的です。
+構築後の点更新はありません。値の上限は排他的です。構築に使う入力の長さは `INT_MAX` 未満です。
 
 <a id="api-1"></a>
 
@@ -76,7 +76,7 @@ explicit WaveletMatrix(const vector<T>& a);
 void build(const vector<T>& a);
 ```
 
-配列aから座標圧縮とbitごとの前計算を再構築します。
+配列aから座標圧縮とbitごとの前計算を再構築します。構築の各段では作業配列の両端へ書き込み、1側を反転して安定分割します。同じ作業配列を各段で使います。
 
 **計算量**
 

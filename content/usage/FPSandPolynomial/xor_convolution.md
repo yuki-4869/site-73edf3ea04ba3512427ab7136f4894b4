@@ -1,6 +1,6 @@
 # XOR畳み込み（FWHT）
 
-[説明書の目次](../index.md) · [コード](../../../FPSandPolynomial/xor_convolution.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/FPSandPolynomial/xor_convolution.cpp)
+[説明書の目次](../index.md) · [コード](../../../FPSandPolynomial/xor_convolution.cpp)
 
 FWHTでXOR畳み込み c[k]=Σ_{i xor j=k}a[i]b[j] を求めます。
 
@@ -12,7 +12,7 @@ N=変換長（畳み込みでは入力長の最大を覆う2冪）。
 
 **共通の前提**
 
-- transformの配列長は正の2冪。convolutionは内部で長さを2冪まで拡張。通常版の逆変換に必要な除算と中間値の演算が型Tで可能であること。mod版はmod>=2、逆変換はgcd(N,mod)=1。
+- transformの配列長は正の2冪。convolutionは内部で長さを2冪まで拡張。変換長 $N$ は $2^{30}$ 以下です。通常版は中間値の演算と逆変換の除算が型 `T` で可能であること。mod版は `2 <= mod <= LLONG_MAX`、逆変換は `gcd(N,mod)==1`。
 
 ## 型・テンプレート引数
 
@@ -40,7 +40,7 @@ convolution系の返り値は、両入力長の最大以上の最小の2冪Nの�
 
 通常のll版は途中計算がllの範囲を超えないようにしてください。XOR畳み込みなので通常の多項式積とは添字の結合方法が異なります。
 通常の整数型で任意の列を逆変換するとNによる除算で端数を捨てます。順変換した列を戻す場合や整数の畳み込みでは、途中計算が範囲内なら割り切れます。
-mod版は入力の正規化で `(value % mod + mod)` をllとして計算するため、その加算もllの範囲内であることが必要です。modが2^62以下なら、この正規化の加算は全ll入力に対して範囲内です。
+mod版の各入力は `long long` 全域を使えます。入力を先に正規化し、変換中の加減算は符号なし64ビット整数で剰余を補正します。畳み込みの点ごとの積と逆変換での逆元の積には128ビット整数を使います。
 
 ## FWHT::transform
 

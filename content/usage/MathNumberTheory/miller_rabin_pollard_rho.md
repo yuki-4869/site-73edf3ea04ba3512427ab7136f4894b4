@@ -1,6 +1,6 @@
 # Miller-Rabin / Pollard Rho
 
-[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/miller_rabin_pollard_rho.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/MathNumberTheory/miller_rabin_pollard_rho.cpp)
+[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/miller_rabin_pollard_rho.cpp)
 
 64bit非負整数の素数判定と、Pollard Rhoによる素因数分解を行います。
 
@@ -22,7 +22,7 @@ struct PollardRho;
 
 ## この実装の注意点
 
-因数探索部分は乱数に依存します。rho/factorize_implは内部処理用です。
+因数探索にはBrent法を使い、軌道上の差の積からGCDをまとめて求めます。まとめたGCDが入力と等しいときはその区間を1ステップずつ調べます。因数が取り出せない試行は初期値を変えてやり直します。
 
 ## PollardRho::mod_mul
 
@@ -83,6 +83,22 @@ static vector<pair<u64, int>> factorize_count(u64 n);
 **計算量**
 
 - factorizeの時間＋結果の集計。
+
+## PollardRho::rho
+
+```cpp
+static u64 rho(u64 n);
+```
+
+合成数 `n` の非自明な因子を1つ返します。素数の入力は素数判定で先に除いてください。計算時間は乱択に依存します。
+
+## PollardRho::factorize_impl
+
+```cpp
+static void factorize_impl(u64 n, vector<u64>& result);
+```
+
+`n >= 1` の素因数を重複込みで `result` の末尾に追記します。ここでは整列しません。計算時間は `factorize(n)` と同様です。
 
 ## 使用例
 

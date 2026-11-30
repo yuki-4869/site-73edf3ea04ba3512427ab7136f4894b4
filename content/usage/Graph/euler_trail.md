@@ -1,6 +1,6 @@
 # オイラー路・閉路
 
-[説明書の目次](../index.md) · [コード](../../../Graph/euler_trail.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Graph/euler_trail.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/euler_trail.cpp)
 
 すべての辺をちょうど1回使うオイラー路またはオイラー閉路の頂点列を返します。
 
@@ -20,7 +20,7 @@ N=n、M=e.size()。入力eは値渡しでコピーされます。
 vector<ll> EulerTrail(ll n,vector<pair<ll,ll>> e,bool directed=false);
 ```
 
-存在すれば長さM+1の頂点列を返します。全辺を使う路を構成できない場合は空vector。辺0本でn>=1の場合は {0}。列の順序は入力の辺順に依存します。
+存在すれば長さM+1の頂点列を返します。全辺を使う路を構成できない場合は空vector。辺0本でn>=1の場合は {0}。列の順序は入力の辺順に依存します。次数条件を先に確認し、連続配列に並べた隣接辺をHierholzer法で走査します。無向版では各辺の使用済みフラグを持ちます。
 
 **計算量**
 

@@ -17,7 +17,7 @@ template<class Sequence> vector<int> z_array(const Sequence& s);
 - `std::size(s)` と `s[i]` が使え、要素の等値比較が可能。
 - 配列長は `INT_MAX` 以下。
 
-**計算量**　時間・領域 $O(N)$。
+**計算量**　時間・領域 $O(N)$。既知の一致区間の内側で不一致の位置が分かる場合は、その長さを再利用します。整数型の列では先頭要素との一致を先に調べます。
 
 ## 使用例
 

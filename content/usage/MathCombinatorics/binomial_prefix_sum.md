@@ -1,6 +1,6 @@
 # 二項係数の累積和
 
-[説明書の目次](../index.md) · [コード](../../../MathCombinatorics/binomial_prefix_sum.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/MathCombinatorics/binomial_prefix_sum.cpp)
+[説明書の目次](../index.md) · [コード](../../../MathCombinatorics/binomial_prefix_sum.cpp)
 
 F(n,k)=Σ_{i=0}^k C(n,i)を計算し、nとkを近接状態へ動かす際に更新します。
 
@@ -12,7 +12,7 @@ dn,dkはn,kの変化量。k<0ではF=0、k>=nではF=2^n。
 
 **共通の前提**
 
-- 共通テンプレートのmint・nCr・repを使用。n>=0、到達先もn>=0。階乗法によるnCrが有効な範囲（N+100<mod）とし、必要な最大nまで階乗を先に用意します。
+- 共通テンプレートの `mint`・`nCr`・`rep`・`ensure_factorial`・`fac`・`finv`・`pow2` を使用します。n>=0、到達先もn>=0。階乗法によるnCrが有効な範囲（N+100<mod）とし、必要な最大nまで階乗を先に用意します。
 
 <details>
 <summary>API一覧</summary>
@@ -51,7 +51,7 @@ BinomPrefixState(ll n_,ll k_);
 
 **計算量**
 
-- O(min(n,k))（階乗前計算後）。
+- `binom_prefix_sum(n,k)` と同じです。
 
 <a id="api-2"></a>
 
@@ -61,11 +61,13 @@ BinomPrefixState(ll n_,ll k_);
 mint binom_prefix_sum(ll n,ll k);
 ```
 
-F(n,k)をmintで返します。
+F(n,k)をmintで返します。`0 <= k < n` では二項係数の対称性を使い、先頭の `k+1` 項を足すか、末尾の `n-k` 項を総和から引きます。
 
 **計算量**
 
-- O(min(n,k))。k<0の場合はO(1)。
+- $k<0$ なら $O(1)$。
+- $0\le k<n$ なら階乗表の前計算後に $O(\min(k+1,n-k))$。
+- $k\ge n$ なら $2^n$ を繰り返し二乗法で求め、$O(\log(n+2))$。
 
 <a id="api-3"></a>
 

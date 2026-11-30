@@ -1,6 +1,6 @@
 # GF(2) のガウス消去法
 
-[説明書の目次](../index.md) · [コード](../../../LinearAlgebra/gf2_gaussian_elimination.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/LinearAlgebra/gf2_gaussian_elimination.cpp)
+[説明書の目次](../index.md) · [コード](../../../LinearAlgebra/gf2_gaussian_elimination.cpp)
 
 GF(2)の連立一次方程式をbitsetのXORで解きます。
 
@@ -27,11 +27,11 @@ struct GF2Ans;
 GF2Ans<W> GF2Gaussian(vector<bitset<W>> a);
 ```
 
-GF2Ans<W>{ok,rank,x}を返します。複数解では自由変数0の1解。解なしはxが空です。
+GF2Ans<W>{ok,rank,x}を返します。複数解では自由変数0の1解。解なしはxが空です。前進消去でピボットより下の行を消去し、後退代入では、決まった変数との積和をbitsetのANDとpopcountで計算します。
 
 **計算量**
 
-- O(NM+N min(N,M) ceil(W/w))。
+- 実際の階数を $r$ として $O(1+N+M+NM+Nr\lceil W/w\rceil)$。
 
 ## 取得できる情報
 

@@ -1,6 +1,6 @@
 # Aho-Corasick
 
-[説明書の目次](../index.md) · [コード](../../../String/aho_corasick.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/String/aho_corasick.cpp)
+[説明書の目次](../index.md) · [コード](../../../String/aho_corasick.cpp)
 
 登録した複数パターンの出現回数を、failure link付きのオートマトンで数えます。
 
@@ -144,11 +144,11 @@ vector<long long> count_each( const string& s ) const;
 bool contains(const string& s) const;
 ```
 
-登録パターンの少なくとも1つがテキスト `s` に出現するかを返します。`build()` 後に使い、空のテキストでは `false` です。
+登録パターンの少なくとも1つがテキスト `s` に出現するかを返します。`build()` 後に使い、空のテキストでは `false` です。先頭から読み、最初の一致で `true` を返します。
 
 **計算量**
 
-- O(L)。
+- 読んだ文字数を $D$ として $O(D+1)$。一致がなければ全長 $L$ を読みます。
 
 <a id="api-9"></a>
 

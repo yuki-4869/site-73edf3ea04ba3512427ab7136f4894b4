@@ -1,6 +1,6 @@
 # SCCと縮約DAG
 
-[説明書の目次](../index.md) · [コード](../../../Graph/scc_condensation.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/641047791e5091b9805c4f79b3901c30d73b2d2c/Graph/scc_condensation.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/scc_condensation.cpp)
 
 有向グラフを強連結成分に分解し、成分を頂点とする縮約DAGも返します。重み付き版では、各SCCに辺重みの総和が0でない有向閉路が存在するかも O(N+M) で判定します。
 
@@ -118,6 +118,8 @@ WeightedSCCResult SCCDecomposition(const Graph& g);
 gを分解しSCCResultを返します。各頂点はちょうど1成分に属し、異なる成分を結ぶ辺u→vについて cmp[u]<cmp[v] です。成分内の頂点順は保証しません。
 
 重み付きの `Graph` を渡すと `WeightedSCCResult` を返します。SCC分解は重みを無視して行い、各成分内で非0閉路の有無を追加判定します。`dag` と `rdag` は両方の版で重みを持たない `graph` であり、成分間の多重辺を除去します。
+
+反復DFSによるKosaraju法を使い、逆辺は連続配列に格納します。重み付き版も元の隣接リストをそのまま走査します。非0閉路の判定は閉路を含む成分だけで行います。
 
 空グラフでは `K=0` で、結果の配列はすべて空です。空グラフを直接指定する場合は `SCCDecomposition(graph{})` または `SCCDecomposition(Graph{})` のように型を明示します。
 

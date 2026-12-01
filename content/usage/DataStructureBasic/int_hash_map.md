@@ -6,28 +6,52 @@
 
 ## 前提条件
 
-- `Key` は64ビット以下の整数型です。符号付き整数の最小値を含め、型の全範囲を使えます。
-- `T` は例外を投げずにムーブ構築できる型です。`m[key]` では既定構築、`insert_or_assign` では代入も使います。
-- `find` のポインタと `operator[]` の参照は、再配置・削除・クリアで無効になる場合があります。
+`Key` は64ビット以下の整数型です。符号付き整数型の最小値を含め、キー型の全範囲を使えます。`T` は例外を投げずにムーブ構築できる型です。
+
+内部容量を $C$、登録件数を $N$ とします。領域は $O(C)$。照会・更新の期待時間はキーが十分に分散する場合の値です。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
+### コンストラクタ / reserve / clear
+
+```cpp
+IntHashMap<Key,T> m(std::size_t expected = 0);
+IntHashMap<Key,T> m(std::size_t expected, std::uint64_t seed);
+void m.reserve(std::size_t expected);
+void m.clear();
+```
+
+`expected` は確保する登録件数の目安です。省略時のシードには時刻を使います。再現性が必要ならシードを渡せます。`reserve` は容量を縮めず、必要なら既存要素を新しい表へ移します。`clear` は全要素を削除し、容量を保持します。
+
+**計算量**　構築は $O(\mathit{expected})$。予約に伴う再配置は新しい容量を $C'$ として期待 $O(C')$。成長が不要なら定数時間。クリアは $O(C)$。
+
+### find / contains
+
+```cpp
+T* m.find(Key key);
+const T* m.find(Key key) const;
+bool m.contains(Key key) const;
+```
+
+`find` は登録済みの値へのポインタを返します。未登録なら `nullptr`。`contains` は登録の有無を返します。両操作とも表に要素を追加せず、期待 $O(1)$。
+
+### operator[] / insert_or_assign / erase
+
+| 呼び出し | 動作・返り値 | 計算量 |
 | --- | --- | --- |
-| `IntHashMap<Key,T> m(expected=0,seed=自動)` | 空の表を作り、登録予定数を確保。seedは省略可 | $O(expected+1)$ |
-| `m.size()` | `size_t`。登録件数 | $O(1)$ |
-| `m.empty()` | `bool`。登録件数が0か | $O(1)$ |
-| `m.reserve(expected)` | 予定件数までの容量を確保 | 期待 $O(expected+C)$。成長時のみ再配置 |
-| `m.clear()` | 全要素を削除し、容量を保持 | $O(C)$ |
-| `m.find(key)` | `T*` または `const T*`。未登録なら `nullptr` | 期待 $O(1)$ |
-| `m.contains(key)` | `bool`。登録済みか | 期待 $O(1)$ |
-| `m[key]` | `T&`。未登録なら `T{}` を挿入 | 期待償却 $O(1)$ |
-| `m.insert_or_assign(key,value)` | `bool`。新規登録なら真、上書きなら偽 | 期待償却 $O(1)$ |
-| `m.erase(key)` | `bool`。登録済みの要素を削除できれば真 | 期待 $O(1)$ |
+| `m[key]` | `T&`。未登録のときだけ `T{}` を挿入して参照を返す。`T` の既定構築が必要 | 期待償却 $O(1)$ |
+| `m.insert_or_assign(key,value)` | 値を入れて新規登録なら `true`、上書きなら `false`。`T` のムーブ代入が必要 | 期待償却 $O(1)$ |
+| `m.erase(key)` | 登録を削除できれば `true`、未登録なら `false` | 期待 $O(1)$ |
+
+再配置・削除・クリアで要素の位置が変わる場合があります。保持したポインタ・参照が必要なら操作後に取得し直します。分布が偏る場合、再配置を除く1回の探索や削除は最悪 $O(N)$ です。
+
+### size / empty
+
+`m.size()` は登録数を `size_t` で、`m.empty()` は登録数が0かを `bool` で返します。どちらも $O(1)$。
 
 ## 計算方法
 
-$C$ は内部容量です。開番地法の線形探索を用い、負荷率を $1/2$ 以下に保ちます。削除後は、探索が途中で途切れないように後続の要素を詰めます。ハッシュが偏ると各探索は最悪 $O(C)$ です。領域は $O(C)$ です。
+線形探索の開番地法で、負荷率を $1/2$ 以下に保ちます。削除時には後続の探索列を詰め、削除したスロットで他のキーの探索が途切れないようにします。
 
 ## 使用例
 
@@ -35,8 +59,12 @@ $C$ は内部容量です。開番地法の線形探索を用い、負荷率を 
 IntHashMap<ll,ll> frequency(100);
 ++frequency[-5];
 ++frequency[-5];
-const ll* count=frequency.find(-5);
-if(!count||*count!=2||frequency.contains(0))std::abort();
+const auto& read_only=frequency;
+const ll* count=read_only.find(-5);
+assert(count&&*count==2&&read_only.find(0)==nullptr);
+assert(frequency.insert_or_assign(0,4));
+assert(!frequency.insert_or_assign(0,7)&&frequency[0]==7);
+assert(frequency.erase(0)&&!frequency.contains(0));
 ```
 
 ## 関連問題

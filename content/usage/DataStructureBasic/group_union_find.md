@@ -6,26 +6,48 @@
 
 ## 前提条件
 
-頂点は0始まりです。`op(a,b)` は群の積 $ab$、`identity()` は単位元、`inverse(a)` は逆元を返します。`T` はコピーと等値比較が可能な型です。
+頂点は `0..N-1` です。`T` を群の要素型とし、`op(a,b)` が積 $ab$、`identity()` が単位元、`inverse(a)` が逆元を返すように指定します。`T` はコピー・代入・等値比較ができる型です。
 
-`merge(u,v,w)` が課す条件は $P_u^{-1}P_v=w$ です。Library Checker の $a_u=a_vx$ を登録する場合は `merge(v,u,x)` と呼びます。
+頂点 $v$ のポテンシャルを $P_v$ とします。記録する関係は $P_u^{-1}P_v=w$ です。たとえば加法群なら `merge(u,v,w)` は `P[v]-P[u]=w` を表します。Library Checker の $a_u=a_vx$ は `merge(v,u,x)` で登録します。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `GroupUnionFind<T,op,identity,inverse> uf(N=0)` | 単独成分 $N$ 個で初期化 | $O(N+1)$ |
-| `uf.leader(v)` | `int`。成分の代表頂点 | 償却 $O(\alpha(N))$ |
-| `uf.same(u,v)` | `bool`。同じ成分か | 償却 $O(\alpha(N))$ |
-| `uf.size(v)` | `int`。成分サイズ | 償却 $O(\alpha(N))$ |
-| `uf.weight(v)` | `T`。現在の代表を $r$ とした $P_r^{-1}P_v$ | 償却 $O(\alpha(N))$ |
-| `uf.diff(u,v)` | `optional<T>`。$P_u^{-1}P_v$。未確定なら `nullopt` | 償却 $O(\alpha(N))$ |
-| `uf.merge(u,v,w)` | `optional<int>`。条件を登録し、更新後の代表を返す。矛盾時は `nullopt` | 償却 $O(\alpha(N))$ |
-| `uf.groups()` | `vector<vector<int>>`。成分ごとの頂点集合 | $O(N\alpha(N)+1)$ |
+### コンストラクタ
+
+```cpp
+GroupUnionFind<T, op, identity, inverse> uf(int n = 0);
+```
+
+$n$ 頂点を互いに独立とし、各代表に単位元を設定します。$n\ge 0$。時間・領域は $O(N)$。
+
+### merge / diff
+
+```cpp
+std::optional<int> uf.merge(int u, int v, const T& w);
+std::optional<T> uf.diff(int u, int v);
+```
+
+`merge` は $P_u^{-1}P_v=w$ を登録します。別成分なら併合し、新しい代表の番号を返します。同じ成分で関係が一致する場合も現在の代表を返します。矛盾するときは `nullopt` で、成分の分割と既存の関係は保たれます。
+
+`diff` は同じ成分なら $P_u^{-1}P_v$、別成分なら `nullopt` を返します。逆向きの関係は逆元になり、非可換群では積の順序にも意味があります。
+
+**制約**　両頂点が有効範囲内。**計算量**　各操作は償却 $O(\alpha(N))$。
+
+### 頂点と成分の照会
+
+| 呼び出し | 返り値 |
+| --- | --- |
+| `uf.leader(v)` | `int`。含まれる成分の現在の代表 |
+| `uf.same(u,v)` | `bool`。同じ成分なら真 |
+| `uf.size(v)` | `int`。含まれる成分の頂点数 |
+| `uf.weight(v)` | `T`。現在の代表を $r$ とした $P_r^{-1}P_v$ |
+| `uf.groups()` | `vector<vector<int>>`。代表の番号順に並べた成分。各成分内は頂点番号順 |
+
+`groups()` の時間・返り値領域はそれぞれ $O(N\alpha(N))$、$O(N)$。他の照会は償却 $O(\alpha(N))$。`weight` の値は併合による代表の変更で変わり得ます。
 
 ## 計算方法
 
-各辺に「親から子への相対値」を持ち、経路圧縮でも根からの積を向きどおりに合成します。併合の向きを逆にする場合は相対値の逆元を使います。計算量は群演算・比較を $O(1)$ とした値で、領域は $O(N+1)$ です。
+親から子への相対値を記録し、経路圧縮時にも根までの積を順に合成します。サイズによって併合の向きを反転する場合は相対値の逆元を使います。$\alpha$ は逆アッカーマン関数です。群演算・比較は定数時間として計算しています。
 
 ## 使用例
 

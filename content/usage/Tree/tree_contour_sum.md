@@ -10,19 +10,32 @@
 
 ## 前提
 
-0始まりの無向木で、辺は両方向に同じ重みで登録します。`graph` は辺の長さ1、`Graph` は非負の辺重みです。
-距離は `long long` に収めます。自身の距離は0で、照会の距離範囲は半開です。
-初期値を省略または空にすると全頂点0、指定する場合は頂点数と同じ長さです。
-重心分解の各祖先で全体と同じ枝の部分和を管理します。零と加減算を持つ `T` を選び、途中の値も型に収めます。
+固定の無向木を使います。頂点は0始まりで、辺は両方向に登録します。`graph` の辺は長さ1、`Graph` の辺には両方向で同じ非負重みを指定します。距離は `long long` に収めます。`T` には零値と加減算が必要です。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `TreeContourSum<T> cs(g,values={})` | `graph` / `Graph` の木を前計算 | $O(N\log^2(N+2)+1)$ 時間、$O(N\log(N+2)+1)$ 領域 |
-| `cs.size()` | `int` の頂点数 | $O(1)$ |
-| `cs.add(v,delta)` | 頂点 `v` の値を加算 | $O(\log^2(N+2))$ |
-| `cs.sum(v,l,r)` | `T` の距離 $[l,r)$ の頂点値の和 | $O(\log^2(N+2))$ |
+### コンストラクタ / size
+
+```cpp
+TreeContourSum<T> cs(const graph& g, const std::vector<T>& values = {});
+TreeContourSum<T> cs(const Graph& g, const std::vector<T>& values = {});
+int cs.size() const;
+```
+
+`values[v]` を各頂点の初期値とします。`values` が空なら全値0、空でなければ頂点数と長さを一致させます。構築時間は $O(N\log^2 N)$、領域は $O(N\log N)$。`size()` は頂点数を $O(1)$ で返します。
+
+### add / sum
+
+```cpp
+void cs.add(int v, const T& delta);
+T cs.sum(int v, ll l, ll r) const;
+```
+
+`add` は頂点 `v` の値へ `delta` を足します。`sum` は `v` からの距離が半開区間 `[l,r)` にある全頂点の値の総和を返します。`v` 自身の距離は0で、長さ0の辺で到達する頂点も距離0です。
+
+**制約**　有効な頂点 `v` を指定し、$l\le r$。負の境界も使えます。$l=r$ なら和は0です。
+
+**計算量**　各 $O(\log^2 N)$。重心分解上の祖先ごとに距離を保持し、重複寄与を引いて集計します。
 
 ## 使用例
 

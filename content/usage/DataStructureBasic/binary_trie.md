@@ -194,7 +194,7 @@ ll get_prefix_node(ll prefix, int digits) const;
 - `0 <= x < (1LL << (B+1))`
 - `0 <= digits <= B+1`、`0 <= prefix < (1LL << digits)`
 
-**計算量**　完全一致は $O(B+1)$、上位桁は $O(1+\text{digits})$。
+**計算量**　値のビット幅を $W=B+1$ として、完全一致は $O(W)$。上位桁の検索は指定桁数に比例し、`digits=0` は $O(1)$。
 
 ### ノード番号と内部ビット
 

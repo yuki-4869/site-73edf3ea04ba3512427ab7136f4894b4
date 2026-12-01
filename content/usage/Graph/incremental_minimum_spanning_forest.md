@@ -10,19 +10,42 @@
 
 ## 前提
 
-0始まりの無向グラフで、辺の追加を処理します。負重みや多重辺にも対応します。自己ループは採用せず、重みが等しい既存辺を優先します。
-隣接リストは両方向に同じ重みで登録し、頂点昇順・行内順のうち `u<v` の項目に辺番号を振ります。
-`graph` の各辺を重み1とし、`Graph` では指定された重みを使います。保持領域は $O(N+1)$ です。
+頂点番号と追加辺の番号は0始まりです。無向辺を追加しながら、各連結成分の最小全域木を合わせた森を管理します。負の重み、平行辺、自己ループを追加できます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
+### コンストラクタ
+
+| 呼び出し | 初期状態 | 計算量 |
 | --- | --- | --- |
-| `IncrementalMinimumSpanningForest msf(N)` | 孤立頂点から構築 | $O(N+1)$ |
-| `IncrementalMinimumSpanningForest msf(g)` | `graph` / `Graph` の全辺を順に追加 | 償却 $O(N+M\log(N+2)+1)$ |
-| `msf.add_edge(u,v,w=1)` | `ll` の除いた辺番号。別成分を結ぶなら `-1`、新辺を採用しないならその新辺の番号 | 償却 $O(\log(N+2))$ |
-| `msf.components()` / `msf.total_weight()` | `int` の連結成分数 / `__int128` の重み合計 | $O(1)$ |
-| `msf.edge_ids()` | 採用辺の `vector<ll>`。列の順序は未規定 | $O(N+1)$ |
+| `IncrementalMinimumSpanningForest msf(N)` | 孤立頂点 `N` 個 | $O(N)$ |
+| `IncrementalMinimumSpanningForest msf(g)` | `graph` / `Graph` の初期辺を順に追加 | 償却 $O(N+M\log N)$ |
+
+隣接リストでは辺を両方向に同じ重みで登録します。`graph` の各辺は重み1です。頂点順・行内順に `u<v` の項目だけを追加し、自己ループの項目は辺番号を持ちません。保持領域 $O(N)$。
+
+### add_edge
+
+```cpp
+ll msf.add_edge(int u, int v, ll weight = 1);
+```
+
+追加順に新しい辺番号を付けます。戻り値は次のいずれかです。
+
+| 場合 | 戻り値 |
+| --- | --- |
+| 別成分を結び、新しい辺を採用する | `-1` |
+| 同じ成分内で、新しい辺が木上の最大重みより軽い | 森から外した既存辺の番号 |
+| 自己ループ、または既存辺を残す方が軽いか同じ重み | 今回の辺番号 |
+
+両端は有効な頂点とします。時間は償却 $O(\log N)$。同重みの場合は既存の辺を残します。
+
+### total_weight / components / edge_ids
+
+| 呼び出し | 返り値 | 計算量 |
+| --- | --- | --- |
+| `msf.total_weight()` | `__int128`。現在の最小全域森の重み | $O(1)$ |
+| `msf.components()` | `int`。孤立頂点も含む連結成分数 | $O(1)$ |
+| `msf.edge_ids()` | `vector<ll>`。採用中の辺番号。番号順は保証しない | $O(N)$ |
 
 ## 使用例
 
@@ -30,6 +53,8 @@
 IncrementalMinimumSpanningForest msf(3);
 msf.add_edge(0,1,7);msf.add_edge(1,2,4);
 assert(msf.add_edge(0,2,2)==0 && msf.total_weight()==6);
+assert(msf.add_edge(0,1,9)==3 && msf.total_weight()==6);
+assert(msf.components()==1 && msf.edge_ids().size()==2);
 ```
 
 ## 関連問題

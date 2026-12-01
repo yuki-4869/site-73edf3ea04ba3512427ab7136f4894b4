@@ -28,9 +28,14 @@ vector<ll> EulerTrail(ll n,vector<pair<ll,ll>> e,bool directed=false);
 
 ## 隣接リスト入力
 
-`EulerTrail(g,directed=false)` は `graph` / `Graph` から全辺を通る頂点列を返します。頂点数は1以上で、重みは使いません。
-`directed=true` では1項目が1本の有向辺です。無向として扱う場合、無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。
-時間と追加領域は $O(N+M+1)$ です。
+```cpp
+vl EulerTrail(const graph& g, bool directed = false);
+vl EulerTrail(const Graph& g, bool directed = false);
+```
+
+頂点数は1以上。`directed=true` なら項目ごとに有向辺1本、`false` なら各無向辺を両方向に登録します。無向の自己ループ1本は同じ行に2項目で指定します。`Graph` の重みは使いません。
+
+全辺をちょうど1回通れる場合は長さ $M+1$ の頂点列を返します。条件を満たせない場合は空配列で、辺が0本なら頂点0だけの列です。時間・追加領域 $O(N+M)$。
 
 ## 使用例
 

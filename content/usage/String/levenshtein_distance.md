@@ -24,7 +24,7 @@ std::size_t levenshtein_distance(std::string_view a, std::string_view b);
 
 | 入力 | 時間 | 追加領域 |
 | --- | --- | --- |
-| 両方が `std::string` または `std::string_view`。文字列リテラルを含む文字列オーバーロードも該当 | $O(N+M+n\lceil m/64\rceil)$ | $O(1+256\lceil m/64\rceil)$ |
+| 両方が `std::string` または `std::string_view`。文字列リテラルを含む文字列オーバーロードも該当 | $O(N+M+n\lceil m/64\rceil)$ | $O(\lceil m/64\rceil)$ |
 | その他の列 | $O(NM)$ | $O(\min(N,M))$ |
 
 $N,M$ は元の長さ、$n\ge m$ は文字列で共通する先頭・末尾を取り除いた後の残りの長さです。一般の列では添字アクセスと比較を定数時間とし、長さが分かっている列の片方が空なら $O(1)$ 時間・領域で返します。片方が文字列リテラルなら `std::string_view` への変換に文字列長に比例する時間がかかります。

@@ -17,13 +17,13 @@ template<class F> void enumerate_triangles(int n, const std::vector<std::pair<in
 - 各端点は0始まりで `[0,n)`。自己ループ・多重辺のない無向グラフで各辺を一度登録。
 - 列挙中は `edges` を変更しない。
 
-**計算量**　時間 $O(N+M\sqrt{M+1})$ とコールバックの合計時間、領域 $O(N+M)$。
+**計算量**　時間 $O(N+M\sqrt{M})$ とコールバックの合計時間、領域 $O(N+M)$。
 
 三角形の最小頂点からは必ず2本の辺が出るため、向き付け後の出次数が2未満の頂点からは列挙を行いません。
 
 ## 隣接リスト入力
 
-`enumerate_triangles(g,visit)` は、`graph` / `Graph` から三角形を列挙します。無向辺は両方向に登録し、重みと自己ループは使いません。変換は $O(N+M+1)$ です。
+`enumerate_triangles(g,visit)` は、`graph` / `Graph` から三角形を列挙します。無向辺は両方向に登録し、重みと自己ループは使いません。変換は $O(N+M)$ です。
 
 ## 使用例
 

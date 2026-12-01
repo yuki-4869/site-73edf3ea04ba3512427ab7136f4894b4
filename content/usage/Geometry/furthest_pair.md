@@ -16,7 +16,7 @@ FurthestPairResult furthest_pair(const std::vector<pll>& points);
 
 - 両座標の絶対値は $10^{18}$ 以下の整数。
 
-**計算量**　凸包と回転キャリパーで時間 $O(N\log(N+2))$、領域 $O(N)$。
+**計算量**　凸包と回転キャリパーで時間 $O(N\log N)$、領域 $O(N)$。
 
 ### FurthestPairResult
 

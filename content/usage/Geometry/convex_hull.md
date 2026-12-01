@@ -55,7 +55,7 @@ vector<pll> convex_hull(vector<pll> points, bool keep_collinear = false);
 
 ### 計算量
 
-時間 $O(N \log(N+1))$、入力の値渡しコピー・作業領域・返り値を含め領域 $O(N)$。入力が辞書順なら時間 $O(N)$ です。
+時間 $O(N \log N)$、入力の値渡しコピー・作業領域・返り値を含め領域 $O(N)$。入力が辞書順なら時間 $O(N)$ です。
 
 ## 使用例
 

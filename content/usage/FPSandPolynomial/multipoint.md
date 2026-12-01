@@ -47,7 +47,7 @@ FPS interpolate(const FPSVector& x,const FPSVector& y);
 | `tree.product()` | Π(X-x[i])をコピーして返す | O(N) |
 | `tree.eval(f)` | xと同じ順でf(x[i])を返す | O(M(D+N)log(D+N)) |
 | `tree.interpolate(y)` | 点(x[i],y[i])を通る次数<NのFPS | O(M(N)log N) |
-| `multipoint_eval(f,x)` | 一度だけの多点評価 | $\min(D,N)\le 32$ なら $O(N(D+1))$。それ以外は構築と `eval` の合計 |
+| `multipoint_eval(f,x)` | 一度だけの多点評価 | $\min(D,N)\le 32$ なら $O(ND+N)$。それ以外は構築と `eval` の合計 |
 | `interpolate(x,y)` | 一度だけの補間 | 構築+interpolate |
 
 N=x.size()、D=f.size()、MはFPS乗算の計算量です。積木と評価点の保持にO(N log N)領域、評価ではさらにO(D+N log N)作業領域を使います。

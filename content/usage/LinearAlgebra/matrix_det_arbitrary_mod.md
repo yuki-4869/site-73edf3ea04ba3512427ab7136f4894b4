@@ -6,17 +6,23 @@
 
 ## 前提条件
 
-入力は値渡しの正方行列 `vvl` です。成分は任意の `ll` で、法 `modulus` は正の `ll`。返り値は $[0,\mathrm{modulus})$ です。空行列は $1\bmod \mathrm{modulus}$ です。
+入力は `long long` の正方行列です。法は `1..LLONG_MAX`。負の成分と合成数の法を扱えます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `matrix_det_arbitrary_mod(A,modulus)` | `ll`。行列式をmodulusで割った余り | $O(N^3\log(\mathrm{modulus}+1)+1)$ |
+### matrix_det_arbitrary_mod
+
+```cpp
+ll matrix_det_arbitrary_mod(vvl a, ll modulus);
+```
+
+$A$ の行列式を法 `modulus` で割った余りを `[0,modulus)` の整数で返します。サイズ0の行列の行列式は $1\bmod\mathit{modulus}$ です。法1の答えは0です。入力は値渡しです。
+
+**計算量**　サイズ $N$、法 $P$ として時間 $O(N^3\log P)$、領域 $O(N^2)$。
 
 ## 計算方法
 
-各列をユークリッドの互除法と同じ商・剰余の消去で三角化します。逆元は使いません。法が大きい場合も、積を128ビット整数で処理します。領域は $O(N^2+1)$ です。
+逆元の代わりにユークリッドの互除法と同じ商・剰余の行操作で三角化します。行の交換は行列式の符号を変え、積・剰余の計算には128ビット整数を使います。
 
 ## 使用例
 

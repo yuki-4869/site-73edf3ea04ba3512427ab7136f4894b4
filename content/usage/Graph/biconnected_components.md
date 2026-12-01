@@ -6,19 +6,31 @@
 
 ## 前提
 
-頂点と辺は0始まりです。自己ループを除く多重辺を扱います。橋の両端は2頂点、孤立点は1頂点の成分になります。
-隣接リストは無向辺を両方向に登録します。`Graph` の重みは使いません。辺番号は `u<v` の項目を頂点昇順、行内順で読んだ順です。
-Block-Cut Treeは元の頂点 `0..N-1` と、成分ノード `N..N+K-1` を持ちます。関節点では同じ頂点が複数ブロックに接続します。
+頂点・辺は0始まりの無向グラフです。自己ループは使えません。平行辺と孤立点を扱えます。橋は両端2頂点のブロック、孤立点は1頂点のブロックになります。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `biconnected_components(N,edges)` | `vector<pair<int,int>>` から `BiconnectedResult` | $O(N+M+1)$ |
-| `biconnected_components(g)` | `graph` / `Graph` で分解 | $O(N+M+1)$ |
-| `result.blocks` / `result.block_edges` | 成分順の頂点集合 / 辺番号集合 | 全走査 $O(N+M+1)$ |
-| `result.edge_component` / `result.is_cut_vertex` | 辺番号ごとの成分番号 / 頂点ごとの関節点フラグ | 要素参照 $O(1)$ |
-| `result.block_cut_tree()` | `graph` の成分接続森 | $O(N+M+1)$ |
+### biconnected_components
+
+```cpp
+BiconnectedResult biconnected_components(int n, const std::vector<std::pair<int,int>>& edges);
+BiconnectedResult biconnected_components(const graph& g);
+BiconnectedResult biconnected_components(const Graph& g);
+```
+
+頂点二重連結成分を求めます。辺列は各無向辺を1回登録し、辺番号は入力順です。隣接リストは各辺を両方向に登録し、`u<v` の項目を頂点順・行内順に読んだ順で辺番号を付けます。`Graph` の重みは使いません。時間・領域 $O(N+M)$。
+
+### BiconnectedResult / block_cut_tree
+
+| メンバー・呼び出し | 内容 |
+| --- | --- |
+| `result.blocks[i]` | ブロック `i` に含まれる頂点番号の列 |
+| `result.block_edges[i]` | ブロック `i` に含まれる辺番号の列。孤立点のブロックは空 |
+| `result.edge_component[e]` | 辺 `e` が属するブロック番号 |
+| `result.is_cut_vertex[v]` | 頂点 `v` が関節点なら真 |
+| `result.block_cut_tree()` | `graph`。元の頂点とブロックを結ぶ無向森 |
+
+関節点は複数のブロックに属します。木の表現では元の頂点が `0..N-1`、ブロック `i` の頂点が `N+i` です。含まれる頂点とブロックの間に無向辺を張ります。森の構築は時間・領域 $O(N+M)$。
 
 ## 使用例
 

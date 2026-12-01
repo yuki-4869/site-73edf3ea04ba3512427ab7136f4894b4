@@ -31,7 +31,7 @@ Version merge(Version v, int a, int b);
 
 - `a,b` は `[0,n)`。
 
-**計算量**　時間 $O(\log^2(N+2))$。併合時の追加領域 $O(\log(N+2))$。
+**計算量**　時間 $O(\log^2 N)$。併合時の追加領域 $O(\log N)$。
 
 ### leader / same / size
 
@@ -47,7 +47,7 @@ int size(Version v, int x) const;
 
 - 引数の頂点は `[0,n)`。
 
-**計算量**　各 $O(\log^2(N+2))$。実際に併合した回数を $U$ とする全体の領域は $O(1+U\log(N+2))$。
+**計算量**　各 $O(\log^2 N)$。初期状態は定数領域で、実際に併合した回数を $U$ として追加領域は $O(U\log N)$。
 
 ## 使用例
 

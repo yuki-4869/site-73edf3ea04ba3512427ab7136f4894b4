@@ -6,18 +6,33 @@
 
 ## 前提
 
-構築時には将来加算する点をすべて指定します。重複点を指定でき、初期重みはすべて零です。
-照会の長方形は `[xl,xr) × [yl,yr)` で、境界を登録する必要はありません。
-`X` は座標の順序を持つ型、`W` は零と加減算を持つ型です。各途中値は `W` に収めます。
-前計算では $x$ のFenwick木の各ノードに必要な $y$ 座標だけを保持します。登録点数 $P$ に対し領域は $O(P\log(P+2)+1)$ です。
+`X` は順序比較と等値比較ができる座標型、`W` は零値・加減算を持つ重み型です。既定はともに `ll`。将来加算する座標はすべて構築時に渡します。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `PointAddRectangleSum<X,W> rs(points)` | `vector<pair<X,X>>` で点を登録。既定は両型 `ll` | $O(P\log^2(P+2)+1)$ |
-| `rs.add(x,y,delta)` | 登録済みの点の重みに `delta` を加算 | $O(\log^2(P+2))$ |
-| `rs.sum(xl,yl,xr,yr)` | `W` の長方形和 | $O(\log^2(P+2))$ |
+### コンストラクタ
+
+```cpp
+PointAddRectangleSum<X,W> rs(const std::vector<std::pair<X,X>>& points);
+```
+
+各登録点の初期重みは0です。同じ座標が登録列に複数あっても、1つの点に対する加算として管理します。登録長 $P$ に対し時間 $O(P\log^2P)$、領域 $O(P\log P)$。
+
+### add
+
+```cpp
+void rs.add(const X& x, const X& y, const W& delta);
+```
+
+登録済みの $(x,y)$ の重みに `delta` を足します。同じ座標への複数回の加算は累積します。時間 $O(\log^2 P)$。
+
+### sum
+
+```cpp
+W rs.sum(const X& xl, const X& yl, const X& xr, const X& yr) const;
+```
+
+半開矩形 `[xl,xr)×[yl,yr)` 中の総和を返します。境界自体が登録済みである必要はありません。$xl\le xr$、$yl\le yr$ とします。同じ端点で幅または高さが0なら0です。時間 $O(\log^2 P)$。
 
 ## 使用例
 

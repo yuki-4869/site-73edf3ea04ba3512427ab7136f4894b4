@@ -18,7 +18,7 @@ std::optional<SteinerTreeResult> minimum_steiner_tree( int n, const std::vector<
 - 重みは非負、指定頂点は重複除外後20個以下。
 - `codecf` では `<atcoder/dsu>` を追加。
 
-**計算量**　異なる指定頂点数 $K$ として、時間 $O(3^K N+2^K(N+M)\log(N+M+2))$、領域 $O(2^K N+M)$。
+**計算量**　異なる指定頂点数 $K$ として、時間 $O(3^K N+2^K(N+M)\log(N+M))$、領域 $O(2^K N+M)$。
 
 指定頂点集合を2つに分ける際は左右の入れ替えを省きます。各集合の最短路計算では有限の暫定距離をまとめてヒープ化し、その領域を使い回します。
 
@@ -35,9 +35,18 @@ std::vector<int> edge_ids;
 
 ## 隣接リスト入力
 
-`minimum_steiner_tree(g,terminals)` は `graph` / `Graph` から指定頂点を結ぶ最小重みの木を求めます。
-`graph` の各辺は重み1、`Graph` は非負の辺重みを使います。無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。
-変換に $O(N+M+1)$ 時間と $O(M+1)$ 領域を使います。
+```cpp
+std::optional<SteinerTreeResult> minimum_steiner_tree(
+    const graph& g, std::vector<int> terminals);
+std::optional<SteinerTreeResult> minimum_steiner_tree(
+    const Graph& g, std::vector<int> terminals);
+```
+
+`terminals` の指定頂点をすべて結ぶ最小重みの木を求めます。指定頂点には同じ番号を複数含められます。`graph` の各辺は重み1、`Graph` は非負の辺重みを使います。
+
+無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。`u<v` の項目と各自己ループの最初の項目を、頂点順・行内順に読んで辺番号を付けます。結果の `edge_ids` はこの番号で、指定頂点が別成分なら `nullopt` です。
+
+入力変換に $O(N+M)$ 時間、$O(M)$ 領域を使います。
 
 ## 使用例
 

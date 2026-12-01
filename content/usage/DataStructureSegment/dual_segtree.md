@@ -16,7 +16,7 @@ explicit DualSegTree(const vector<S>& a);
 
 - `a.size() <= (1 << 29)`
 
-**計算量**　時間・領域 $O(N+1)$
+**計算量**　時間・領域 $O(N)$
 
 ### set
 
@@ -30,7 +30,7 @@ void set(int k,S x);
 
 - `0 <= k < N`
 
-**計算量**　$O(\log(N+2))$
+**計算量**　$O(\log N)$
 
 ### get
 
@@ -44,7 +44,7 @@ S get(int k);
 
 - `0 <= k < N`
 
-**計算量**　$O(\log(N+2))$
+**計算量**　$O(\log N)$
 
 ### apply
 
@@ -59,7 +59,7 @@ void apply(int l,int r,F f);
 
 - `0 <= k < N` または `0 <= l <= r <= N`。
 
-**計算量**　両版とも $O(\log(N+2))$
+**計算量**　両版とも $O(\log N)$
 
 ## 使用例
 

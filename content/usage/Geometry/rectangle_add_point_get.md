@@ -18,7 +18,7 @@ explicit RectangleAddPointGet(vector<pll> query_points);
 
 先に点を $x$ で圧縮し、$y$ の昇順に点を処理します。各Fenwick木の座標列に昇順・重複なしで追加できるため、座標列を木ごとにソートする処理が省けます。
 
-**計算量**　登録点数 $P$ として時間・領域 $O(P\log(P+2))$。
+**計算量**　登録点数 $P$ として時間・領域 $O(P\log P)$。
 
 ### add
 
@@ -32,7 +32,7 @@ void add(ll left,ll bottom,ll right,ll top,T weight);
 
 - `left <= right`、`bottom <= top`
 
-**計算量**　$O(\log^2(P+2))$
+**計算量**　$O(\log^2 P)$
 
 ### get
 
@@ -46,9 +46,9 @@ T get(ll x,ll y);
 
 - 構築時に登録した点を指定。
 
-**計算量**　$O(\log^2(P+2))$
+**計算量**　$O(\log^2 P)$
 
-構築時に、登録点ごとに各Fenwick木で使う接頭辞の長さも保存します。`get` では各木の中で同じ座標を二分探索せず、保存した長さを使います。保存領域は全体で $O(P\log(P+2))$ です。
+構築時に、登録点ごとに各Fenwick木で使う接頭辞の長さも保存します。`get` では各木の中で同じ座標を二分探索せず、保存した長さを使います。保存領域は全体で $O(P\log P)$ です。
 
 ## 使用例
 

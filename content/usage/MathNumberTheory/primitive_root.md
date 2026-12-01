@@ -6,17 +6,23 @@
 
 ## 前提条件
 
-先に [Miller–Rabin・Pollard Rho](miller_rabin_pollard_rho.md) を貼ります。入力は `uint64_t`。2では1を返し、素数でない入力は `nullopt` です。
+[Miller–Rabin・Pollard Rho](miller_rabin_pollard_rho.md) を先に貼り付けます。引数は `uint64_t` です。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `primitive_root_prime(p)` | `optional<uint64_t>`。素数 $p$ の最小原始根、または `nullopt` | 下記 |
+### primitive_root_prime
+
+```cpp
+std::optional<std::uint64_t> primitive_root_prime(std::uint64_t prime);
+```
+
+素数 $p$ が与えられたとき、位数が $p-1$ である剰余のうち最小の正整数を返します。`prime=2` のときは1、素数以外では `nullopt`。
+
+**計算量**　素数判定に $O(\log p)$、素数の場合は $p-1$ の素因数分解と候補検査を行います。検査した候補数を $G$、相異なる素因数の個数を $K$ とすると、候補検査は $O(GK\log p)$。追加領域は $O(\log p)$。
 
 ## 計算方法
 
-$p-1$ を素因数分解し、候補 $g$ について相異なる素因数 $q$ それぞれで $g^{(p-1)/q}\ne1\pmod p$ を確認します。素因数分解は乱択で、候補数 $G$、相異なる素因数数 $K$ に対して分解後は $O(GK\log p)$ 時間です。追加領域は $O(\log p+1)$ です。
+$p-1$ の各相異なる素因数 $q$ に対し、$g^{(p-1)/q}\not\equiv1\pmod p$ となる最小の候補 $g$ を探します。Pollard Rhoによる素因数分解の実行時間は乱数に依存します。
 
 ## 使用例
 

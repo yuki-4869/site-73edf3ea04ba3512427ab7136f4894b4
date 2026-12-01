@@ -235,7 +235,7 @@ void run(const function<void(int)> &f, int k = 0, int l = 0, int r = -1);
 
 `OfflineDynamicConnectivity dc(g,Q,initial_ws)` は `graph` / `Graph` の初期辺を時刻0で登録します。
 無向辺は両方向に登録します。多重辺は本数を保持し、自己ループ1本は同じ行に2項目で記します。
-成分和に使う値は長さ `g.size()` の `initial_ws` で指定します。`Graph` の辺重みは使いません。構築は $O(V+Q+M\log(M+2)+1)$ です。
+成分和に使う値は長さ `g.size()` の `initial_ws` で指定します。`Graph` の辺重みは使いません。構築は $O(V+Q+M\log M)$ です。
 
 ## 使用例
 

@@ -6,19 +6,36 @@
 
 ## 前提条件
 
-クエリの範囲は $a[0,\mathrm{prefix})$ と $b[\mathrm{left},\mathrm{right})$ です。添字は0始まり。長さクエリは入力順で返し、いずれかが空なら0です。比較単位は `char` です。
+比較の単位は `char` です。添字は0始まり、区間は半開区間。LCSは、両方の文字列で文字の順序を保つ共通部分列のうち最長のものです。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `PrefixSubstringLCSQuery{prefix,left,right}` | 2つの比較範囲を指定 | $O(1)$ |
-| `prefix_substring_lcs(a,b,queries)` | `vector<int>`。 `string_view` 2本とクエリ列から各LCS長を計算 | 下記 |
-| `longest_common_subsequence(a,b)` | `string`。文字列全体同士のLCSそのものを1つ復元 | $O((N+1)(M+1))$ 時間・領域 |
+### prefix_substring_lcs
+
+```cpp
+struct PrefixSubstringLCSQuery { int prefix, left, right; };
+std::vector<int> prefix_substring_lcs(
+    std::string_view a, std::string_view b,
+    const std::vector<PrefixSubstringLCSQuery>& queries);
+```
+
+各クエリで `a[0:prefix]` と `b[left:right]` のLCS長を求め、入力順に返します。$0\le\mathit{prefix}\le |a|$、$0\le\mathit{left}\le\mathit{right}\le|b|$。片方が空ならそのクエリは0です。
+
+**計算量**　文字列長 $N,M$、クエリ数 $Q$。両区間が空でないクエリに現れる最大接頭辞長を $P$、異なる接頭辞長の数を $R$ として時間 $O(N+M+PM+(RM+Q)\log M)$、領域 $O(N+M+Q)$。
+
+### longest_common_subsequence
+
+```cpp
+std::string longest_common_subsequence(std::string_view a, std::string_view b);
+```
+
+文字列全体同士について、LCSそのものを1つ返します。最長の候補が複数ある場合は、そのうちの1つです。文字列全体の長さと内容の両方が必要なら、返した文字列から長さを取得できます。
+
+**計算量**　時間・領域 $O(NM+N+M)$。空接頭辞を含むDP表を保持するため、片方の文字列が空のときももう片方の長さに比例する領域を使います。
 
 ## 計算方法
 
-長さクエリではSeaweed法で行を進め、対象の接頭辞で得た端点の並びをFenwick木で数えます。文字列長を $N,M$、クエリ数を $Q$、クエリに含まれる正の接頭辞長の種類数を $R$ とすると、時間は $O(N+M+NM+(RM+Q)\log(M+2)+1)$、領域は $O(N+M+Q+1)$ です。復元では通常のLCSのDP表を使います。
+長さクエリではSeaweed法で必要な接頭辞長まで行を進め、同じ長さのクエリをFenwick木でまとめて処理します。復元時は全体のDP表から一致した文字を逆順にたどります。
 
 ## 使用例
 

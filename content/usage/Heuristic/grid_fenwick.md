@@ -17,7 +17,7 @@ explicit GridFenwick(const std::vector<std::vector<T>>& initial);
 
 - 縦横は非負。配列は全行が同じ長さで、空配列なら縦幅・横幅とも0。
 
-**計算量**　初期値なし $O(1+HW)$。配列からは $O(1+H+HW)$。領域 $O(1+HW)$。
+**計算量**　初期値なし $O(HW)$。配列からの構築では行ごとの長さも調べるので $O(H+HW)$。領域 $O(HW)$。縦・横のどちらかが0ならFenwick木の配列は確保しません。
 
 ### height / width
 
@@ -42,7 +42,7 @@ void add(int r, int c, T delta);
 
 - `0 <= r < H`、`0 <= c < W`
 
-**計算量**　$O(\log(H+1)\log(W+1))$
+**計算量**　$O(\log H\log W)$
 
 ### prefix_sum
 
@@ -56,7 +56,7 @@ $[0,r)\times[0,c)$ の和を返します。空範囲の和は `T{}` です。
 
 - `0 <= r <= H`、`0 <= c <= W`
 
-**計算量**　$O(1+\log(H+1)\log(W+1))$
+**計算量**　$O(\log H\,\log W)$
 
 ### sum
 
@@ -70,7 +70,7 @@ $[\text{top},\text{bottom})\times[\text{left},\text{right})$ の長方形和を�
 
 - `0 <= top <= bottom <= H`、`0 <= left <= right <= W`
 
-**計算量**　$O(1+\log(H+1)\log(W+1))$。上下・左右の累積和で相殺される項を除くため、端点が近い場合は参照する項が減ります。
+**計算量**　$O(\log H\,\log W)$。上下・左右の累積和で相殺される項を除くため、端点が近い場合は参照する項が減ります。
 
 ## 使用例
 

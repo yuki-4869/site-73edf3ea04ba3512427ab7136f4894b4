@@ -16,7 +16,7 @@ template<class T> T matrix_determinant(vector<vector<T>> a);
 
 - 全行の要素数は行数と同じ。全ての非零要素で除算できる厳密な体を使う。
 
-**計算量**　時間 $O(N^3+1)$、領域 $O(N^2+1)$。
+**計算量**　時間 $O(N^3)$、領域 $O(N^2)$。
 
 ### matrix_inverse
 
@@ -30,7 +30,7 @@ template<class T> optional<vector<vector<T>>> matrix_inverse(vector<vector<T>> a
 
 - 正方行列を渡し、厳密な体を使う。
 
-**計算量**　時間 $O(N^3+1)$、領域 $O(N^2+1)$。
+**計算量**　時間 $O(N^3)$、領域 $O(N^2)$。
 
 ACLの `static_modint` を使った64行以上の行列では、消去中の積を64ビット符号なし整数で貯めてから剰余を取ります。この経路では追加の64ビット作業行列を使います。
 

@@ -23,7 +23,7 @@ std::vector<int> maximum_independent_set(int n, const std::vector<std::pair<int,
 ## 隣接リスト入力
 
 `maximum_independent_set(g)` に `graph` / `Graph` を渡せます。頂点数は40以下です。 `Graph` の辺重みは使いません。
-無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 自己ループのある頂点は独立集合に含めません。変換は $O(N+M+1)$ です。
+無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 自己ループのある頂点は独立集合に含めません。変換は $O(N+M)$ です。
 
 ## 使用例
 

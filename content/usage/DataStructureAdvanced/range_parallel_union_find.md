@@ -6,19 +6,35 @@
 
 ## 前提
 
-頂点と区間の開始位置は0始まりです。`len` は非負で、両区間が `[0,N)` に収まる必要があります。空区間と区間の重なりを扱えます。
-長さが $2^k$ の区間をレベルごとに管理し、すでに対応付けた区間を再分割せず処理します。
-コールバックには併合後の代表頂点、吸収された代表頂点の順で渡します。同じ操作中にこの構造へ再入せず、必要な集計は外部で更新します。
-$Q$ 回の一括併合は合計 $O((N\log(N+2)+Q)\alpha(N+1))$ とコールバックの実行時間です。
+すべての頂点が孤立した状態から、同じ長さの2区間を位置ごとに併合します。頂点は0始まり。2区間は重なっていても構いません。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `RangeParallelUnionFind uf(N)` | 頂点を孤立させて構築 | $O(N\log(N+2)+1)$ 時間・領域 |
-| `uf.merge(a,b,len)` | `[a,a+len)` と `[b,b+len)` の各位置を併合 | 上記の総計算量 |
-| `uf.merge(a,b,len,on_merge)` | 実際の併合ごとに `on_merge(leader,absorbed)` | 同上 |
-| `uf.leader(v)` / `uf.same(u,v)` / `uf.size(v)` | 代表頂点 / 連結判定 / 成分の大きさ | 償却 $O(\alpha(N+1))$ |
+### コンストラクタ
+
+```cpp
+RangeParallelUnionFind uf(int n);
+```
+
+$n$ 頂点を初期化します。$n\ge0$。時間・領域は $O(N\log N)$。
+
+### merge
+
+```cpp
+void uf.merge(int a, int b, int len);
+template<class F>
+void uf.merge(int a, int b, int len, F on_merge);
+```
+
+すべての $0\le i<\mathit{len}$ について頂点 `a+i` と `b+i` を併合します。$a,b,\mathit{len}\ge0$、$a+\mathit{len},b+\mathit{len}\le N$。空区間は無操作です。
+
+コールバックを渡した場合は、異なる頂点成分が実際に併合されるたびに `on_merge(leader, absorbed)` を呼びます。第1引数は併合後の代表、第2引数は吸収された側の旧代表です。呼び出し時点では併合済みです。同じ構造への再入は避けます。
+
+**計算量**　$Q$ 回の一括併合の合計が $O((N\log N+Q)\alpha(N))$ とコールバック実行時間の和です。1回ごとにこの時間がかかるという意味ではありません。
+
+### leader / same / size
+
+`uf.leader(v)` は代表の頂点番号、`uf.same(u,v)` は連結判定、`uf.size(v)` は成分の頂点数です。各操作は償却 $O(\alpha(N))$。
 
 ## 使用例
 

@@ -210,7 +210,7 @@ long long get_val(int s);
 
 `dynamic_connectivity<T> dc(g)` は `graph` / `Graph` の初期辺を登録し、頂点値を `T()` に初期化します。
 0始まりの単純無向グラフとして、辺を両方向に登録します。辺重みは使わず、頂点値は `update` で設定します。
-構築は償却 $O(N+M\log(N+2)+1)$ です。初期辺も `cut` で削除できます。
+構築は償却 $O(N+M\log N)$ です。初期辺も `cut` で削除できます。
 
 ## 使用例
 

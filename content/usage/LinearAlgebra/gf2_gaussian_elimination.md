@@ -31,7 +31,7 @@ GF2Ans<W>{ok,rank,x}を返します。複数解では自由変数0の1解。解�
 
 **計算量**
 
-- 実際の階数を $r$ として $O(1+N+M+NM+Nr\lceil W/w\rceil)$。
+- 実際の階数を $r$ として $O(N+M+NM+Nr\lceil W/w\rceil)$。
 
 ## 取得できる情報
 

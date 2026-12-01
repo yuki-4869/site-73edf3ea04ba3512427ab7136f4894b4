@@ -6,20 +6,28 @@
 
 ## 前提条件
 
-- 頂点は0始まり、重みは非負です。`graph` の辺重みは1です。自己ループ・平行辺・辺の再訪を扱えます。
-- 同じ長さの異なるウォークは別々に数えます。始点と終点が同じ場合の空ウォークは長さ0です。
-- 見つかった歩道が $K$ 本未満なら結果も短くなります。長さは `__int128` です。
+頂点は0始まりで、辺重みは非負です。ウォークは辺を順にたどる経路で、同じ頂点・辺の再訪を許します。たどる辺の列が異なれば、長さが等しい場合も別々に数えます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `k_shortest_walks(N,edges,s,t,K)` | `vector<__int128>`。 `vector<tu>` は `{u,v,w}` の列 | 下記 |
-| `k_shortest_walks(g,s,t,K)` | `vector<__int128>`。 `graph` / `Graph` の歩道長を昇順で返す | 同上 |
+### k_shortest_walks
+
+```cpp
+std::vector<__int128> k_shortest_walks(
+    int n, const std::vector<tu>& edges, int source, int target, int k);
+std::vector<__int128> k_shortest_walks(const graph& g, int source, int target, int k);
+std::vector<__int128> k_shortest_walks(const Graph& g, int source, int target, int k);
+```
+
+`source` から `target` へ向かう短い順のウォーク長を最大 `k` 件返します。存在する件数が足りなければ返り値は短くなり、到達不能なら空です。`source==target` では長さ0の空ウォークを含めます。`k=0` の結果は空です。
+
+辺列は `{from,to,weight}` の列。隣接リストの各項目は有向辺1本で、`graph` の各辺は重み1とします。両端と始点・終点を有効な頂点とし、$k\ge0$ とします。
+
+**計算量**　辺数 $M$、要求件数 $K$ として、時間 $O((N+M)\log M+K\log K)$、領域 $O(M+N\log M+K)$。
 
 ## 計算方法
 
-終点から逆向きにDijkstraを行い、最短路の木から外れる辺ごとの増分を計算します。永続左偏木で各頂点から使える候補を共有し、優先度付きキューで長さ順に取り出します。時間は $O((N+M)\log(M+2)+K\log(K+2))$、領域は $O(M+N\log(M+2)+K)$ です。
+終点から逆向きのDijkstraで最短距離を求め、各辺を通るときに最短距離から増える長さを計算します。最短路の木に沿う候補を永続ヒープで共有し、優先度付きキューで増分の小さい順に列挙します。
 
 ## 使用例
 

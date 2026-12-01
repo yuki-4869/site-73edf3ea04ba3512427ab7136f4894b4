@@ -122,7 +122,7 @@ auto e=[](){return pair<mint,mint>{1,0};};
 `LinkCutTree<S,op,e> lct(g)` は頂点値を `e()` に、`LinkCutTree<S,op,e> lct(g,values)` は `vector<S>` の値に設定します。
 `LCTSum`、`LCTMin`、`LCTMax` も同じ形で構築できます。`values` の長さは頂点数に一致させます。
 隣接リストは無向の森で、辺を両方向に登録します。 `graph` と `Graph` の両方を渡せます。 `Graph` の辺重みは集計には使いません。
-入力の全辺を登録する時間は償却 $O(N+M\log(N+2)+1)$、保持領域は $O(N+1)$ です。
+入力の全辺を登録する時間は償却 $O(N+M\log N)$、保持領域は $O(N)$ です。
 
 ## 使用例
 

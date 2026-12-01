@@ -33,7 +33,7 @@ void reserve(std::size_t candidate_count);
 
 候補、選択用の添字、重複排除用テーブルに指定件数分の容量を確保します。
 
-**計算量**　期待 $O(1+\text{candidate\_count}+U)$
+**計算量**　期待 $O(\mathit{candidate\_count}+U)$
 
 ### push
 
@@ -58,7 +58,7 @@ void take_into(std::vector<Candidate>& result);
 
 上位候補をスコア降順で返し、現在の層を空にします。同点の別候補は初回登録順です。`take_into(out)` は既存の `out` を上書きして容量を再利用できます。
 
-**計算量**　期待 $O(1+U+K\log(K+1))$。`take_into` は上書き前の `out` の破棄分も加わります。
+**計算量**　期待 $O(U+K\log K)$。`take_into` は上書き前の `out` の破棄分も加わります。
 
 ### clear
 
@@ -68,7 +68,7 @@ void clear();
 
 現在の候補を破棄し、領域を次の層で再利用します。
 
-**計算量**　通常 $O(1+U)$。64ビットの世代番号が一周したときは表全体の初期化が加わります。
+**計算量**　通常 $O(U)$。64ビットの世代番号が一周したときは表全体の初期化が加わります。
 
 ## 使用例
 

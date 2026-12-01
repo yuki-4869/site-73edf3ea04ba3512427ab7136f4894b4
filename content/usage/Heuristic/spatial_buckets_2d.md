@@ -17,7 +17,7 @@ using Point = std::pair<int,int>;
 
 - `universe >= 0`、`bucket_size > 0`
 
-**計算量**　時間・領域 $O(\text{universe}+1)$
+**計算量**　時間・領域 $O(\text{universe})$
 
 ### get / set
 
@@ -56,7 +56,7 @@ std::vector<int> query_box(long long x0, long long y0, long long x1, long long y
 
 $[x_0,x_1)\times[y_0,y_1)$ 内の点のIDを任意順で返します。空の箱は空配列です。箱が広い場合は登録済みバケットを走査します。右端を `1LL+INT_MAX` にすると、座標 `INT_MAX` を含められます。
 
-**計算量**　調べるバケット数・点数を $B,K$ として期待 $O(1+B+K)$。
+**計算量**　調べるバケット数・点数を $B,K$ として期待 $O(B+K)$。
 
 ## 使用例
 

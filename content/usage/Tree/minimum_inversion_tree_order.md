@@ -6,22 +6,35 @@
 
 ## 前提条件
 
-- 頂点は0始まり、親配列では根だけを `-1` にします。隣接リスト版は辺を両方向に登録し、`root` を指定します。`Graph` の辺重みは使いません。
-- 先行頂点 $u$、後続頂点 $v$ の費用は $d_u c_v$ です。`c` と `d` は長さ $N$ の非負整数列で、それぞれ総和を `LLONG_MAX` 以下とします。
-- 返す最適な順が複数ある場合はいずれか1つです。空入力は費用0、空順序です。
+頂点は0始まりです。`c`、`d` は長さ $N$ の非負整数列で、それぞれの総和が `LLONG_MAX` 以下になるようにします。祖先が子孫より先に出る頂点順のうち、先行頂点 $u$ と後続頂点 $v$ の全組に対する $d_u c_v$ の総和を最小にします。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `minimum_inversion_tree_order(parent,c,d)` | `MinimumInversionTreeOrderResult`。親配列は `vl` | $O(N\log(N+2)+1)$ |
-| `minimum_inversion_tree_order(g,c,d,root=0)` | 同じ結果を `graph` / `Graph` から求める | 同上 |
-| `result.cost` | `__int128`。最小費用 | $O(1)$ |
-| `result.order` | `vector<int>`。最小費用を達成する頂点順 | $O(1)$ で参照 |
+### minimum_inversion_tree_order
+
+```cpp
+MinimumInversionTreeOrderResult minimum_inversion_tree_order(
+    const vl& parent, const vl& c, const vl& d);
+MinimumInversionTreeOrderResult minimum_inversion_tree_order(
+    const graph& g, const vl& c, const vl& d, int root = 0);
+MinimumInversionTreeOrderResult minimum_inversion_tree_order(
+    const Graph& g, const vl& c, const vl& d, int root = 0);
+```
+
+親配列版は根だけを `-1` とし、他の頂点は親の番号を指定します。隣接リスト版は各辺を両方向に登録した無向木を `root` で根付きにします。`Graph` の辺重みは使いません。空入力の費用は0、順序は空です。
+
+**計算量**　時間 $O(N\log N)$、追加領域 $O(N)$。
+
+### MinimumInversionTreeOrderResult
+
+| メンバー | 内容 |
+| --- | --- |
+| `cost` | `__int128`。最小費用 |
+| `order` | `vector<int>`。最小費用を達成する頂点順を1つ |
 
 ## 計算方法
 
-頂点のブロックを重みの比 $\sum c/\sum d$ で管理し、比が最大の根以外のブロックを、その親が属するブロックの直後に併合します。ブロック間の費用は先行側の $\sum d$ と後続側の $\sum c$ の積です。比は浮動小数点を使わず比較します。追加領域は $O(N+1)$ です。
+入れ替え時の費用差で隣接ブロックの順序を比較し、選んだブロックをその親側に順に結合します。ブロックの比較には `c` と `d` の総和を使います。
 
 ## 使用例
 

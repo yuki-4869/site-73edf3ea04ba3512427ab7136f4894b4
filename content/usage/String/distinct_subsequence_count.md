@@ -6,18 +6,36 @@
 
 ## 前提条件
 
-`vector`、`string`、`string_view` など、要素を `std::hash` で扱える列を渡します。空部分列は除きます。`gap` は選ぶ添字間の最小差で、既定は1です。`gap=2` にすると隣り合う添字を選べません。`Count` の既定は `mint` で、整数型では途中の個数にも注意します。
+`string`、`string_view`、`vector` などの添字アクセスできる列を渡します。要素を等値比較・ハッシュ化できる必要があります。`Count` の既定は `mint` です。整数型を使う場合は加減算の途中も型の範囲に収めます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `distinct_subsequence_prefix_counts<Count>(a,gap=1)` | `vector<Count>`。長さ0から $N$ の接頭辞の答え | 期待 $O(N+1)$ |
-| `distinct_subsequence_count<Count>(a,gap=1)` | `Count`。列全体での答え | 同上 |
+### 選択条件
+
+選ぶ添字を $i_1<\dots<i_k$ とすると、$k\ge1$ かつ $i_{j+1}-i_j\ge \mathit{gap}$ が必要です。`gap` は1以上です。`gap=1` は通常の部分列で、`gap=2` は隣り合う添字を同時に選べません。同じ要素列を作る選び方は1通りと数えます。
+
+### distinct_subsequence_prefix_counts
+
+```cpp
+template<class Count = mint, class Sequence>
+std::vector<Count> distinct_subsequence_prefix_counts(
+    const Sequence& a, std::size_t gap = 1);
+```
+
+長さが $N+1$ の配列を返し、`counts[i]` は先頭 `i` 要素から作れる異なる非空部分列の個数です。`counts[0]=0` です。
+
+### distinct_subsequence_count
+
+```cpp
+template<class Count = mint, class Sequence>
+Count distinct_subsequence_count(const Sequence& a, std::size_t gap = 1);
+```
+
+列全体での個数だけを返します。空列の答えは0です。両APIとも時間は期待 $O(N)$、追加領域は $O(N)$。
 
 ## 計算方法
 
-現在の要素で終わる部分列の候補を、添字間隔を満たす接頭辞から作ります。同じ要素が前に現れたときの候補を差し引き、重複を除きます。領域は $O(N+1)$ です。
+現在の要素で終わる部分列の候補を、添字間隔を満たす接頭辞から作ります。同じ要素が前に現れたときの候補を引き、重複を除きます。整数型またはmodintの加減算を定数時間として数えています。
 
 ## 使用例
 

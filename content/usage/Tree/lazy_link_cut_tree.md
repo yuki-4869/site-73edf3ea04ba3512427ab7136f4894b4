@@ -148,7 +148,7 @@ setは、それまでの遅延更新を反映したうえで指定頂点だけ�
 `LazyLinkCutTree<S,op,e,F,mapping,composition,id> lct(g)` は頂点値を `e()` に、`lct(g,values)` は `vector<S>` の値に設定します。
 `LCTAddSum` と `LCTAssignMin` も同じ形を受け付けます。`LCTAddSum(g)` は頂点値がすべて0で、`LCTAddSum(g,values)` の値は `vector<ll>` です。値を指定する場合は頂点数と同じ長さにします。
 隣接リストは無向の森で、辺を両方向に登録します。 `graph` と `Graph` の両方を渡せます。 `Graph` の辺重みは集計には使いません。
-入力の全辺を登録する時間は償却 $O(N+M\log(N+2)+1)$、保持領域は $O(N+1)$ です。
+入力の全辺を登録する時間は償却 $O(N+M\log N)$、保持領域は $O(N)$ です。
 
 ## 使用例
 

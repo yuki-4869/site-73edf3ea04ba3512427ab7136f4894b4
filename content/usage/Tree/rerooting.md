@@ -58,14 +58,14 @@ int add_edge(int a, int b, const E& data);
 ## Rerooting::build
 
 ```cpp
-vector<DP> build(int root = 0);
+std::vector<DP> build(int root = 0);
 ```
 
-全頂点についてDPを求め、`answer` のコピーを返します。`root` は内部の探索根です。親側と子側の寄与を隣接リストの登録順に結合し、前方・後方の累積に使う配列を頂点間で再利用します。
+各頂点を根とした答えを `answer[v]` に求め、その配列のコピーを返します。`root` は内部の探索根です。探索根を変更しても、返す配列には各頂点を根とする答えが入ります。
 
-**計算量**
+**制約**　辺の登録を終えた連結な無向木で、$0\le\mathit{root}<N$。`lift` は同じ引数に同じ値を返す変換とします。
 
-- O(N×各コールバックの計算時間)。
+**計算量**　`merge`、`lift`、`add_vertex` の呼び出し回数はいずれも $O(N)$。各演算と `DP` のコピーが定数時間なら、時間・領域 $O(N)$。
 
 ## make_rerooting
 
@@ -96,11 +96,12 @@ auto make_rerooting( int n, DP identity, Merge merge, Lift lift, AddVertex add_v
 
 | 呼び出し | 辺データ |
 | --- | --- |
-| `make_rerooting<DP,E>(g,identity,merge,lift,add_vertex,edge_value=E(1))` | `graph` の全辺に同じ `edge_value` |
-| `make_rerooting<DP,E>(G,identity,merge,lift,add_vertex)` | `Graph` の `{行き先,重み}` の重みを `E` に変換 |
+| `make_rerooting<DP,E>(g,identity,merge,lift,add_vertex,edge_value)` | `graph` の各辺に共通の `edge_value` を設定。既定は `E(1)` |
+| `make_rerooting<DP,E>(g,identity,merge,lift,add_vertex)` | `Graph` の各項目の重みを `E` に変換 |
 
-同じ引数で `Rerooting<DP,E,Merge,Lift,AddVertex>` を直接構築することもできます。辺を両方向に登録した連結な無向木を渡し、`Graph` の両方向の重みを一致させます。
-隣接リストの各行の順に `merge` するので、順序に依存する集計にも使えます。登録後に `build(root)` を呼びます。登録は $O(N+1)$ 時間・領域です。
+両形式のファクトリで `E` の既定は `long long` です。`graph` 版の辺データを省略するには `E(1)` が使える必要があります。`Graph` 版の `E` は `long long` から構築できる型です。同じ引数で `Rerooting<DP,E,Merge,Lift,AddVertex>` の直接構築もできます。
+
+辺を両方向に登録し、`Graph` の両方向の重みを一致させます。各行の順に `merge` が適用されます。構築は辺の登録までで、答えはその後に `build(root)` で求めます。登録は時間・領域 $O(N)$。
 
 ## 使用例
 

@@ -6,20 +6,29 @@
 
 ## 前提条件
 
-- [行列式・逆行列](../LinearAlgebra/matrix_det_inverse.md) と [全域木の数え上げ](spanning_tree_count.md) を、この順に貼り付けます。
-- 頂点は0始まり。多重辺と自己ループは辺単位で区別します。辺がある場合は、先頭辺を1本指定したときの個数に等しくなります。辺が0本なら空の閉路を1通りと数えます。
-- `Field` は素数法のmodintなどの体で、既定は `mint` です。`Graph` の重みは使いません。
+[行列式・逆行列](../LinearAlgebra/matrix_det_inverse.md)、[全域木数](spanning_tree_count.md) をこの順に先に貼り付けます。`Field` は素数法のmodintなどの体で、既定は `mint` です。
+
+頂点は0始まりです。有向多重辺と自己ループは入力項目ごとに区別します。オイラー閉路はすべての辺をちょうど1回通って始点に戻る巡回で、開始位置の回転を同一視します。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `eulerian_circuit_count<Field>(N,edges)` | `Field`。 `vp` の有向辺列を使用 | $O(N+M+V^3+1)$ |
-| `eulerian_circuit_count<Field>(g)` | `Field`。 `graph` / `Graph` を使用 | 同上 |
+### eulerian_circuit_count
+
+```cpp
+Field eulerian_circuit_count<Field>(int n, const vp& edges);
+Field eulerian_circuit_count<Field>(const graph& g);
+Field eulerian_circuit_count<Field>(const Graph& g);
+```
+
+辺列は `{from,to}` の列です。隣接リストでは各項目が有向辺1本で、`Graph` の重みは使いません。頂点番号は `0..n-1` とします。
+
+辺が空なら空閉路1通りを返します。入次数と出次数が異なる頂点がある場合や、孤立点を除いた辺を1つの閉路で回れない場合は0です。戻り値は `Field` 上での個数です。
+
+**計算量**　辺数を $M$、孤立点を除く頂点数を $V$ として、時間 $O(N+M+V^3)$、領域 $O(N+M+V^2)$。
 
 ## 計算方法
 
-入次数と出次数が等しくない頂点があれば0です。BEST定理により、孤立頂点を除いたグラフで、固定した辺の始点へ向かう有向全域木の数に $\prod_v(\deg^+(v)-1)!$ を掛けます。$V$ を孤立頂点以外の頂点数として、領域は $O(N+M+V^2+1)$ です。
+回転の代表として入力中の特定の辺を先頭に固定します。BEST定理に従い、その辺の始点へ向かう有向全域木数と $\prod_v(\deg^+(v)-1)!$ の積を求めます。全域木数は行列木定理で計算します。
 
 ## 使用例
 

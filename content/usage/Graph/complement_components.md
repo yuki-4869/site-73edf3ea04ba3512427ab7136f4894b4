@@ -22,7 +22,7 @@ std::vector<std::vector<int>> complement_components(int n, const std::vector<std
 
 ## 隣接リスト入力
 
-`complement_components(g)` は `graph` / `Graph` から補グラフの連結成分を返します。無向辺は両方向に登録し、辺重みと自己ループは使いません。時間・追加領域は $O(N+M+1)$ です。
+`complement_components(g)` は `graph` / `Graph` から補グラフの連結成分を返します。無向辺は両方向に登録し、辺重みと自己ループは使いません。時間・追加領域は $O(N+M)$ です。
 
 ## 使用例
 

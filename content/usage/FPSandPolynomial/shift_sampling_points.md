@@ -10,15 +10,25 @@ $f(0),f(1),\ldots,f(N-1)$ から、別の連続する点での値を一括で求
 
 ## 前提
 
-入力の長さを $N$ として多項式の次数は $N$ 未満です。空の入力は零多項式です。
-出力点は `start+i` を法に合わせて解釈するので、法の境界をまたげます。`values.size()` と `count` はいずれも法以下です。
-既知の点は直接コピーし、それ以外の点は等間隔Lagrange補間の和を畳み込みでまとめて計算します。FPSのNTT長制限を満たす必要があります。
+係数列の代わりに多項式の値 `values[i]=f(i)` を使います。値の個数を $N$ とすると、$N>0$ の場合は次数 $N$ 未満の多項式に対応します。空配列は零多項式です。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `shift_sampling_points(values,start,count)` | `vector<FPS::value_type>`。 `f(start)` から順に `count` 点 | $O(M(N+Q)+N+Q+\log p)$ 時間、$O(N+Q+1)$ 領域。$Q=\text{count}$、$p$ は法、$M$ は乗算時間 |
+### shift_sampling_points
+
+```cpp
+std::vector<FPS::value_type> shift_sampling_points(
+    const std::vector<FPS::value_type>& values,
+    FPS::value_type start, int count);
+```
+
+`f(start), f(start+1), ..., f(start+count-1)` の値を順に返します。`start` とその加算は `FPS::value_type` 上で行うため、法をまたぐと標本点も巡回します。`count=0` なら空です。
+
+**制約**　法 $p$ に対して $0\le N,\mathit{count}\le p$。使うFPSの畳み込みサイズの範囲に収めます。
+
+**計算量**　$Q=\mathit{count}$、係数列の長さ $D$ の畳み込み時間を $\mathcal M(D)$ とすると、時間 $O(\mathcal M(N+Q)+N+Q+\log p)$、領域 $O(N+Q)$。
+
+既知の標本点は値をそのまま使います。残りの標本点ではLagrange補間の和を畳み込みで一括計算します。
 
 ## 使用例
 

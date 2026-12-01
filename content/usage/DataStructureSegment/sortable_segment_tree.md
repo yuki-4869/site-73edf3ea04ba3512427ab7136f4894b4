@@ -6,26 +6,51 @@
 
 ## 前提条件
 
-- 添字は0始まり、区間は半開区間 `[l,r)` です。入力・更新後のキーはすべて相異なるものを使います。
-- キーは `uint64_t` で $0\le key<2^B$、`bits=B` は $0\le B\le64$ です。
-- `op(S,S)` は結合的、`e()` は単位元です。積は左から右へ合成し、非可換でも使えます。
-- `codecf` では `<atcoder/segtree>` を有効にします。
+- 添字は0始まり。点操作は $0\le i<N$、区間操作は $0\le l\le r\le N$ の半開区間 `[l,r)` を使います。
+- 現在のキーはすべて相異なる必要があります。キーは `uint64_t`、範囲は $0\le key<2^B$。`bits=B` は $0\le B\le64$ です。
+- `op(S,S)` は結合律を満たし、`e()` は単位元を返します。積は現在の位置順です。`codecf` では `<atcoder/segtree>` を有効にします。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
+### コンストラクタ
+
+```cpp
+SortableSegmentTree<S, op, e> seg(
+    const std::vector<std::pair<std::uint64_t,S>>& values, int bits = 31);
+```
+
+キー・値の組を `values` の順に並べます。構築時に整列は行いません。$N=\mathit{values.size()}$ は $2^{28}$ 以下です。キーTrieの根を含む層数を $H=B+1$ とすると、構築時間・領域は $O(NH)$。
+
+### get / set / size
+
+| 呼び出し | 動作・返り値 | 計算量 |
 | --- | --- | --- |
-| `SortableSegmentTree<S,op,e> seg(values,bits=31)` | `vector<pair<uint64_t,S>>` を現在の並び順で構築 | $O(N(B+1)+1)$ |
-| `seg.size()` | `int`。要素数 | $O(1)$ |
-| `seg.get(i)` | `pair<uint64_t,S>`。位置 $i$ のキーと値 | $O(B+\log(N+2))$ |
-| `seg.set(i,key,value)` | 位置 $i$ のキー・値を更新 | $O(B+\log(N+2))$ |
-| `seg.prod(l,r)` | `S`。半開区間の積。空なら `e()` | $O(B+\log(N+2))$ |
-| `seg.all_prod()` | `S`。全体の積 | $O(1)$ |
-| `seg.sort(l,r,descending=false)` | キーで昇順に整列。`true` なら降順 | 下記の合計計算量 |
+| `seg.get(i)` | `pair<uint64_t,S>`。現在の位置 `i` のキーと値 | $O(H+\log N)$ |
+| `seg.set(i,key,value)` | 位置 `i` のキーと値を置き換える。置換後も他の位置のキーと重複しないこと | $O(H+\log N)$ |
+| `seg.size()` | `int`。配列長 | $O(1)$ |
+
+### prod / all_prod
+
+```cpp
+S seg.prod(int l, int r);
+S seg.all_prod() const;
+```
+
+区間または全体の値を現在の左から右の順に合成します。空区間の積は `e()` です。`prod` は論理上の配列を変えず、内部ブロックの境界を分けます。時間はそれぞれ $O(H+\log N)$、$O(1)$。
+
+### sort
+
+```cpp
+void seg.sort(int l, int r, bool descending = false);
+```
+
+`[l,r)` 内のキー・値の組をキーの昇順に並べ替えます。`descending=true` なら降順です。区間外の組とキー・値の対応は保たれます。
+
+**計算量**　1回のソートでは区間内にあるブロックを複数併合し得ます。全 $Q$ 操作と構築を合わせて $O((N+Q)(H+\log N))$。`op` と `e` を定数時間として数えます。
 
 ## 計算方法
 
-昇順または降順になったブロックをビットTrieで管理し、ACLのsegtreeでブロック積を管理します。照会やソートで境界を分割し、ソート対象のブロックを併合します。$Q$ 操作を含む時間は合計 $O((N+Q)(B+\log(N+2))+1)$、領域は $O(N(B+1)+1)$ です。計算量はモノイド演算が定数時間の場合です。
+昇順・降順のブロックをビットTrieで保持し、ブロック積をACLのsegtreeで管理します。ソートでブロックを併合し、点変更や区間境界の照会で高々定数個の新しいブロックに分けます。
 
 ## 使用例
 

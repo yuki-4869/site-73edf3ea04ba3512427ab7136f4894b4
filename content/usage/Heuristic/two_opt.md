@@ -16,7 +16,7 @@ template<class Distance> std::vector<int> nearest_neighbor_tour(int n, int start
 
 - `n > 0` なら `0 <= start < n`。空の巡回は `n=0,start=0`。
 
-**計算量**　時間 $O(N^2+1)$、領域 $O(N+1)$
+**計算量**　時間 $O(N^2)$、領域 $O(N)$
 
 ### cycle_cost
 
@@ -26,7 +26,7 @@ template<class Distance> auto cycle_cost(std::span<const int> tour, Distance&& d
 
 閉路の全辺のコストの和を返します。巡回路の長さが0または1なら0です。
 
-**計算量**　$O(N+1)$
+**計算量**　$O(N)$
 
 ### two_opt_delta
 
@@ -55,7 +55,7 @@ template<class Distance> bool two_opt_first_improvement( std::span<int> tour, Di
 
 - 対称距離を使用し、`epsilon >= 0`。
 
-**計算量**　距離評価を定数時間として最悪 $O(N^2+1)$。
+**計算量**　距離評価を定数時間として最悪 $O(N^2)$。
 
 ## 使用例
 

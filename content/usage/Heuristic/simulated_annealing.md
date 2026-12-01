@@ -34,7 +34,7 @@ std::size_t max_loss() const;
 
 - 温度は有限かつ非負。
 
-**計算量**　構築と温度変更 $O(1+\text{max\_loss})$、取得 $O(1)$
+**計算量**　悪化量0から `max_loss` を含む表の長さを $L$ として、構築と温度変更は $O(L)$、取得は $O(1)$
 
 ### probability
 

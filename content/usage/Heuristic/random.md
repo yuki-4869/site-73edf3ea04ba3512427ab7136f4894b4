@@ -54,7 +54,7 @@ template<std::random_access_iterator It> void shuffle(It first, It last);
 
 - 同じ列の有効な順方向区間を渡す。
 
-**計算量**　要素数 $L$ として期待 $O(L+1)$
+**計算量**　要素数 $L$ として期待 $O(L)$
 
 ## 使用例
 

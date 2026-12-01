@@ -16,7 +16,7 @@ BoundedShortestPaths dial_shortest_paths( const std::vector<std::vector<std::pai
 
 - 頂点数は `INT_MAX` 以下、全頂点は `[0,N)`、全辺重みは `[0,max_edge]`。
 
-**計算量**　$C=\text{max\_edge}$ として、循環バケットは時間 $O(N+M+S+NC)$・領域 $O(N+M+C)$。radix heap は距離のビット数を $B$ として時間 $O((N+M)(B+1)+S)$・領域 $O(N+M)$。
+**計算量**　$C=\text{max\_edge}$ として、循環バケットは時間 $O(N+M+S+NC)$・領域 $O(N+M+C)$。radix heap は距離を管理するビットの層数を $D$ として時間 $O((N+M)D+S)$・領域 $O(N+M)$。最小距離と等しいキーを保持するバケットも1層に数えます。
 
 ### zero_one_bfs
 
@@ -55,7 +55,7 @@ std::optional<std::vector<int>> path(int target) const;
 
 - `0 <= target < N`
 
-**計算量**　経路長を $L$ として $O(L+1)$
+**計算量**　経路長を $L$ として $O(L)$
 
 ## 使用例
 

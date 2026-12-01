@@ -17,13 +17,18 @@ std::vector<int> dominator_tree(const std::vector<std::vector<int>>& graph, int 
 - グラフは有向・非空、`graph.size() < INT_MAX`。
 - 始点と各行き先は0始まりで `[0,N)`。自己ループと多重辺は可。
 
-**計算量**　時間 $O((N+M)\log(N+1))$、領域 $O(N+M)$。
+**計算量**　時間 $O((N+M)\log N)$、領域 $O(N+M)$。
 
 始点から到達できる頂点の入辺を連続領域に置き、半支配頂点ごとの処理待ちは添字配列で管理します。
 
 ## 隣接リスト入力
 
-`dominator_tree(g,root)` に `graph` または `Graph` を渡せます。各項目は有向辺1本で、重みは使いません。内部形式への変換は $O(N+M+1)$ 時間・領域です。
+```cpp
+std::vector<int> dominator_tree(const graph& g, int root);
+std::vector<int> dominator_tree(const Graph& g, int root);
+```
+
+基本テンプレートの隣接リストを渡せます。各行の項目は頂点から出る有向辺で、`Graph` では `{行き先,重み}` の第1要素を使います。結果は `vector<vector<int>>` 版と同じです。`root` と行き先は0始まりの有効な頂点とし、空グラフは使えません。内部形式への変換は $O(N+M)$ 時間・領域です。
 
 ## 使用例
 

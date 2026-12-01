@@ -44,7 +44,7 @@ void tour_relocate(std::span<int> tour, std::size_t from, std::size_t after);
 
 - `from,after` は移動前の `[0,tour.size())`。
 
-**計算量**　$O(|\text{from}-\text{after}|+1)$
+**計算量**　$O(|\text{from}-\text{after}|)$
 
 ## 使用例
 

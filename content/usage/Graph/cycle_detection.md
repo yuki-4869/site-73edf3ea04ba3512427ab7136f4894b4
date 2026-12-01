@@ -46,7 +46,7 @@ vector<int> vertices,edge_ids;
 
 ## 隣接リスト入力
 
-`directed_cycle(g)` / `undirected_cycle(g)` に `graph` / `Graph` を渡せます。重みは使いません。処理時間・領域は $O(N+M+1)$ です。
+`directed_cycle(g)` / `undirected_cycle(g)` に `graph` / `Graph` を渡せます。重みは使いません。処理時間・領域は $O(N+M)$ です。
 有向では各項目を頂点順・行内順に辺として読み取ります。無向では、無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。
 `GraphCycle::edge_ids` はこの順番で付けた番号です。
 

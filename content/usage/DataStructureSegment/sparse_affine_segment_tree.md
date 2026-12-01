@@ -6,19 +6,40 @@
 
 ## 前提
 
-長さは非負の `long long`、添字は0始まりで範囲は半開です。動的セグメント木が必要なノードだけを確保します。
-`Mint` は `long long` から構築可能な剰余型です。既定の `mint` を `codecf` では既存の `<atcoder/modint>` を使います。
-変更の処理が遅延タグを保持し、照会は親のタグを引数で渡して評価します。更新回数 $U$ に対し領域は $O(1+U\log(N+2))$ です。
+長さ `N` の零配列を暗黙的に管理します。`N` は非負の `long long`。更新された区間のノードを作るため、非常に長い配列でも照会・更新できます。`Mint` は整数から構築できる剰余型で、既定は `mint` です。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
+### コンストラクタ / size / nodes_used
+
+| 呼び出し | 動作・返り値 |
+| --- | --- |
+| `SparseAffineSegmentTree<Mint> seg(N)` | 長さ `N` の全要素を0として初期化 |
+| `seg.size()` | `ll`。初期に指定した長さ |
+| `seg.nodes_used()` | `size_t`。確保済みの実ノード数。構築直後は0 |
+
+各 $O(1)$。更新回数を $U$ とするとノード数は $O(U\log N)$、空木の管理に定数領域を使います。照会でノードは増えません。
+
+### apply / set
+
+```cpp
+void seg.apply(ll l, ll r, Mint a, Mint b);
+void seg.set(ll i, Mint x);
+```
+
+`apply` は `[l,r)` 内の各値に $v\gets av+b$ を適用します。後から適用した写像を先の結果に合成します。`set` は位置 `i` の値を `x` に置き換えます。
+
+**制約**　$0\le l\le r\le N$、点操作は $0\le i<N$。**計算量**　各償却 $O(\log N)$。
+
+### prod / all_prod / get
+
+| 呼び出し | 返り値 `Mint` | 計算量 |
 | --- | --- | --- |
-| `SparseAffineSegmentTree<Mint> seg(N)` | 全要素0の長さ `N` で構築 | $O(1)$ |
-| `seg.size()` / `seg.nodes_used()` | `ll` の長さ / `size_t` の確保ノード数 | $O(1)$ |
-| `seg.apply(l,r,a,b)` | 区間の全要素を `a*x+b` に変更 | 償却 $O(\log(N+2))$ |
-| `seg.set(i,x)` / `seg.get(i)` | 点代入 / `Mint` の点取得 | $O(\log(N+2))$。代入は償却 |
-| `seg.prod(l,r)` / `seg.all_prod()` | `Mint` の区間和 / 全体和 | $O(\log(N+2))$ / $O(1)$ |
+| `seg.prod(l,r)` | 半開区間 `[l,r)` の和。空区間は0 | $O(\log N)$ |
+| `seg.all_prod()` | 全区間の和 | $O(1)$ |
+| `seg.get(i)` | 位置 `i` の値 | $O(\log N)$ |
+
+添字の制約は更新操作と同じです。
 
 ## 使用例
 

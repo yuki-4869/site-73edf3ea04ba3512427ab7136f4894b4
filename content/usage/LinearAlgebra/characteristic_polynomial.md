@@ -6,17 +6,24 @@
 
 ## 前提条件
 
-`Field` は素数法modintなどの体です。入力は値渡しの `vector<vector<Field>>`。戻り値は次数の昇順で、$N\times N$ なら長さ $N+1$、最高次係数は1です。空行列の結果は `{1}` です。
+入力は $N$ 行 $N$ 列の正方行列です。`Field` は素数法modintなどの体で、行列要素の加減乗算と非零要素による除算を使います。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `characteristic_polynomial(A)` | `vector<Field>`。特性多項式の係数列 | $O(N^3+1)$ |
+### characteristic_polynomial
+
+```cpp
+template<class Field>
+std::vector<Field> characteristic_polynomial(std::vector<std::vector<Field>> a);
+```
+
+$p(x)=\det(xI-A)$ の係数を、定数項から次数 $N$ の項まで並べます。`p[i]` が $x^i$ の係数で、`p[N]` は1です。サイズ0の行列は `{1}` を返します。入力は値渡しです。
+
+**計算量**　時間 $O(N^3)$、領域 $O(N^2)$。
 
 ## 計算方法
 
-相似変換で上Hessenberg行列にしてから、左上の各主部分行列の特性多項式を漸化式で求めます。領域は $O(N^2+1)$ です。
+特性多項式を保つ相似変換で上Hessenberg行列に変換し、左上の主部分行列を1行ずつ広げながら多項式を計算します。
 
 ## 使用例
 

@@ -6,23 +6,38 @@
 
 ## 前提条件
 
-- 頂点は0始まり、$N\ge1$ です。`vector<tu>` の要素は `{u,v,w}` で、負の重みと多重辺も使用できます。自己ループは採用しません。`graph` の重みは1です。
-- 全域木が存在しない場合は `nullopt` を返します。根の親は根自身で、根の採用辺番号は `-1` です。
-- 辺番号は辺列版では入力順、隣接リスト版では頂点0から各リストを順に走査した順です。
+頂点は `0..N-1`。根からすべての頂点へ到達するように、有向辺を選んで全域木を作ります。負の重み、平行辺、自己ループを入力できます。根以外の各頂点には採用辺が1本入ります。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `directed_mst(N,edges,root)` | `optional<DirectedMSTResult>`。重み付き辺列から構築 | $O((N+M)\log(M+2))$ |
-| `directed_mst(g,root)` | `optional<DirectedMSTResult>`。 `graph` / `Graph` から構築 | 同上 |
-| `result.cost` | `__int128`。採用した辺の重みの総和 | $O(1)$ |
-| `result.parent` | `vector<int>`。各頂点の親。長さ $N$ | $O(1)$ で参照 |
-| `result.edge_id` | `vector<int>`。各頂点に入る辺の番号。長さ $N$ | $O(1)$ で参照 |
+### directed_mst
+
+```cpp
+std::optional<DirectedMSTResult> directed_mst(
+    int n, const std::vector<tu>& edges, int root);
+std::optional<DirectedMSTResult> directed_mst(const graph& g, int root);
+std::optional<DirectedMSTResult> directed_mst(const Graph& g, int root);
+```
+
+重み総和が最小の有向全域木を1つ返します。根から到達できない頂点があれば `nullopt`。辺列は `{from,to,weight}`。`graph` では重み1、`Graph` では各項目の重みを使います。
+
+**制約**　$1\le N\le\texttt{INT\_MAX}/2$、$0\le \mathit{root}<N$。辺の両端は有効な頂点です。
+
+**計算量**　辺数 $M$ として時間 $O((N+M)\log M)$、追加領域 $O(N+M)$。
+
+### DirectedMSTResult
+
+| メンバー | 型・内容 |
+| --- | --- |
+| `cost` | `__int128`。採用辺の重みの総和 |
+| `parent[v]` | `int`。採用辺の始点。`parent[root]=root` |
+| `edge_id[v]` | `int`。頂点 `v` に入る採用辺の番号。`edge_id[root]=-1` |
+
+辺列版の辺番号は配列の添字です。隣接リスト版では頂点番号順に、各行を先頭から走査した順で番号を付けます。平行辺も別の番号で区別できます。
 
 ## 計算方法
 
-Edmonds法で各成分への最小入辺を選び、閉路を縮約します。左偏木で入辺集合を併合して縮約時の費用差を管理し、縮約を逆順に展開して採用辺を復元します。領域は $O(N+M)$ です。
+各成分へ入る最小重み辺の候補を併合可能なヒープで管理します。選択辺に閉路ができた場合は縮約し、採用辺を決めた後に縮約を戻して各頂点の親と辺番号を復元します。
 
 ## 使用例
 

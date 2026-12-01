@@ -200,28 +200,24 @@ vの部分木に対応する[l,r)を返します。edge=trueならv自身の位�
 ## HLD::path
 
 ```cpp
-vector<pair<int, int>> path(int a, int b, bool edge = false) const;
+std::vector<std::pair<int,int>> path(int a, int b, bool edge = false) const;
 ```
 
-a-bパスを区間[l,r)の列で返します。区間の順序や向きは保証せず、和/min/maxなど可換演算向けです。
+木上の `a`–`b` パスを、Euler順の半開区間 `[l,r)` の列に分けます。`edge=false` は頂点を集計する指定、`edge=true` は各辺を深い側の頂点の位置で集計する指定です。辺版ではLCAの位置を除くため、`a==b` の辺パスは空配列です。
 
-**計算量**
-
-- O(log N)。
+区間の順序やその中の進行方向を必要とする場合は `path_ordered` を使います。区間数と時間はいずれも $O(\log N)$。
 
 <a id="api-11"></a>
 
 ## HLD::path_ordered
 
 ```cpp
-vector<tuple<int, int, bool>> path_ordered( int a, int b, bool edge = false ) const;
+std::vector<std::tuple<int,int,bool>> path_ordered(int a, int b, bool edge = false) const;
 ```
 
-`a` から `b` の順に `{l,r,reversed}` を返します。 `reversed=false` は `l` から `r-1`、`true` は `r-1` から `l` の順です。返す区間列は一時領域に集めてから1つのvectorにします。
+`a` から `b` の順に区間 `{l,r,reversed}` を返します。`reversed=false` は `l` から `r-1`、`true` は `r-1` から `l` の順です。非可換な集約では `reversed` に応じて区間内の積の方向も変えます。
 
-**計算量**
-
-- O(log N)。
+`edge` の意味は `path` と同じです。区間数と時間はいずれも $O(\log N)$。
 
 ## 取得できる情報
 

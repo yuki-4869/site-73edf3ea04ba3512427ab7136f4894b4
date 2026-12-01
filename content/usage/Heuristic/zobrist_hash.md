@@ -54,7 +54,7 @@ std::uint64_t build(std::span<const std::uint32_t> values) const;
 
 - 長さは $2^{32}$ 以下。
 
-**計算量**　$O(N+1)$
+**計算量**　$O(N)$
 
 ## 使用例
 

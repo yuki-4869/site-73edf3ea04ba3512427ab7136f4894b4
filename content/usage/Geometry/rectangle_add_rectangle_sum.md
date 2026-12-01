@@ -6,19 +6,37 @@
 
 ## 前提条件
 
-`GridRectangle{l,d,r,u}` は $[l,r)\times[d,u)$ です。負座標や空矩形を扱えます。座標は `ll`、`T` は座標からの構築と加減乗算ができる型です。整数型のときは座標と重みを掛ける中間値も型の範囲に収めます。
+座標は `ll` で、負座標を使えます。矩形 `GridRectangle{left,bottom,right,top}` は整数点の半開矩形 $[\mathit{left},\mathit{right})\times[\mathit{bottom},\mathit{top})$ です。左端は右端以下、下端は上端以下にします。
+
+`T` は座標からの構築と加減乗算ができる型です。整数型の場合は座標同士の積や重みとの積も型に収めます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `GridRectangle{l,d,r,u}` | 左端、下端、右端、上端の四つ組 | $O(1)$ |
-| `rect.empty()` | `bool`。幅または高さが0か | $O(1)$ |
-| `rectangle_add_rectangle_sum(additions,queries)` | `vector<T>`。加算は `vector<pair<GridRectangle,T>>`、照会は `vector<GridRectangle>`。照会順に返す | $O((N+Q)\log(N+Q+2)+1)$ |
+### GridRectangle / empty
+
+```cpp
+GridRectangle rect{l, d, r, u};
+bool rect.empty() const;
+```
+
+公開メンバー `left`、`bottom`、`right`、`top` の順に座標を指定します。`empty()` は幅または高さが0のときに真を返します。各 $O(1)$。
+
+### rectangle_add_rectangle_sum
+
+```cpp
+template<class T>
+std::vector<T> rectangle_add_rectangle_sum(
+    const std::vector<std::pair<GridRectangle,T>>& additions,
+    const std::vector<GridRectangle>& queries);
+```
+
+初期値が0の格子で、`additions` の各矩形内のすべての整数点に対応する重みを加えます。その全更新を反映した後、`queries` の各矩形に含まれる点の和を入力順に返します。空の加算矩形の寄与と、空の照会矩形の答えは0です。
+
+**計算量**　加算数 $N$、照会数 $Q$ として時間 $O((N+Q)\log(N+Q))$、領域 $O(N+Q)$。
 
 ## 計算方法
 
-矩形を四隅の差分に分解し、x座標で掃きながらy座標のFenwick木に差分を追加します。加算数 $N$、照会数 $Q$ に対して領域は $O(N+Q+1)$ です。
+矩形を四隅の差分に分け、x座標で掃きながらy座標のFenwick木に加えます。各差分が照会矩形に寄与する点数を、座標と重みの積を使って集計します。
 
 ## 使用例
 

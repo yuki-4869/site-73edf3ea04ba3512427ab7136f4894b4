@@ -19,7 +19,7 @@ ManhattanMSTResult manhattan_mst(const std::vector<std::pair<long long,long long
 - 点数は `INT_MAX` 以下。各座標は `long long` の全範囲。
 - `codecf` では `<atcoder/dsu>` を追加。
 
-**計算量**　時間 $O(N\log(N+1))$、領域 $O(N)$。
+**計算量**　時間 $O(N\log N)$、領域 $O(N)$。
 
 ### ManhattanMSTResult
 

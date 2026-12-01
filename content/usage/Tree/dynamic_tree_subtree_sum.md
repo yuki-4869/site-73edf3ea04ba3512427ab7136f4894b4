@@ -6,22 +6,42 @@
 
 ## 前提
 
-0始まりの無向の森を扱います。隣接リストの辺は両方向に登録し、`Graph` の辺重みは使いません。
-頂点値を入れる `T` は零と可換な加減算を持ち、途中の和を表現できる型にします。初期値が空ならすべて0、指定時は長さを頂点数に揃えます。
-Link-Cut Treeの優先路に含まれない子の和を別に保持します。照会も補助木の内部状態を更新します。
+頂点は0始まりの無向森です。`T` の既定は `ll`。零と可換な加減算を用い、集約の途中も `T` の値域に収めます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
+### コンストラクタ
+
+| 呼び出し | 初期状態 | 計算量 |
 | --- | --- | --- |
-| `DynamicTreeSubtreeSum<T> st(N)` / `st(values)` | 孤立頂点から構築。前者は零、後者は `vector<T>` の値を設定 | $O(N+1)$ |
-| `DynamicTreeSubtreeSum<T> st(g,values={})` | `graph` / `Graph` で初期の森を構築 | 償却 $O(N+M\log(N+2)+1)$ |
-| `st.size()` / `st.get(v)` | 頂点数 / `T` の現在値 | $O(1)$ |
-| `st.link(u,v)` / `st.cut(u,v)` | 追加 / 削除が成功したかを `bool` で返す | 償却 $O(\log(N+2))$ |
-| `st.same(u,v)` | 連結なら `true` | 償却 $O(\log(N+2))$ |
-| `st.set(v,x)` / `st.add(v,x)` | 頂点値の代入 / 加算 | 償却 $O(\log(N+2))$ |
-| `st.subtree_sum(root,v)` | `optional<T>` で自身を含む部分木和。非連結なら `nullopt` | 償却 $O(\log(N+2))$ |
-| `st.component_sum(v)` | `T` の連結成分和 | 償却 $O(\log(N+2))$。保持領域 $O(N+1)$ |
+| `DynamicTreeSubtreeSum<T> st(N)` | 孤立頂点 `N` 個、全値0 | $O(N)$ |
+| `DynamicTreeSubtreeSum<T> st(values)` | `vector<T>` の頂点値、辺なし | $O(N)$ |
+| `DynamicTreeSubtreeSum<T> st(g,values={})` | `graph` / `Graph` の辺と任意の頂点値 | 償却 $O(N+M\log N)$ |
+
+初期辺は各辺を両方向に登録した森です。`Graph` の重みは使いません。`values` が空なら全頂点を0で初期化し、空でなければ頂点数と長さを一致させます。保持領域 $O(N)$。
+
+### link / cut / same
+
+| 呼び出し | 返り値 `bool` |
+| --- | --- |
+| `st.link(u,v)` | 異なる成分を結合できれば真。同じ成分なら偽 |
+| `st.cut(u,v)` | 辺 `{u,v}` を削除できれば真。その辺がなければ偽 |
+| `st.same(u,v)` | 同じ成分なら真 |
+
+有効な頂点を指定します。時間は各償却 $O(\log N)$。
+
+### size / get / set / add
+
+`st.size()` は `int` で全頂点数、`st.get(v)` は `T` で頂点値を返し、各 $O(1)$。`st.set(v,x)` は頂点値を代入し、`st.add(v,x)` は頂点値に加算します。更新は各償却 $O(\log N)$。
+
+### subtree_sum / component_sum
+
+```cpp
+std::optional<T> st.subtree_sum(int root, int v);
+T st.component_sum(int v);
+```
+
+`subtree_sum` は `root` を根として見たときの `v` の子孫と `v` 自身の値を合計します。両頂点が別成分なら `nullopt`。`component_sum` は `v` の成分全体の和で、`subtree_sum(v,v)` と同じ範囲です。時間は各償却 $O(\log N)$。照会のために内部の補助木は更新されます。
 
 ## 使用例
 

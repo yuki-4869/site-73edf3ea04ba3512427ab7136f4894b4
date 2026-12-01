@@ -6,31 +6,47 @@
 
 ## 前提条件
 
-- 頂点は0始まりです。隣接リストで構築する場合は無向辺を両方向に登録します。`Graph` の辺重みは使いません。
-- $p\ge0$ なら辺 $(v,p)$ が存在することを前提とします。その辺を取り除いたとき $v$ が属する側が対象です。$p=-1$ なら $v$ の連結成分全体を対象にします。
-- 頂点値の型 `T` の既定は `ll` です。加算と頂点数との乗算を使います。頂点値・遅延加算・部分木和が型の範囲に収まるようにします。
+頂点は0始まりで、辺を追加・削除しながら無向森を維持します。`T` の既定は `ll`。零値の構築・加算と頂点数との乗算が必要です。整数型では頂点値、遅延値、集約値が型の範囲に収まるようにします。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
+### コンストラクタ
+
+| 呼び出し | 初期状態 | 計算量 |
 | --- | --- | --- |
-| `DynamicSubtreeAddSum<T> tree(N)` | 値0の孤立頂点 $N$ 個 | $O(N+1)$ |
-| `DynamicSubtreeAddSum<T> tree(values)` | `vector<T>` の初期値を持つ孤立頂点 | $O(N+1)$ |
-| `DynamicSubtreeAddSum<T> tree(g)` | `graph` / `Graph` の森、頂点値は0 | 期待 $O(N\log(N+2)+1)$ |
-| `DynamicSubtreeAddSum<T> tree(g,values)` | 森とサイズ $N$ の初期値 | 同上 |
-| `tree.size()` | `int`。全頂点数 | $O(1)$ |
-| `tree.same(u,v)` | `bool`。同じ連結成分か | 期待 $O(\log(N+2))$ |
-| `tree.component_size(v)` | `int`。連結成分の頂点数 | 同上 |
-| `tree.link(u,v)` | `bool`。異なる成分を辺で結べば真、すでに連結なら偽 | 同上 |
-| `tree.cut(u,v)` | `bool`。辺を削除できれば真、辺が存在しなければ偽 | 同上 |
-| `tree.get(v)` | `T`。頂点の値 | 同上 |
-| `tree.set(v,x)` | 頂点値を $x$ に置換 | 同上 |
-| `tree.add_subtree(v,p,x)` | 指定部分木の全頂点に $x$ を加算 | 同上 |
-| `tree.subtree_sum(v,p=-1)` | `T`。指定部分木の和 | 同上 |
+| `DynamicSubtreeAddSum<T> tree(N)` | 孤立頂点 `N` 個、全値0 | $O(N)$ |
+| `DynamicSubtreeAddSum<T> tree(values)` | 辺なし、`vector<T>` の各値で初期化 | $O(N)$ |
+| `DynamicSubtreeAddSum<T> tree(g)` | `graph` / `Graph` の辺を初期登録、全値0 | 期待 $O(N\log N)$ |
+| `DynamicSubtreeAddSum<T> tree(g,values)` | 初期辺と各頂点の値を指定 | 期待 $O(N\log N)$ |
+
+隣接リストは各辺を両方向に登録した無向森です。自己ループ・平行辺は避けます。`Graph` の辺重みは使いません。`values` を渡す場合は頂点数と長さを一致させます。頂点数は `INT_MAX/3` 以下です。
+
+### link / cut / 連結性
+
+| 呼び出し | 動作・返り値 |
+| --- | --- |
+| `tree.link(u,v)` | 異なる成分を結ぶ辺を追加し `true`。同じ成分なら `false` |
+| `tree.cut(u,v)` | 辺 `{u,v}` を削除できれば `true`。その辺がなければ `false` |
+| `tree.same(u,v)` | `bool`。同じ成分なら真 |
+| `tree.component_size(v)` | `int`。`v` の成分の頂点数 |
+| `tree.size()` | `int`。森全体の頂点数。$O(1)$ |
+
+`size()` 以外は各期待 $O(\log N)$。
+
+### get / set / add_subtree / subtree_sum
+
+| 呼び出し | 動作・返り値 |
+| --- | --- |
+| `tree.get(v)` | `T`。現在の頂点値を取得 |
+| `tree.set(v,x)` | 頂点値を `x` に代入 |
+| `tree.add_subtree(v,p,x)` | `p` を親と見たときの `v` 側の部分木に `x` を加算 |
+| `tree.subtree_sum(v,p=-1)` | `T`。同じ部分木の頂点値の総和 |
+
+`p=-1` は `v` の連結成分全体を指定します。それ以外は `p` と `v` が現在の辺で直接つながっている必要があります。部分木には `v` 自身も含みます。成分全体への加算は `tree.add_subtree(v,-1,x)`。各期待 $O(\log N)$。
 
 ## 計算方法
 
-各成分の巡回Euler TourをTreapで保持します。辺の往路と復路の間に対象部分木が現れるため、Treapを分割して一様加算できます。領域は $O(N+1)$ です。
+Euler Tour Treeを乱択Treapで保持します。辺を境にツアーを分割して、頂点値の和と範囲加算を処理します。領域は $O(N)$ です。
 
 ## 使用例
 

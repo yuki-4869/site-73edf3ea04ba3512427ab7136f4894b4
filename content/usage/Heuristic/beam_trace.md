@@ -52,7 +52,7 @@ std::vector<Move> path(NodeId node) const;
 
 - 取得対象は根または同じ履歴の登録済みノード。
 
-**計算量**　経路長を $L$ として $O(L+1)$
+**計算量**　経路長を $L$ として $O(L)$
 
 ### clear
 

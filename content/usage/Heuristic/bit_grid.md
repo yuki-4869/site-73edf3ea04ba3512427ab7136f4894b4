@@ -16,7 +16,7 @@ explicit BitGrid(int height, int width);
 
 - 高さは非負、幅は0以上64以下。
 
-**計算量**　時間・領域 $O(H+1)$
+**計算量**　時間・領域 $O(H)$
 
 ### height / width
 
@@ -68,7 +68,7 @@ BitGrid neighbors4() const;
 
 `count()` は1のマスの個数を返します。`neighbors4()` は元の1のマスから上下左右にちょうど1手で移れるマスの盤面を返します。
 
-**計算量**　時間 $O(H+1)$
+**計算量**　時間 $O(H)$
 
 ### flood
 
@@ -82,7 +82,7 @@ BitGrid flood(const BitGrid& allowed) const;
 
 - 2盤面の高さ・幅は同じ。
 
-**計算量**　時間 $O(1+H+R\log(W+1))$、追加領域 $O(H+1)$。$R$ は処理した行の延べ数で $R\le HW$。
+**計算量**　時間 $O(H+R\log W)$、追加領域 $O(H)$。$R$ は処理した行の延べ数で $R\le HW$。
 
 ## 使用例
 

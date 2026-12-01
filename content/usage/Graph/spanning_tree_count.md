@@ -10,18 +10,30 @@
 
 ## 前提
 
-頂点は0始まりです。多重辺を区別し、自己ループは省きます。空グラフは1を返します。
-`SpanningTreeDirection` は `undirected`、根から全頂点への `away_from_root`、全頂点から根への `toward_root` の3通りです。
-重み付き入力では各全域木について辺重みの積を取り、全体の和を返します。重みなしの各辺は1です。
-無向の隣接リストは両方向の辺を登録します。有向では各項目をその向きの辺として扱います。
-`Field` は逆元を持つ厳密な体です。既定は `mint` で、`codecf` では既存の `<atcoder/modint>` を使います。
+`Field` は素数法modintなどの厳密な体で、既定は `mint` です。頂点は0始まりです。自己ループの寄与はなく、平行辺は別々に数えます。重みがある場合は、各全域木に含まれる辺の重みの積を求め、それらの総和を返します。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `spanning_tree_count<Field>(N,edges,root=0,direction=undirected)` | `vp` の辺、または `vector<tu>` の重み付き辺から `Field` の答え | $O(N^3+M+1)$ |
-| `spanning_tree_count<Field>(g,root=0,direction=undirected)` | `graph` / `Graph` で同じ操作 | $O(N^3+M+1)$ 時間、どちらも追加領域 $O(N^2+1)$ |
+### spanning_tree_count
+
+| 呼び出し | 入力と重み |
+| --- | --- |
+| `spanning_tree_count<Field>(N,edges,root,direction)` | `vp` の `{u,v}`。各辺の重み1 |
+| `spanning_tree_count<Field>(N,edges,root,direction)` | `vector<tu>` の `{u,v,w}`。指定重み |
+| `spanning_tree_count<Field>(g,root,direction)` | `graph`。各辺の重み1 |
+| `spanning_tree_count<Field>(g,root,direction)` | `Graph`。`{行き先,重み}` |
+
+戻り値は `Field` です。`root` の既定は0、`direction` の既定は `SpanningTreeDirection::undirected` です。$N>0$ のとき `root` は有効な頂点とします。全域木がない場合は0で、空グラフの答えは1です。
+
+### SpanningTreeDirection
+
+| 値 | 数える全域木 |
+| --- | --- |
+| `undirected` | 無向全域木。無向隣接リストは辺を両方向に登録する |
+| `away_from_root` | 根から全頂点に有向辺をたどって到達できる木 |
+| `toward_root` | 全頂点から有向辺をたどって根に到達できる木 |
+
+**計算量**　辺数 $M$ として各入力形式で時間 $O(N^3+M)$、追加領域 $O(N^2)$。行列木定理に従い、方向に応じたラプラシアンから根の行・列を除いて行列式を求めます。
 
 ## 使用例
 

@@ -16,7 +16,7 @@ explicit IndexedSet(int universe);
 
 - `universe >= 0`
 
-**計算量**　時間・領域 $O(U+1)$
+**計算量**　時間・領域 $O(U)$
 
 ### size / empty
 

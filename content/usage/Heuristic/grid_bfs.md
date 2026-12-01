@@ -17,7 +17,7 @@ using Cell = std::pair<int, int>;
 
 - 縦横は非負で `1LL*height*width <= INT_MAX`。
 
-**計算量**　時間・領域 $O(HW+1)$
+**計算量**　時間・領域 $O(HW)$
 
 ### run
 
@@ -31,7 +31,7 @@ template<class CanStep> void run(std::span<const Cell> starts, CanStep&& can_ste
 
 - 始点は盤内。
 
-**計算量**　通行判定 $O(1)$ として最悪 $O(HW+S+1)$。
+**計算量**　通行判定 $O(1)$ として最悪 $O(HW+S)$。
 
 ### run_board
 
@@ -45,7 +45,7 @@ void run_board(const std::vector<std::string>& board, std::span<const Cell> star
 
 - `board` は構築時の寸法と同じ長方形。全始点は盤内の壁以外。
 
-**計算量**　最悪 $O(H+HW+S+1)$
+**計算量**　最悪 $O(H+HW+S)$
 
 ### prepare_board / run_prepared
 
@@ -60,7 +60,7 @@ void run_prepared(std::span<const Cell> starts);
 
 - `board` は構築時の寸法と同じ。探索前に前計算し、始点は盤内の壁以外。
 
-**計算量**　前計算 $O(H+HW+1)$。探索は最悪 $O(HW+S+1)$。
+**計算量**　前計算 $O(H+HW)$。探索は最悪 $O(HW+S)$。
 
 ### inside / dist
 
@@ -89,7 +89,7 @@ std::optional<std::string> path(Cell target) const;
 
 - 対象座標は盤内。
 
-**計算量**　距離を $D$ として $O(D+1)$
+**計算量**　距離を $D$ として $O(D)$
 
 ## 使用例
 

@@ -36,15 +36,14 @@ using Graph = vector<vector<pll>>;
 ## 構築方法
 
 ```cpp
-CentroidDecomposition cd;
-CentroidDecomposition cd(g); // graph または Graph
+CentroidDecomposition();
+explicit CentroidDecomposition(const graph& g);
+explicit CentroidDecomposition(const Graph& g);
 ```
 
-既定構築では頂点数0の空状態です。gを渡す構築では、その場で分解と距離の前計算を行います。
-非空なら重心木の根は1個で、元の全頂点が重心木にも1回ずつ現れます。
+既定構築は空の状態です。木を渡すと分解と距離の前計算を行い、`parent`、`depth`、`ancestors` をすぐに使えます。非空なら元の全頂点は重心木にも1回ずつ現れます。`Graph` を渡しても距離は元の木の辺数です。
 
-**計算量**：既定構築はO(1)。gを渡す構築はO(N log N)時間・領域で、Nが0または1ならO(1)です。
-`Graph` の場合は内部で辺の接続だけを取り出します。元の入力の領域とこの変換の領域はそれぞれO(N)です。分解の作業領域はO(N)、結果の距離一覧を含む保持領域はO(N log N)です。
+**計算量**　既定構築は $O(1)$、木を渡すと時間・保持領域 $O(N\log N)$。分解用の作業領域と重みの除去に使う領域は $O(N)$ です。
 
 ## build
 

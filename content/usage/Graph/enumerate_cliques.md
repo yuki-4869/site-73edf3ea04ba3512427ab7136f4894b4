@@ -6,17 +6,26 @@
 
 ## 前提
 
-0始まりの無向グラフです。自己ループは不可で、同じ端点対の辺を1本にまとめます。
-隣接リストは各無向辺を両方向に登録し、`Graph` の重みは使いません。
-コールバックの `span<const int>` はその呼び出し中だけ有効です。頂点の順序・列挙順を前提にしません。
-退化度を $D$、クリーク数を $C$ として、時間は $O((N+M)\log(N+M+2)+(D+1)C)$ とコールバックの時間、領域は $O(N+M+D^2+1)$ です。
+頂点は0始まりの無向グラフです。自己ループは使えません。同じ端点の平行辺は1本として扱います。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `enumerate_cliques(N,edges,visit)` | `vector<pair<int,int>>` から `visit(clique)` を呼び出す | 上記 |
-| `enumerate_cliques(g,visit)` | `graph` / `Graph` で同じ操作 | 上記 |
+### enumerate_cliques
+
+```cpp
+template<class F>
+void enumerate_cliques(int n, const std::vector<std::pair<int,int>>& edges, F&& visit);
+template<class F>
+void enumerate_cliques(const graph& g, F&& visit);
+template<class F>
+void enumerate_cliques(const Graph& g, F&& visit);
+```
+
+空でないクリークを頂点の集合として1回ずつ列挙します。1頂点のクリークも含みます。各集合ごとに `visit(std::span<const int>)` を呼び、結果はコールバックで受け取ります。`span` は呼び出し中だけ有効なので、保存する場合は頂点列をコピーします。列挙順・各集合内の順序には依存しないでください。
+
+辺列は各無向辺を入力し、隣接リストでは両方向に登録します。`Graph` の辺重みは使いません。
+
+**計算量**　頂点数 $N$、辺数 $M$、退化度 $D$、列挙数 $C$ として、時間 $O((N+M)\log(N+M)+C+DC)$ とコールバック時間の和。領域 $O(N+M+D^2)$。
 
 ## 使用例
 

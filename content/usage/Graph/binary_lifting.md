@@ -47,7 +47,7 @@ vからk回進んだ頂点と、そのk回の値を順番にopで集約した結
 
 **計算量**
 
-- $O(1+\operatorname{popcount}(k))$。立っているビットを下位から処理します。
+- 正の $k$ では $O(\operatorname{popcount}(k))$。$k=0$ は $O(1)$。立っているビットを下位から処理します。
 
 ## BinaryLifting::jump
 
@@ -59,7 +59,7 @@ k回後の頂点を返します。移動先の表だけを読みます。
 
 **計算量**
 
-- $O(1+\operatorname{popcount}(k))$。
+- 正の $k$ では $O(\operatorname{popcount}(k))$。$k=0$ は $O(1)$。
 
 ## BinaryLifting::prod
 
@@ -71,7 +71,7 @@ k回分の集約値を返します。
 
 **計算量**
 
-- $O(1+\operatorname{popcount}(k))$。
+- 正の $k$ では $O(\operatorname{popcount}(k))$。$k=0$ は $O(1)$。
 
 ## 前計算表
 

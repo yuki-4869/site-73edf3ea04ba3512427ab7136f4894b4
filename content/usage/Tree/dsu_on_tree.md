@@ -40,14 +40,19 @@ DSUonTree(const Graph& g,ll root=0);
 ## DSUonTree::run
 
 ```cpp
-void run(Add add,Del del,Ans answer,ll root=0);
+template<class Add, class Del, class Ans>
+void run(Add add, Del del, Ans answer, ll root = 0);
 ```
 
-各頂点vでanswer(v)を呼びます。終了後は根の部分木（木全体）が管理状態に残ります。コールバックは値渡しですが、外部状態は参照キャプチャできます。
+| コールバック | 呼ばれるとき |
+| --- | --- |
+| `add(v)` | 頂点 `v` を集計に入れる |
+| `del(v)` | 頂点 `v` を集計から外す |
+| `answer(v)` | 集計に `v` の部分木全体が入った時点。ここで答えを保存する |
 
-**計算量**
+**制約**　構築時と同じ根を指定し、開始前の集計を空にします。`add` と `del` は互いに逆の処理です。終了時には木全体が集計に残るため、再実行する場合は先に空に戻します。コールバックは値渡しです。出力や集計を共有する場合は外部変数を参照キャプチャできます。
 
-- O(N log N)回のadd/del＋answerの総時間。
+**計算量**　`add` と `del` の呼び出しは合計 $O(N\log N)$ 回、`answer` は各頂点で1回です。
 
 ## 取得できる情報
 

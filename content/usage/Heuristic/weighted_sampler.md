@@ -18,7 +18,7 @@ using Weight = std::uint64_t;
 
 - 重みの合計は `UINT64_MAX` 以下。
 
-**計算量**　時間・領域 $O(N+1)$
+**計算量**　時間・領域 $O(N)$
 
 ### size / weight / total
 
@@ -48,7 +48,7 @@ void set(std::size_t i, Weight value);
 
 - `0 <= i < size()`。更新後の合計が `UINT64_MAX` 以下。
 
-**計算量**　$O(\log(N+2))$
+**計算量**　$O(\log N)$
 
 ### select
 
@@ -62,7 +62,7 @@ std::size_t select(Weight rank) const;
 
 - `0 <= rank < total()`
 
-**計算量**　$O(\log(N+2))$
+**計算量**　$O(\log N)$
 
 ## 使用例
 

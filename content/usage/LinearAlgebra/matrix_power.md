@@ -23,7 +23,7 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 | 操作 | 戻り値と処理 | 計算量 |
 | --- | --- | --- |
 | `M A(h, w)` | $h\times w$ の零行列を構築 | $O(hw)$ |
-| `MatrixMod<Mod> A(a)` | `vector<vector<T>>` の各要素を取り込んで構築 | $O(1+h+hw)$ |
+| `MatrixMod<Mod> A(a)` | `vector<vector<T>>` の各要素を取り込んで構築 | $O(h+hw)$ |
 | `A.rows()`, `A.cols()` | `size_type` の行数、列数 | $O(1)$ |
 | `A[i]` | `value_type*` または `const value_type*`。`A[i][j]` で要素を参照 | $O(1)$ |
 | `A.set(i, j, x)` | `void`。符号付き 64 bit 整数 `x` を正規化して代入。`MatrixMod` 専用 | $O(1)$ |
@@ -54,7 +54,7 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 ## 同じ行列への複数クエリ
 
 `MatrixPower powers(A, max_k)` は、$B=\operatorname{bit\_width}(\text{max\_k})$ 個の $A^{2^b}$ を保持します。
-構築には $O(N^2+\max(0,B-1)T(N))$ 時間、保存には $O(1+BN^2)$ メモリを使います。クエリは $0\le k\le\text{max\_k}$ の範囲です。
+構築には $O(N^2+\max(0,B-1)T(N))$ 時間、保存には $O(BN^2)$ メモリを使います。クエリは $0\le k\le\text{max\_k}$ の範囲です。
 
 | 操作 | 戻り値 | 1クエリの計算量 |
 | --- | --- | --- |

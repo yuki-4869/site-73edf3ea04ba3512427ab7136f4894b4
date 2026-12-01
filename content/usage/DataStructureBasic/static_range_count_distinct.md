@@ -18,7 +18,7 @@ template<class T> std::vector<int> static_range_count_distinct(const std::vector
 - `values.size() < INT_MAX`、`queries.size() <= INT_MAX`。値型の順序と等値判定は整合すること。
 - `codecf` では `<atcoder/fenwicktree>` を追加。
 
-**計算量**　空区間を除いた最大右端を $R$ とすると、時間 $O((R+Q)\log(R+2))$、領域 $O(R+Q)$。全クエリが空区間なら時間・領域 $O(Q+1)$。
+**計算量**　空区間を除いた最大右端を $R$ とすると、時間 $O((R+Q)\log R)$、領域 $O(R+Q)$。全クエリが空区間なら時間・領域 $O(Q)$。
 
 ## 使用例
 

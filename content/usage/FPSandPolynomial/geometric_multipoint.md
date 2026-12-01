@@ -6,20 +6,41 @@
 
 ## 前提条件
 
-- 先に [形式的冪級数 FPS](fps.md) を貼り付けます。`mint` は法998244353、係数は次数の昇順です。`codecf` では `<atcoder/convolution>` を追加します。
-- `ratio=0` の場合も最初の点は `first` です。評価は点の重複を許容します。補間は点が互いに異なる場合に限り、重複があれば `nullopt` です。
-- NTTを使う場合は内部の畳み込みの出力長が $2^{23}$ 以下になるようにします。評価で高々 $2D+K-2$、補間で高々 $3K-2$ です。
+先に [形式的冪級数 FPS](fps.md) を貼り付けます。係数は次数昇順で、型 `mint` の法は998244353です。`codecf` では `<atcoder/convolution>` を追加します。
+
+点列を $x_i=\mathit{first}\,\mathit{ratio}^i$ とします。`ratio=0` の場合も $x_0=\mathit{first}$ です。NTT経路を使うときは内部の畳み込みの出力長が $2^{23}$ 以下になるようにします。下記の上界で判定できます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `geometric_multipoint_evaluation(f,first,ratio,K)` | `vmi`。 `FPS` を $K$ 個の点で評価 | $O((D+K)\log(D+K+2)+1)$ |
-| `geometric_polynomial_interpolation(y,first,ratio)` | `optional<FPS>`。 $K$ 個の値から次数 $K-1$ 以下の多項式を復元。空入力なら空多項式 | $O(K\log(K+2)+1)$ |
+### geometric_multipoint_evaluation
+
+```cpp
+vmi geometric_multipoint_evaluation(
+    const FPS& polynomial, mint first, mint ratio, int count);
+```
+
+$0\le i<\mathit{count}$ の順に `polynomial` の値を返します。点の重複は許容します。`count=0` なら空、係数列が空なら全要素0です。
+
+**制約**　`count` は非負。係数数を $D$、照会点数を $K$ とすると、一般経路での畳み込みの出力長は高々 $2D+K-2$。
+
+**計算量**　時間 $O((D+K)\log(D+K))$、領域 $O(D+K)$。
+
+### geometric_polynomial_interpolation
+
+```cpp
+std::optional<FPS> geometric_polynomial_interpolation(
+    const vmi& values, mint first, mint ratio);
+```
+
+`values[i]` を点 $x_i$ での値とし、次数が $K$ 未満の多項式を係数列で返します。$K$ は値の個数です。異なる点が $K$ 個そろわない場合は `nullopt`。空入力は値を持つ `optional` を返し、中の `FPS` が空です。
+
+**制約**　一般経路での畳み込みの出力長は高々 $3K-2$。
+
+**計算量**　時間 $O(K\log K)$、領域 $O(K)$。
 
 ## 計算方法
 
-$D$ は係数列の長さです。評価では $r^{ij}$ を前後の係数と畳み込みの核に分解します。補間では点列の根を持つ多項式の係数と各点の微分値を計算し、Lagrange補間を同じ評価と畳み込みに帰着します。領域は評価 $O(D+K+1)$、補間 $O(K+1)$ です。
+評価では $\mathit{ratio}^{ij}$ を前後の係数と畳み込みの核に分解します。補間では点列を根に持つ多項式を利用し、各点での微分値とLagrange補間を同じ評価・畳み込みに帰着します。
 
 ## 使用例
 

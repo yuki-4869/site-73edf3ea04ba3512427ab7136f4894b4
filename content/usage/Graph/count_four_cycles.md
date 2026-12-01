@@ -6,17 +6,26 @@
 
 ## 前提
 
-4頂点は相異なり、同じ4本の辺からなる閉路の開始位置や向きを区別しません。
-自己ループは閉路に使わず、多重辺を別々に数えます。隣接リストは両方向に登録し、重みは使いません。
-隣接リスト版の辺番号は `u<v` の項目を頂点昇順・行内順に読んだ順です。
-$D$ を異なる無向端点対の数として、全体の時間は $O(N+M\log(M+2)+D\sqrt D+1)$、追加領域は $O(N+M+1)$ です。
+頂点は0始まりの無向グラフです。相異なる4頂点からなる閉路を辺集合として数えます。回転・逆回りは同一視し、平行辺の選び方は区別します。自己ループは閉路に寄与しません。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `four_cycle_edge_counts(N,edges)` / `four_cycle_edge_counts(g)` | `vector<pair<int,int>>` または `graph` / `Graph` から辺ごとの件数を `vector<__int128>` で返す | 上記 |
-| `count_four_cycles(N,edges)` / `count_four_cycles(g)` | 全体の件数を `__int128` で返す | 上記 |
+### four_cycle_edge_counts
+
+```cpp
+std::vector<__int128> four_cycle_edge_counts(
+    int n, const std::vector<std::pair<int,int>>& edges);
+std::vector<__int128> four_cycle_edge_counts(const graph& g);
+std::vector<__int128> four_cycle_edge_counts(const Graph& g);
+```
+
+返り値の各要素は対応する辺を含む4閉路数です。辺列版の番号は入力順です。隣接リスト版は各無向辺を両方向に登録し、`u<v` の項目を頂点順・行内順に読んだ順で数を返します。隣接リストの自己ループは出力列に含まれません。`Graph` の重みは使いません。
+
+### count_four_cycles
+
+`count_four_cycles(n,edges)` と `count_four_cycles(g)` は、それぞれ同じ入力に対して4閉路の総数を `__int128` で返します。各閉路が4本の辺で1回ずつ数えられるため、辺ごとの個数の和を4で割ります。
+
+**計算量**　辺数 $M$、相異なる無向端点対の数 $D$ として、両APIとも時間 $O(N+M\log M+D\sqrt D)$、領域 $O(N+M)$。
 
 ## 使用例
 

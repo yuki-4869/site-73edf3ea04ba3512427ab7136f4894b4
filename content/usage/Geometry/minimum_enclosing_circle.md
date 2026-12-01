@@ -6,19 +6,30 @@
 
 ## 前提
 
-入力と照会の座標は整数で、各成分の絶対値を $10^9$ 以下にします。点の重複や共線を扱えます。
-円の内部・円周判定は整数で厳密に行い、中心と半径は `long double` の近似値で返します。
-空入力では中心 $(0,0)$、半径 $0$ を返し、二つの判定はともに偽になります。
-入力順を乱択で混ぜます。`seed` を渡すと同じ順序を再現できます。
+入力点は整数座標の `vp` です。各座標の絶対値は $10^9$ 以下とします。重複点と共線な点を含められます。
 
 ## API
 
-| 呼び出し | 返り値・操作 | 計算量 |
-| --- | --- | --- |
-| `minimum_enclosing_circle(points,seed=random_device{}())` | `vp` を受け取り `EnclosingCircle` を返す | 期待 $O(N+1)$、最悪 $O(N^3+1)$、入力コピー含め $O(N+1)$ 領域 |
-| `circle.x` / `circle.y` / `circle.radius` | `long double` の中心座標と半径 | $O(1)$ |
-| `circle.contains(point)` | 円周を含んだ包含判定を `bool` で返す | $O(1)$ |
-| `circle.on_boundary(point)` | 円周上かを `bool` で返す | $O(1)$ |
+### minimum_enclosing_circle
+
+```cpp
+EnclosingCircle minimum_enclosing_circle(
+    vp points, std::uint64_t seed = std::random_device{}());
+```
+
+全点を含む半径最小の円を返します。`seed` を固定すると同じ入力の処理順を再現できます。入力は値渡しです。空入力の中心は $(0,0)$、半径は0です。
+
+**計算量**　点数 $N$ として期待時間 $O(N)$、最悪時間 $O(N^3)$。入力コピーを含め領域 $O(N)$。
+
+### EnclosingCircle
+
+| メンバー・呼び出し | 内容 |
+| --- | --- |
+| `circle.x`、`circle.y`、`circle.radius` | 中心座標と半径。型は `long double` |
+| `circle.contains(point)` | `bool`。円周上を含め、点が円に含まれるか |
+| `circle.on_boundary(point)` | `bool`。点が円周上にあるか |
+
+両判定の座標制約は入力点と同じで、各 $O(1)$。判定には内部の整数表現を使います。空入力で作った結果の判定は両方とも偽です。
 
 ## 使用例
 

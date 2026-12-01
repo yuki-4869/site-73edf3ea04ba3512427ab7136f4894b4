@@ -1,6 +1,6 @@
 # LowLink
 
-[説明書の目次](../index.md) · [コード](../../../Graph/lowlink.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Graph/lowlink.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/lowlink.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/182e499813c3a16d83bdb4d03a7e1c7e6de25523/Graph/lowlink.cpp)
 
 無向グラフの橋・関節点と、DFS順およびLowLink値を求めます。
 
@@ -177,6 +177,12 @@ bool is_bridge(int id) const;
 | `articulation[v]`, `bridge[id]` | 関節点・橋の真偽値 |
 | `n`, `components` | 頂点数、構築後の連結成分数 |
 
+## 隣接リスト入力
+
+`LowLink lowlink(g)` は `graph` / `Graph` から辺を登録し、`build()` まで行います。時間・領域は $O(N+M+1)$ です。
+無向辺は両方向に登録します。多重辺は別々に扱い、自己ループ1本は同じ行に2項目で登録します。`Graph` の重みは使いません。
+生成される辺番号は、小さい端点側の項目と各自己ループの最初の項目を、頂点順・行内順で読んだ順です。元の端点は `lowlink.edges[id]` で確認できます。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -187,6 +193,12 @@ int e=g.add_edge(0,1); g.add_edge(1,2);
 g.build();
 assert(g.is_bridge(e) && g.is_articulation(1));
 assert(g.connected_components()==1);
+
+{
+    Graph input={{{1,10},{1,12}},{{0,10},{0,12},{2,5}},{{1,5}}};
+    LowLink llk(input);
+    assert(llk.edges.size()==3 && llk.is_bridge(2));
+}
 ```
 
 ## メモリ

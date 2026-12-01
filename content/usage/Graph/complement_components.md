@@ -18,11 +18,20 @@ std::vector<std::vector<int>> complement_components(int n, const std::vector<std
 
 **計算量**　時間・領域 $O(N+M)$。
 
+## 隣接リスト入力
+
+`complement_components(g)` は `graph` / `Graph` から補グラフの連結成分を返します。無向辺は両方向に登録し、辺重みと自己ループは使いません。時間・追加領域は $O(N+M+1)$ です。
+
 ## 使用例
 
 ```cpp
 auto components=complement_components(3,{{0,1},{0,2}});
 if(components!=std::vector<std::vector<int>>{{0},{1,2}})std::abort();
+
+{
+    graph input={{1,2},{0},{0}};
+    assert((complement_components(input)==vector<vector<int>>{{0},{1,2}}));
+}
 ```
 
 [Library Checker の対応問題](https://judge.yosupo.jp/problem/connected_components_of_complement_graph)

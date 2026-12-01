@@ -999,5 +999,145 @@
     "description": "座標を持つ点の移動・削除と小範囲の繰り返し照会",
     "category": "ヒューリスティック（AHC）",
     "categoryId": "Heuristic"
+  },
+  {
+    "title": "両端優先度付きキュー",
+    "path": "DataStructureBasic/double_ended_priority_queue.cpp",
+    "description": "最小値と最大値を同時に管理するmin-max heapです。重複する値も要素ごとに保持します。",
+    "category": "基礎データ構造",
+    "categoryId": "DataStructureBasic"
+  },
+  {
+    "title": "区間過半数（点更新対応）",
+    "path": "DataStructureSegment/range_majority.cpp",
+    "description": "配列の点代入を処理しながら、区間の半分を超えて現れる値を取得します。",
+    "category": "区間データ構造",
+    "categoryId": "DataStructureSegment"
+  },
+  {
+    "title": "静的区間最頻値",
+    "path": "DataStructureBasic/static_range_mode.cpp",
+    "description": "更新のない配列で、任意の区間の最頻値とその出現回数を取得します。",
+    "category": "基礎データ構造",
+    "categoryId": "DataStructureBasic"
+  },
+  {
+    "title": "点加算・長方形和",
+    "path": "Geometry/point_add_rectangle_sum.cpp",
+    "description": "疎な二次元平面で、登録点への加算と、軸平行な長方形内の重みの和を処理します。",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
+    "title": "区間同士の一括Union-Find",
+    "path": "DataStructureAdvanced/range_parallel_union_find.cpp",
+    "description": "同じ長さの二つの区間を、位置が対応する頂点同士で一括併合します。",
+    "category": "高度なデータ構造",
+    "categoryId": "DataStructureAdvanced"
+  },
+  {
+    "title": "巨大配列のアフィン更新・区間和",
+    "path": "DataStructureSegment/sparse_affine_segment_tree.cpp",
+    "description": "初期値がすべて0の巨大な配列に対して、区間アフィン更新と区間和を処理します。",
+    "category": "区間データ構造",
+    "categoryId": "DataStructureSegment"
+  },
+  {
+    "title": "二重頂点連結成分・Block-Cut Tree",
+    "path": "Graph/biconnected_components.cpp",
+    "description": "無向グラフを頂点二重連結成分に分解し、元の頂点と成分を結ぶ森を作れます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "辺追加で更新する最小全域森",
+    "path": "Graph/incremental_minimum_spanning_forest.cpp",
+    "description": "辺を追加するたびに、採用辺の入れ替えと最小全域森の合計重みを求めます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "全域木の数え上げ（行列木定理）",
+    "path": "Graph/spanning_tree_count.cpp",
+    "description": "無向グラフの全域木や、根を指定した有向全域木を行列式で数えます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "4閉路の数え上げ",
+    "path": "Graph/count_four_cycles.cpp",
+    "description": "無向グラフの4閉路を、全体または辺ごとに数えます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "クリーク列挙",
+    "path": "Graph/enumerate_cliques.cpp",
+    "description": "無向グラフの空でないクリークをすべて列挙し、クリークごとに処理を呼び出します。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "木上の距離範囲の頂点和",
+    "path": "Tree/tree_contour_sum.cpp",
+    "description": "木上で頂点値を加算し、指定頂点からの距離が指定範囲に入る頂点の合計を求めます。",
+    "category": "木",
+    "categoryId": "Tree"
+  },
+  {
+    "title": "動的な森の部分木和",
+    "path": "Tree/dynamic_tree_subtree_sum.cpp",
+    "description": "辺の追加・削除や頂点値の更新をしながら、照会ごとに根を指定して部分木和を求めます。",
+    "category": "木",
+    "categoryId": "Tree"
+  },
+  {
+    "title": "一次式の剰余の最小値",
+    "path": "MathNumberTheory/min_mod_linear.cpp",
+    "description": "整数区間 $0\\le x<N$ で、$(Ax+B)\\bmod M$ の最小値を求めます。",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "任意の法での二項係数",
+    "path": "MathCombinatorics/binomial_mod.cpp",
+    "description": "法を固定して前計算し、素数・合成数どちらを法とする二項係数にも答えます。",
+    "category": "組合せ",
+    "categoryId": "MathCombinatorics"
+  },
+  {
+    "title": "冪塔の剰余",
+    "path": "MathNumberTheory/tetration_mod.cpp",
+    "description": "同じ底を積み重ねた冪塔の剰余を、底と法が互いに素でない場合も求めます。",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "素数の個数",
+    "path": "MathNumberTheory/prime_counting.cpp",
+    "description": "整数 $N$ 以下の素数の個数を、$N$ 要素の篩を確保せずに求めます。",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "部分集合和の個数",
+    "path": "FPSandPolynomial/subset_sum_count.cpp",
+    "description": "非負整数列から、各和を作る部分集合の個数を母関数で一括計算します。",
+    "category": "FPS・多項式・畳み込み",
+    "categoryId": "FPSandPolynomial"
+  },
+  {
+    "title": "等間隔の標本点の一括シフト",
+    "path": "FPSandPolynomial/shift_sampling_points.cpp",
+    "description": "$f(0),f(1),\\ldots,f(N-1)$ から、別の連続する点での値を一括で求めます。",
+    "category": "FPS・多項式・畳み込み",
+    "categoryId": "FPSandPolynomial"
+  },
+  {
+    "title": "最小包含円",
+    "path": "Geometry/minimum_enclosing_circle.cpp",
+    "description": "整数座標の点列をすべて含む最小の円を求め、円周上の点も判定できます。",
+    "category": "幾何",
+    "categoryId": "Geometry"
   }
 ]

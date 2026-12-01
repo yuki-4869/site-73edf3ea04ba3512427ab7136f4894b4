@@ -31,6 +31,12 @@ vl edge_ids;
 
 **計算量**　各参照 $O(1)$。辺リストは長さ `n-components`。
 
+## 隣接リスト入力
+
+`kruskal(g)` は `graph` / `Graph` の最小全域森を返します。無重みでは各辺を1とし、重み付きでは `{行き先,重み}` を使います。
+無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。 `result.edge_ids` はこの番号を参照します。
+入力の変換に $O(N+M+1)$ 時間と $O(M+1)$ 追加領域がかかります。
+
 ## 使用例
 
 ```cpp
@@ -46,6 +52,12 @@ for(ll id:forest.edge_ids){
     auto [u,v,w]=edges[id];
     tree[u].push_back({v,w});
     tree[v].push_back({u,w});
+}
+
+{
+    Graph input={{{1,8},{2,2}},{{0,8},{2,3}},{{0,2},{1,3}}};
+    auto forest=kruskal(input);
+    assert(forest.weight==5 && forest.components==1);
 }
 ```
 

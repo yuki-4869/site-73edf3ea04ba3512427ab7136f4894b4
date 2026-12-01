@@ -33,11 +33,23 @@ std::vector<int> edge_ids;
 
 **計算量**　各参照 $O(1)$
 
+## 隣接リスト入力
+
+`minimum_steiner_tree(g,terminals)` は `graph` / `Graph` から指定頂点を結ぶ最小重みの木を求めます。
+`graph` の各辺は重み1、`Graph` は非負の辺重みを使います。無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。
+変換に $O(N+M+1)$ 時間と $O(M+1)$ 領域を使います。
+
 ## 使用例
 
 ```cpp
 auto result=minimum_steiner_tree(4,{{0,3,1},{1,3,1},{2,3,1},{0,1,9}}, {0,1,2});
 if(!result || result->weight!=3 || result->edge_ids.size()!=3)std::abort();
+
+{
+    Graph input={{{1,6}},{{0,6},{2,4}},{{1,4}}};
+    const auto tree=minimum_steiner_tree(input,vector<int>{0,2});
+    assert(tree && tree->weight==10);
+}
 ```
 
 [Library Checker の対応問題](https://judge.yosupo.jp/problem/minimum_steiner_tree)

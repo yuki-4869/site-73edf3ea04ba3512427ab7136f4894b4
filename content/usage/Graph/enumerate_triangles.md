@@ -19,12 +19,23 @@ template<class F> void enumerate_triangles(int n, const std::vector<std::pair<in
 
 **計算量**　時間 $O(N+M\sqrt{M+1})$ とコールバックの合計時間、領域 $O(N+M)$。
 
+## 隣接リスト入力
+
+`enumerate_triangles(g,visit)` は、`graph` / `Graph` から三角形を列挙します。無向辺は両方向に登録し、重みと自己ループは使いません。変換は $O(N+M+1)$ です。
+
 ## 使用例
 
 ```cpp
 int triangles=0;
 enumerate_triangles(4,{{0,1},{1,2},{2,0},{2,3}},[&](int,int,int){++triangles;});
 if(triangles!=1)std::abort();
+
+{
+    graph input={{1,2},{0,2},{0,1}};
+    int visits=0;
+    enumerate_triangles(input,[&](int,int,int){++visits;});
+    assert(visits==1);
+}
 ```
 
 [Library Checker の対応問題](https://judge.yosupo.jp/problem/enumerate_triangles)

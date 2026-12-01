@@ -1,6 +1,6 @@
 # 動的連結性（オフライン）
 
-[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/Graph/offline_dynamic_connectivity.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/182e499813c3a16d83bdb4d03a7e1c7e6de25523/Graph/offline_dynamic_connectivity.cpp)
 
 時刻ごとに追加・削除される無向辺について、連結判定をオフラインでまとめて処理します。
 
@@ -99,6 +99,12 @@ vector<ll> solve();
 
 `parent_` と `sz` は親・成分サイズの内部表、`hist` は成功した併合の履歴です。
 
+## 隣接リスト入力
+
+`OfflineDynamicConnectivity dc(g,T)` で `graph` / `Graph` の辺を時刻0に登録できます。以降の `erase`、`query`、`solve` は同じです。
+辺を両方向に登録する無向グラフです。この版の有効辺には重複を作りません。自己ループ1本は同じ行に2項目で記し、`Graph` の重みは使いません。
+構築は $O(N+T+M\log(M+2)+1)$ 時間です。$T=0$ の場合、処理する時刻はありません。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -109,6 +115,16 @@ dc.add(0,0,1); dc.add(1,1,2);
 auto a=dc.query(1,0,2);
 dc.erase(2,1,2); auto b=dc.query(2,0,2);
 auto ans=dc.solve(); assert(ans[a]==1 && ans[b]==0);
+
+{
+    graph input={{1},{0,2},{1}};
+    OfflineDynamicConnectivity offline(input,3);
+    auto before=offline.query(0,0,2);
+    offline.erase(1,1,2);
+    auto after=offline.query(2,0,2);
+    const auto answers=offline.solve();
+    assert(answers[before] && !answers[after]);
+}
 ```
 
 ## メモリ

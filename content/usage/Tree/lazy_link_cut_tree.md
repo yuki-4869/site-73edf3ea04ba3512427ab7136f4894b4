@@ -52,7 +52,7 @@ composition(f,g)は**先にg、後にf**を適用するタグを返します。A
 ## 型・前提
 
 - 頂点番号は `0..N-1`、Nは0以上INT_MAX以下です。必要なメモリを確保できることが前提です。
-- 構築直後は辺のない森です。辺は `link(u,v)` で登録します。自己辺・多重辺・閉路は作れません。
+- 頂点数や頂点値だけから構築すると辺のない森になります。辺は `link(u,v)` でも登録できます。自己辺・多重辺・閉路は作れません。
 - 頂点の追加・削除はしません。辺の追加・削除にはオンラインで対応します。
 - 取得操作も内部の補助木・内部の根を変更するため、`size()` 以外はconstではありません。
 - 根付きの操作はすべてrootを引数に取ります。前の操作が内部の根を変えても、返す頂点の意味は変わりません。
@@ -143,6 +143,13 @@ setは、それまでの遅延更新を反映したうえで指定頂点だけ�
 
 各演算は $O(1)$ です。実運用では上記を設定済みの `LCTAddSum`、`LCTAssignMin` を使えます。
 
+## 隣接リスト入力
+
+`LazyLinkCutTree<S,op,e,F,mapping,composition,id> lct(g)` は頂点値を `e()` に、`lct(g,values)` は `vector<S>` の値に設定します。
+`LCTAddSum` と `LCTAssignMin` も同じ形を受け付けます。`LCTAddSum(g)` は頂点値がすべて0で、`LCTAddSum(g,values)` の値は `vector<ll>` です。値を指定する場合は頂点数と同じ長さにします。
+隣接リストは無向の森で、辺を両方向に登録します。 `graph` と `Graph` の両方を渡せます。 `Graph` の辺重みは集計には使いません。
+入力の全辺を登録する時間は償却 $O(N+M\log(N+2)+1)$、保持領域は $O(N+1)$ です。
+
 ## 使用例
 
 ```cpp
@@ -163,6 +170,13 @@ assign.apply(0,2,optional<ll>{-5});
 assert(assign.prod(0,2)==-5);
 assign.apply(1,optional<ll>{9});
 assert(assign.get(1)==9);
+
+{
+    graph input={{1},{0,2},{1}};
+    LCTAddSum from_graph(input,vl{1,2,3});
+    from_graph.apply(0,2,4);
+    assert(from_graph.prod(0,2)==18);
+}
 ```
 
 ## 検証

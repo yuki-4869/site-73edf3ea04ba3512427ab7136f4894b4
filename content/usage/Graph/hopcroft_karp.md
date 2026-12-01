@@ -155,6 +155,16 @@ auto moved = std::move(copy);
 コピー代入・ムーブ代入には、上記に加えて代入先の以前の領域を解放するコストがかかります。
 保持領域と破棄時間はO(N+M)です。
 
+## 隣接リスト入力
+
+| 呼び出し | 入力の行と右頂点の番号 |
+| --- | --- |
+| `HopcroftKarp hk(g,R)` | 左頂点の行だけを渡し、右頂点はローカル番号 `0..R-1` |
+| `HopcroftKarp hk(g,L,R)` | 全 `L+R` 行を渡し、左側の行の行き先を全体番号 `L..L+R-1` にする |
+
+`graph` と `Graph` を渡せます。`Graph` の重みは照会には使いません。全頂点の版でも、左から右への項目を読み取ります。返り値の右頂点はローカル番号です。
+初期辺の登録は $O(L+R+M+1)$ で、マッチングは続けて `max_matching()` で求めます。
+
 ## 使用例
 
 実装をグローバルに置き、以下をmain内などで実行します。
@@ -188,6 +198,12 @@ auto copy=hk;
 assert(copy.matching()==hk.matching());
 HopcroftKarp empty;
 assert(empty.max_matching()==0 && empty.matching().empty());
+
+{
+    graph whole={{2},{3},{0},{1}};
+    HopcroftKarp matching(whole,2,2);
+    assert(matching.max_matching()==2);
+}
 ```
 
 ### 割当・グリッドへの対応

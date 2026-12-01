@@ -21,12 +21,21 @@ std::vector<int> dominator_tree(const std::vector<std::vector<int>>& graph, int 
 
 始点から到達できる頂点の入辺を連続領域に置き、半支配頂点ごとの処理待ちは添字配列で管理します。
 
+## 隣接リスト入力
+
+`dominator_tree(g,root)` に `graph` または `Graph` を渡せます。各項目は有向辺1本で、重みは使いません。内部形式への変換は $O(N+M+1)$ 時間・領域です。
+
 ## 使用例
 
 ```cpp
 std::vector<std::vector<int>> g={{1,2},{3},{3},{},{}};
 auto parent=dominator_tree(g,0);
 if(parent!=std::vector<int>{0,0,0,0,-1})std::abort();
+
+{
+    Graph input={{{1,2},{2,7}},{{2,1}},{}};
+    assert((dominator_tree(input,0)==vector<int>{0,0,0}));
+}
 ```
 
 頂点 3 には 1 を通る経路と 2 を通る経路があるため、直近支配頂点は 0 です。

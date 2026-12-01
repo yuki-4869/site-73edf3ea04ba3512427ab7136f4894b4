@@ -1,6 +1,6 @@
 # LCA
 
-[説明書の目次](../index.md) · [コード](../../../Tree/lca.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/lca.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/lca.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/182e499813c3a16d83bdb4d03a7e1c7e6de25523/Tree/lca.cpp)
 
 木の最小共通祖先、パスの距離、k番目の頂点をダブリングで求めます。
 
@@ -192,6 +192,12 @@ a が b の祖先なら true
 
 `LCA::graph[v]` の各要素は`pair<int,T>` の `{行き先,辺重み}`です。辺の登録は `add_edge` を使い、必要な表を `build` で作ります。
 
+## 隣接リスト入力
+
+`LCA<T> lca(g,root=0)` は辺の登録と倍化の前計算を行います。 `graph` は各辺の長さを1とし、`Graph` の各項目は `{行き先,辺重み}` です。
+無向木では辺を両方向に登録します。根からすべての頂点に届く、親から子への有向木も渡せます。辺重みとパス和は `T` に収めます。
+時間・領域は $O(N\log(N+2)+1)$ です。空の隣接リストで構築した場合は照会できる頂点がありません。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -201,6 +207,13 @@ LCA<ll> t(4);
 t.add_edge(0,1,2); t.add_edge(1,2,3); t.add_edge(1,3,4); t.build(0);
 assert(t.lca(2,3)==1 && t.dist(2,3)==7);
 assert(t.jump(2,3,1)==1 && t.kth_ancestor(0,1)==-1);
+
+{
+    Graph input={{{1,4}},{{0,4},{2,7}},{{1,7}}};
+    LCA from_graph(input,1);
+    assert(from_graph.lca(0,2)==1);
+    assert(from_graph.dist(0,2)==11);
+}
 ```
 
 ## メモリ

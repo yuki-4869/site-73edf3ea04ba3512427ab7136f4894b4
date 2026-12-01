@@ -111,6 +111,11 @@ vl result.edge_ids;
 全フィールドは公開されています。書き換えた後のcardinality・mate・edge_idsの整合性を自動で修復するものではありません。
 通常の結果のコピーはO(N+K)時間・領域で独立した複製を作ります。
 
+## 隣接リスト入力
+
+`general_matching(g)` は `graph` / `Graph` から最大マッチングを求めます。`Graph` の重みは使わず、辺数を最大にします。
+無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。 隣接リストの読み取りは $O(N+M+1)$ です。
+
 ## 使用例
 
 実装をグローバルに置き、以下をmain内などで実行します。
@@ -141,6 +146,11 @@ auto isolated=general_matching(4,vp{});
 assert(isolated.cardinality==0 && isolated.mate==vl(4,-1));
 auto empty=general_matching(0,vp{});
 assert(empty.cardinality==0 && empty.mate.empty() && empty.edge_ids.empty());
+
+{
+    Graph input={{{1,5}},{{0,5},{2,2}},{{1,2}}};
+    assert(general_matching(input).cardinality==1);
+}
 ```
 
 1-indexedの問題を解く場合は入力時に両端を1ずつ減らし、本関数を呼びます。

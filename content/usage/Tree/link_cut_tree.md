@@ -40,7 +40,7 @@ N構築では各頂点の値がe()になります。valuesはvector<S>で、構�
 ## 型・前提
 
 - 頂点番号は `0..N-1`、Nは0以上INT_MAX以下です。必要なメモリを確保できることが前提です。
-- 構築直後は辺のない森です。辺は `link(u,v)` で登録します。自己辺・多重辺・閉路は作れません。
+- 頂点数や頂点値だけから構築すると辺のない森になります。辺は `link(u,v)` でも登録できます。自己辺・多重辺・閉路は作れません。
 - 頂点の追加・削除はしません。辺の追加・削除にはオンラインで対応します。
 - 取得操作も内部の補助木・内部の根を変更するため、`size()` 以外はconstではありません。
 - 根付きの操作はすべてrootを引数に取ります。前の操作が内部の根を変えても、返す頂点の意味は変わりません。
@@ -117,6 +117,13 @@ auto e=[](){return pair<mint,mint>{1,0};};
 
 `lct_monoid::sum` / `zero`、`minimum` / `infinity`、`maximum` / `negative_infinity` は、順に和・最小・最大の結合と単位元です。単位元は0、`LLONG_MAX`、`LLONG_MIN`。いずれも $O(1)$ です。
 
+## 隣接リスト入力
+
+`LinkCutTree<S,op,e> lct(g)` は頂点値を `e()` に、`LinkCutTree<S,op,e> lct(g,values)` は `vector<S>` の値に設定します。
+`LCTSum`、`LCTMin`、`LCTMax` も同じ形で構築できます。`values` の長さは頂点数に一致させます。
+隣接リストは無向の森で、辺を両方向に登録します。 `graph` と `Graph` の両方を渡せます。 `Graph` の辺重みは集計には使いません。
+入力の全辺を登録する時間は償却 $O(N+M\log(N+2)+1)$、保持領域は $O(N+1)$ です。
+
 ## 使用例
 
 ```cpp
@@ -129,6 +136,12 @@ auto length=lct.max_right(2,3,[](ll sum){return sum<=13;});
 assert(length==2 && lct.kth(2,3,length)==3);
 lct.cut(1,2);lct.link(0,2);
 assert(lct.prod(2,3)==18);
+
+{
+    Graph input={{{1,9}},{{0,9},{2,7}},{{1,7}}};
+    LCTSum from_graph(input,vl{3,4,5});
+    assert(from_graph.prod(0,2)==12);
+}
 ```
 
 ## 辺重みを扱う場合

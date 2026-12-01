@@ -1,6 +1,6 @@
 # 動的連結性（重み付き・オフライン）
 
-[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity_weighted.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/Graph/offline_dynamic_connectivity_weighted.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity_weighted.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/182e499813c3a16d83bdb4d03a7e1c7e6de25523/Graph/offline_dynamic_connectivity_weighted.cpp)
 
 辺の追加・削除に加え、頂点の値を変更し、各時刻の連結成分の和を取得します。
 
@@ -231,6 +231,12 @@ void run(const function<void(int)> &f, int k = 0, int l = 0, int r = -1);
 
 `data` は親または根に負の成分サイズを持つ表、`ws` は各頂点の現在の重み、`sum` は根ごとの成分和です。`history`、`history_sum`、`history_ws` は巻き戻し用の記録です。`edge` は端点対、`segsz` は時間セグメント木の葉数、`seg` と `seg_ws` は辺と重みの有効期間の格納先です。`pend`、`cnt`、`appear`、`cur_ws`、`ws_appear` は登録途中の区間・重複数・開始時刻の管理に使います。通常の登録には `insert`、`erase`、`update_weight` を使い、`add`、`add_ws` は実装中で時間セグメント木に区間を格納します。
 
+## 隣接リスト入力
+
+`OfflineDynamicConnectivity dc(g,Q,initial_ws)` は `graph` / `Graph` の初期辺を時刻0で登録します。
+無向辺は両方向に登録します。多重辺は本数を保持し、自己ループ1本は同じ行に2項目で記します。
+成分和に使う値は長さ `g.size()` の `initial_ws` で指定します。`Graph` の辺重みは使いません。構築は $O(V+Q+M\log(M+2)+1)$ です。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -241,6 +247,14 @@ dc.insert(0,0,1); dc.update_weight(1,1,10); dc.erase(2,0,1);
 dc.build(); vl ans(3);
 dc.run([&](int t){ ans[t]=dc.uf.component_sum(0); });
 assert((ans==vl{3,11,1}));
+
+{
+    Graph input={{{1,9}},{{0,9}},{}};
+    OfflineDynamicConnectivity offline(input,2,vl{5,7,11});
+    offline.erase(1,0,1);
+    offline.build();
+    offline.run([&](int t){assert(offline.uf.component_sum(0)==(t==0?12:5));});
+}
 ```
 
 ## メモリ

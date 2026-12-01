@@ -1,6 +1,6 @@
 # 動的連結性（オンライン）
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureAdvanced/dynamic_connectivity.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DataStructureAdvanced/dynamic_connectivity.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureAdvanced/dynamic_connectivity.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/182e499813c3a16d83bdb4d03a7e1c7e6de25523/DataStructureAdvanced/dynamic_connectivity.cpp)
 
 オンラインで無向辺を追加・削除し、連結判定と成分サイズ・成分和を管理します。
 
@@ -206,6 +206,12 @@ long long get_val(int s);
 
 内部の Euler Tour Tree はノードを動的に確保します。公開実装ではオブジェクトの破棄時に残存ノードが解放されないため、テストケースごとに新しく作る場合は使用メモリが累積します。コピーしたオブジェクトはノードを共有します。独立した状態が必要な用途では、頂点値と辺から別々に構築します。
 
+## 隣接リスト入力
+
+`dynamic_connectivity<T> dc(g)` は `graph` / `Graph` の初期辺を登録し、頂点値を `T()` に初期化します。
+0始まりの単純無向グラフとして、辺を両方向に登録します。辺重みは使わず、頂点値は `update` で設定します。
+構築は償却 $O(N+M\log(N+2)+1)$ です。初期辺も `cut` で削除できます。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -215,6 +221,13 @@ dynamic_connectivity<Sum> dc(3);
 dc.update(0,2); dc.update(1,5);
 assert(dc.link(0,1) && dc.get_sum(0)==7);
 assert(dc.same(0,1)); assert(dc.cut(0,1)); assert(!dc.same(0,1));
+
+{
+    graph input={{1,2},{0,2},{0,1},{}};
+    dynamic_connectivity<Sum> from_graph(input);
+    from_graph.cut(0,1);
+    assert(from_graph.same(0,1) && !from_graph.same(0,3));
+}
 ```
 
 ## メモリ

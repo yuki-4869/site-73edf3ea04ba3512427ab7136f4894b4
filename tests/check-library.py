@@ -43,12 +43,19 @@ PASTE_DEPENDENCIES = {
     'Geometry/furthest_pair.cpp':'Geometry/convex_hull.cpp',
     'Tree/tree_distance_frequency.cpp':'Tree/centroid_decomposition.cpp',
     'MathNumberTheory/summatory_totient.cpp':'MathNumberTheory/linear_sieve.cpp',
+    'MathNumberTheory/tetration_mod.cpp':'MathNumberTheory/miller_rabin_pollard_rho.cpp',
+    'MathCombinatorics/binomial_mod.cpp':'MathNumberTheory/extended_euclid.cpp',
+    'Graph/incremental_minimum_spanning_forest.cpp':'Tree/link_cut_tree.cpp',
+    'Graph/spanning_tree_count.cpp':'LinearAlgebra/matrix_det_inverse.cpp',
+    'Tree/tree_contour_sum.cpp':'Tree/centroid_decomposition.cpp',
 }
 FPS_EXTENSIONS = {
     'FPSandPolynomial/bostan_mori.cpp',
     'FPSandPolynomial/multipoint.cpp',
     'FPSandPolynomial/polynomial_product.cpp',
     'FPSandPolynomial/combinatorial_fps.cpp',
+    'FPSandPolynomial/subset_sum_count.cpp',
+    'FPSandPolynomial/shift_sampling_points.cpp',
 }
 for dependency in FPS_EXTENSIONS | {'FPSandPolynomial/fps.cpp','FPSandPolynomial/fps_mod1000000007.cpp'}:
     HEADERS[dependency]=['atcoder/convolution']

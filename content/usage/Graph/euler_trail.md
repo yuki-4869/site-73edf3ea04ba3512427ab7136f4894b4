@@ -26,6 +26,12 @@ vector<ll> EulerTrail(ll n,vector<pair<ll,ll>> e,bool directed=false);
 
 - O(N+M)。
 
+## 隣接リスト入力
+
+`EulerTrail(g,directed=false)` は `graph` / `Graph` から全辺を通る頂点列を返します。頂点数は1以上で、重みは使いません。
+`directed=true` では1項目が1本の有向辺です。無向として扱う場合、無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。
+時間と追加領域は $O(N+M+1)$ です。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -35,6 +41,12 @@ vector<pair<ll,ll>> edges={{0,1},{1,2},{2,0}};
 auto p=EulerTrail(3,edges);
 assert(p.size()==4 && p.front()==p.back());
 assert(EulerTrail(4,{{0,1},{2,3}}).empty());
+
+{
+    graph input={{1},{2},{0}};
+    const auto cycle=EulerTrail(input,true);
+    assert((cycle==vl{0,1,2,0}));
+}
 ```
 
 ## メモリ

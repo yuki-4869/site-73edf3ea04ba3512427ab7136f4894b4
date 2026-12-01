@@ -1,6 +1,6 @@
 # 全方位木DP
 
-[説明書の目次](../index.md) · [コード](../../../Tree/rerooting.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Tree/rerooting.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/rerooting.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/182e499813c3a16d83bdb4d03a7e1c7e6de25523/Tree/rerooting.cpp)
 
 各頂点を根とした木DPの答えを、1回の全方位DPで計算します。
 
@@ -90,6 +90,16 @@ auto make_rerooting( int n, DP identity, Merge merge, Lift lift, AddVertex add_v
 | `parent[v]`, `parent_edge[v]` | 探索根に対する親・親辺。根ではどちらも `-1` |
 | `order` | `build` 時に親が子より先に並ぶ探索順 |
 
+## 隣接リスト入力
+
+| 呼び出し | 辺データ |
+| --- | --- |
+| `make_rerooting<DP,E>(g,identity,merge,lift,add_vertex,edge_value=E(1))` | `graph` の全辺に同じ `edge_value` |
+| `make_rerooting<DP,E>(G,identity,merge,lift,add_vertex)` | `Graph` の `{行き先,重み}` の重みを `E` に変換 |
+
+同じ引数で `Rerooting<DP,E,Merge,Lift,AddVertex>` を直接構築することもできます。辺を両方向に登録した連結な無向木を渡し、`Graph` の両方向の重みを一致させます。
+隣接リストの各行の順に `merge` するので、順序に依存する集計にも使えます。登録後に `build(root)` を呼びます。登録は $O(N+1)$ 時間・領域です。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
@@ -101,6 +111,15 @@ auto rr=make_rerooting<ll,int>(3,0LL,
  [](ll x,int v){return x;});
 rr.add_edge(0,1,1); rr.add_edge(1,2,1);
 auto a=rr.build(); assert((a==vl{2,1,2}));
+
+{
+    Graph input={{{1,2}},{{0,2},{2,3}},{{1,3}}};
+    auto join=[](ll a,ll b){return std::max(a,b);};
+    auto move_over=[](ll a,ll w,int,int){return a+w;};
+    auto finish=[](ll a,int){return a;};
+    auto rr=make_rerooting<ll,ll>(input,0LL,join,move_over,finish);
+    assert((rr.build()==vl{5,3,5}));
+}
 ```
 
 ## メモリ

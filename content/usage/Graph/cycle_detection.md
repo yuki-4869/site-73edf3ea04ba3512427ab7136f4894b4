@@ -44,12 +44,24 @@ vector<int> vertices,edge_ids;
 
 有向・無向ともに、隣接頂点と元の辺番号を頂点ごとに連続した配列へ配置してから深さ優先探索します。
 
+## 隣接リスト入力
+
+`directed_cycle(g)` / `undirected_cycle(g)` に `graph` / `Graph` を渡せます。重みは使いません。処理時間・領域は $O(N+M+1)$ です。
+有向では各項目を頂点順・行内順に辺として読み取ります。無向では、無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。
+`GraphCycle::edge_ids` はこの順番で付けた番号です。
+
 ## 使用例
 
 ```cpp
 vector<pair<int,int>> edges={{0,1},{1,2},{2,0}};
 auto result=directed_cycle(3,edges);
 if(!result||result->edge_ids!=vector<int>{0,1,2})std::abort();
+
+{
+    Graph input={{{1,2},{1,7}},{{0,2},{0,7}},{}};
+    const auto cycle=undirected_cycle(input);
+    assert(cycle && cycle->edge_ids.size()==2);
+}
 ```
 
 Library Checker の対応問題  [cycle_detection](https://judge.yosupo.jp/problem/cycle_detection) · [cycle_detection_undirected](https://judge.yosupo.jp/problem/cycle_detection_undirected)

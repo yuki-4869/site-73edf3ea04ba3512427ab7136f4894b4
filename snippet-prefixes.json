@@ -649,5 +649,156 @@
     "prefix": [
       "ahc_spatial_buckets"
     ]
+  },
+  "DataStructureBasic/double_ended_priority_queue.cpp": {
+    "name": "両端優先度付きキュー",
+    "prefix": [
+      "両端優先度付きキュー",
+      "double_ended_priority_queue",
+      "DoubleEndedPriorityQueue"
+    ]
+  },
+  "DataStructureSegment/range_majority.cpp": {
+    "name": "区間過半数（点更新対応）",
+    "prefix": [
+      "区間過半数（点更新対応）",
+      "range_majority",
+      "RangeMajority"
+    ]
+  },
+  "DataStructureBasic/static_range_mode.cpp": {
+    "name": "静的区間最頻値",
+    "prefix": [
+      "静的区間最頻値",
+      "static_range_mode",
+      "StaticRangeMode"
+    ]
+  },
+  "Geometry/point_add_rectangle_sum.cpp": {
+    "name": "点加算・長方形和",
+    "prefix": [
+      "点加算・長方形和",
+      "point_add_rectangle_sum",
+      "PointAddRectangleSum"
+    ]
+  },
+  "DataStructureAdvanced/range_parallel_union_find.cpp": {
+    "name": "区間同士の一括Union-Find",
+    "prefix": [
+      "区間同士の一括Union-Find",
+      "range_parallel_union_find",
+      "RangeParallelUnionFind"
+    ]
+  },
+  "DataStructureSegment/sparse_affine_segment_tree.cpp": {
+    "name": "巨大配列のアフィン更新・区間和",
+    "prefix": [
+      "巨大配列のアフィン更新・区間和",
+      "sparse_affine_segment_tree",
+      "SparseAffineSegmentTree"
+    ]
+  },
+  "Graph/biconnected_components.cpp": {
+    "name": "二重頂点連結成分・Block-Cut Tree",
+    "prefix": [
+      "二重頂点連結成分・Block-Cut Tree",
+      "biconnected_components"
+    ]
+  },
+  "Graph/incremental_minimum_spanning_forest.cpp": {
+    "name": "辺追加で更新する最小全域森",
+    "prefix": [
+      "辺追加で更新する最小全域森",
+      "incremental_minimum_spanning_forest",
+      "IncrementalMinimumSpanningForest"
+    ]
+  },
+  "Graph/spanning_tree_count.cpp": {
+    "name": "全域木の数え上げ（行列木定理）",
+    "prefix": [
+      "全域木の数え上げ（行列木定理）",
+      "spanning_tree_count"
+    ]
+  },
+  "Graph/count_four_cycles.cpp": {
+    "name": "4閉路の数え上げ",
+    "prefix": [
+      "4閉路の数え上げ",
+      "count_four_cycles",
+      "four_cycle_edge_counts"
+    ]
+  },
+  "Graph/enumerate_cliques.cpp": {
+    "name": "クリーク列挙",
+    "prefix": [
+      "クリーク列挙",
+      "enumerate_cliques"
+    ]
+  },
+  "Tree/tree_contour_sum.cpp": {
+    "name": "木上の距離範囲の頂点和",
+    "prefix": [
+      "木上の距離範囲の頂点和",
+      "tree_contour_sum",
+      "TreeContourSum"
+    ]
+  },
+  "Tree/dynamic_tree_subtree_sum.cpp": {
+    "name": "動的な森の部分木和",
+    "prefix": [
+      "動的な森の部分木和",
+      "dynamic_tree_subtree_sum",
+      "DynamicTreeSubtreeSum"
+    ]
+  },
+  "MathNumberTheory/min_mod_linear.cpp": {
+    "name": "一次式の剰余の最小値",
+    "prefix": [
+      "一次式の剰余の最小値",
+      "min_mod_linear"
+    ]
+  },
+  "MathCombinatorics/binomial_mod.cpp": {
+    "name": "任意の法での二項係数",
+    "prefix": [
+      "任意の法での二項係数",
+      "binomial_mod",
+      "BinomialMod"
+    ]
+  },
+  "MathNumberTheory/tetration_mod.cpp": {
+    "name": "冪塔の剰余",
+    "prefix": [
+      "冪塔の剰余",
+      "tetration_mod"
+    ]
+  },
+  "MathNumberTheory/prime_counting.cpp": {
+    "name": "素数の個数",
+    "prefix": [
+      "素数の個数",
+      "prime_counting"
+    ]
+  },
+  "FPSandPolynomial/subset_sum_count.cpp": {
+    "name": "部分集合和の個数",
+    "prefix": [
+      "部分集合和の個数",
+      "subset_sum_count"
+    ]
+  },
+  "FPSandPolynomial/shift_sampling_points.cpp": {
+    "name": "等間隔の標本点の一括シフト",
+    "prefix": [
+      "等間隔の標本点の一括シフト",
+      "shift_sampling_points"
+    ]
+  },
+  "Geometry/minimum_enclosing_circle.cpp": {
+    "name": "最小包含円",
+    "prefix": [
+      "最小包含円",
+      "minimum_enclosing_circle"
+    ]
   }
 }

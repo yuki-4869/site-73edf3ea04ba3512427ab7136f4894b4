@@ -19,6 +19,8 @@ template<class F> void enumerate_triangles(int n, const std::vector<std::pair<in
 
 **計算量**　時間 $O(N+M\sqrt{M+1})$ とコールバックの合計時間、領域 $O(N+M)$。
 
+三角形の最小頂点からは必ず2本の辺が出るため、向き付け後の出次数が2未満の頂点からは列挙を行いません。
+
 ## 隣接リスト入力
 
 `enumerate_triangles(g,visit)` は、`graph` / `Graph` から三角形を列挙します。無向辺は両方向に登録し、重みと自己ループは使いません。変換は $O(N+M+1)$ です。

@@ -20,6 +20,8 @@ std::vector<int> rooted_subtree_ids(const std::vector<int>& parent);
 
 **計算量**　時間 $O(N\log(N+2))$、領域 $O(N)$。各頂点の子が高々1つのときは時間 $O(N)$。
 
+子が2個のときは、2つのIDを昇順にして一つの64ビットキーで比較します。
+
 ## 使用例
 
 ```cpp

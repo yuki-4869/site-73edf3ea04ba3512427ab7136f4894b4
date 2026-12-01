@@ -100,6 +100,8 @@ static void factorize_impl(u64 n, vector<u64>& result);
 
 `n >= 1` の素因数を重複込みで `result` の末尾に追記します。ここでは整列しません。計算時間は `factorize(n)` と同様です。
 
+素数判定とPollard Rhoの奇数法のホットループは、Montgomery表現で剰余乗算を行います。`mod_pow` も奇数法かつ指数32以上では同じ方法を使います。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

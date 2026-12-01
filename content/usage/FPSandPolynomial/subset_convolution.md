@@ -21,6 +21,8 @@ template<class T> std::vector<T> subset_convolution(const std::vector<T>& f, con
 
 ACLの `static_modint` では、要素数ごとの積を符号なし64ビット整数に加算し、法に応じてオーバーフローしない個数ごとに剰余を取ります。
 
+ACLの `static_modint` で一方の非零項が少ない場合は、非零マスクごとに補集合の部分集合を直接列挙します。その経路では追加領域は $O(2^N)$ です。
+
 ## 使用例
 
 ```cpp

@@ -90,6 +90,8 @@ auto make_rerooting( int n, DP identity, Merge merge, Lift lift, AddVertex add_v
 | `parent[v]`, `parent_edge[v]` | 探索根に対する親・親辺。根ではどちらも `-1` |
 | `order` | `build` 時に親が子より先に並ぶ探索順 |
 
+子側から親側への `lift` は最初の集計で一度計算して再利用します。`lift` は同じ入力から同じ値を返す変換を指定してください。
+
 ## 隣接リスト入力
 
 | 呼び出し | 辺データ |

@@ -32,6 +32,8 @@ template<class T> optional<vector<vector<T>>> matrix_inverse(vector<vector<T>> a
 
 **計算量**　時間 $O(N^3+1)$、領域 $O(N^2+1)$。
 
+ACLの `static_modint` を使った64行以上の行列では、消去中の積を64ビット符号なし整数で貯めてから剰余を取ります。この経路では追加の64ビット作業行列を使います。
+
 ## 使用例
 
 ```cpp

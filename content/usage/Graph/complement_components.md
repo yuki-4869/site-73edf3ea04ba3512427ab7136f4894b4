@@ -18,6 +18,8 @@ std::vector<std::vector<int>> complement_components(int n, const std::vector<std
 
 **計算量**　時間・領域 $O(N+M)$。
 
+未確定の頂点集合が空になった時点で、探索済みの頂点に残る隣接辺の確認を省きます。
+
 ## 隣接リスト入力
 
 `complement_components(g)` は `graph` / `Graph` から補グラフの連結成分を返します。無向辺は両方向に登録し、辺重みと自己ループは使いません。時間・追加領域は $O(N+M+1)$ です。

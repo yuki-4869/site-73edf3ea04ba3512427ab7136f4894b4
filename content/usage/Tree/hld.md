@@ -240,6 +240,8 @@ vector<tuple<int, int, bool>> path_ordered( int a, int b, bool edge = false ) co
 
 `HLD::graph[v]` の各要素は `int` の隣接頂点番号です。
 
+`path` は求めた区間を固定長の一時配列に集め、返り値用の領域を一度だけ確保します。
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

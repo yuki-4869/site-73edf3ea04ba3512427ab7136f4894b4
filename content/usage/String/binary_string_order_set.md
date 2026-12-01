@@ -1,6 +1,6 @@
 # 二進文字列の順序管理
 
-[説明書の目次](../index.md) · [コード](../../../String/binary_string_order_set.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/String/binary_string_order_set.cpp)
+[説明書の目次](../index.md) · [コード](../../../String/binary_string_order_set.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/String/binary_string_order_set.cpp)
 
 固定長の01文字列を行IDで保持し、全行集合での辞書順順位・個数・ビット更新を扱います。
 
@@ -207,7 +207,7 @@ int zeros(int id) const;
 void set_key(int id, string s);
 ```
 
-行idの文字列をsへ変更します。
+行 `id` の文字列を `s` に変更します。旧キーと新キーで共通の接頭辞をたどり、最初に異なる桁から先の個数を更新します。
 
 **計算量**
 
@@ -221,7 +221,7 @@ void set_key(int id, string s);
 void set_bit(int id, int p, int b);
 ```
 
-行idの桁pをbit bへ変更します。
+行 `id` の桁 `p` を `b` に変更します。Trie上で個数が変わるのはその桁から先です。
 
 **制約**
 
@@ -281,7 +281,7 @@ key<s の個数
 int count_leq(string_view s) const;
 ```
 
-key<=s の個数
+`s` 以下のキーの個数を、Trieを1回たどって求めます。
 
 **計算量**
 

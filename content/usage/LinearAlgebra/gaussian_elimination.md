@@ -1,6 +1,6 @@
 # ガウス消去法
 
-[説明書の目次](../index.md) · [コード](../../../LinearAlgebra/gaussian_elimination.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/LinearAlgebra/gaussian_elimination.cpp)
+[説明書の目次](../index.md) · [コード](../../../LinearAlgebra/gaussian_elimination.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/LinearAlgebra/gaussian_elimination.cpp)
 
 体上の連立一次方程式A*x=bについて、存在判定・rank・解の1つを返します。
 
@@ -29,9 +29,11 @@ GaussAns<T> GaussianElimination(vector<vector<T>> a,vector<T> b);
 
 GaussAns<T>{ok,rank,x}を返します。解なしではok=false,xは空。複数解がある場合は自由変数を0に置いた1解を返します。入力A,bは値渡しで、元の配列を変更しません。
 
+行を階段形にしてから後退代入で解を求めます。ACLのmodintでは各ピボットの逆元を1回だけ計算します。浮動小数点では、この演算順に従って丸め誤差が生じます。
+
 **計算量**
 
-- O(NM min(N,M))。
+- 時間 $O(NM\min(N,M))$。変数が0個なら $O(N)$。
 
 ## 取得できる情報
 

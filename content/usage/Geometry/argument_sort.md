@@ -1,6 +1,6 @@
 # 偏角ソート
 
-[説明書の目次](../index.md) · [コード](../../../Geometry/argument_sort.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Geometry/argument_sort.cpp)
+[説明書の目次](../index.md) · [コード](../../../Geometry/argument_sort.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Geometry/argument_sort.cpp)
 
 点を原点から見た偏角順に並べます。
 
@@ -50,7 +50,7 @@ bool cmp(const point &a, const point &b);
 void argument_sort(vector<point> &points);
 ```
 
-pointsをその場でソートします。返り値なし。
+`points` をその場で並べ替えます。原点を先頭へ集め、2つの半平面に分けて外積で並べます。同じ向きでは原点に近い点が先です。
 
 **計算量**
 

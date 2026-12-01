@@ -1,6 +1,6 @@
 # 木の重心
 
-[説明書の目次](../index.md) · [コード](../../../Tree/tree_centroid.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/tree_centroid.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/tree_centroid.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Tree/tree_centroid.cpp)
 
 頂点を1つ削除した後の最大連結成分のサイズ（または重み）を最小にする重心を求めます。
 
@@ -55,7 +55,7 @@ CentroidInfo centroid_info(const G& g);
 CentroidInfo centroid_info(const G& g,const vl& w);
 ```
 
-CentroidInfoに重心一覧、根0の親と部分木集計、各頂点を削除したときの最大成分値を返します。
+`CentroidInfo` に重心一覧、根0の親と部分木集計、各頂点を削除したときの最大成分値を返します。子の部分木を親に集計する際に、子側の成分の最大値も求めます。
 
 **計算量**
 

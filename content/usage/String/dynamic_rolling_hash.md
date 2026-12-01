@@ -1,6 +1,6 @@
 # 動的Rolling Hash
 
-[説明書の目次](../index.md) · [コード](../../../String/dynamic_rolling_hash.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/String/dynamic_rolling_hash.cpp)
+[説明書の目次](../index.md) · [コード](../../../String/dynamic_rolling_hash.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/String/dynamic_rolling_hash.cpp)
 
 文字列や整数列の双方向・二重Rolling Hashを保持し、部分列比較や回文判定を行います。列の挿入・削除・更新にも対応します。
 
@@ -473,7 +473,7 @@ void swap_ranges(int l1,int r1,int l2,int r2);
 Hash prod(int l,int r);
 ```
 
-[l,r)の双方向二重Hashを返す
+半開区間 `[l,r)` の双方向二重ハッシュを返します。部分木のハッシュを区間の順に結合し、区間代入で単一の値になっている部分木では、その値の繰り返しから求めます。
 
 **計算量**
 

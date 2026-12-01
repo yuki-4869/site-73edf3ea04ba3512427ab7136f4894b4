@@ -1,6 +1,6 @@
 # Mo法
 
-[説明書の目次](../index.md) · [コード](../../../Search/mo.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Search/mo.cpp)
+[説明書の目次](../index.md) · [コード](../../../Search/mo.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Search/mo.cpp)
 
 静的配列の区間クエリを並べ替え、区間の両端の追加・削除で答えを計算します。
 
@@ -60,7 +60,7 @@ int add_query(int l, int r);
 void build();
 ```
 
-ブロックと右端の交互順でクエリ順序を構築します。runからも呼ばれます。
+左端のブロック番号と、ブロックごとに向きを変えた右端をソートキーにまとめます。キーはクエリごとに一度だけ計算します。`run` からも呼ばれます。
 
 **計算量**
 

@@ -1,6 +1,6 @@
 # Li Chao Tree
 
-[説明書の目次](../index.md) · [コード](../../../DiscreteConvexity/li_chao_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DiscreteConvexity/li_chao_tree.cpp)
+[説明書の目次](../index.md) · [コード](../../../DiscreteConvexity/li_chao_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/DiscreteConvexity/li_chao_tree.cpp)
 
 複数の一次関数について、指定したxでの最小値／最大値を管理します。
 
@@ -92,6 +92,8 @@ T query(T x) const;
 `Line(a,b)` は $y=ax+b$ を表し、`line.get(x)` は `T` で値を返します。積と和が `T` に収まる整数を渡してください。`tree.identity()` は該当する直線がない場合の値で、最小値を求める型では `numeric_limits<T>::max()`、最大値を求める型では `numeric_limits<T>::lowest()` です。いずれも $O(1)$ です。
 
 `x_left,x_right` は座標範囲、`root` は根番号、`nodes` は直線と子へのリンクを持つ内部ノードの列です。直線の登録・問い合わせには下記の例のように `add_line`、`add_segment`、`query` を使います。
+
+同じ区間で既存の直線と両端の値を比較し、一方が区間全体で優位なら、その場で候補を絞ります。照会は対象座標に対応する経路を反復でたどります。
 
 ## 使用例
 

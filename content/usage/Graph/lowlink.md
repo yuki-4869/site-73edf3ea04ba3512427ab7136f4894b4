@@ -1,6 +1,6 @@
 # LowLink
 
-[説明書の目次](../index.md) · [コード](../../../Graph/lowlink.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Graph/lowlink.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/lowlink.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Graph/lowlink.cpp)
 
 無向グラフの橋・関節点と、DFS順およびLowLink値を求めます。
 
@@ -84,7 +84,7 @@ int add_edge(int a, int b);
 void build();
 ```
 
-全連結成分で反復 DFS を行い、訪問順 `ord`、LowLink 値 `low`、橋・関節点を更新します。辺が0本の頂点も孤立成分として数えます。
+全連結成分で反復DFSを行い、訪問順 `ord`、LowLink値 `low`、橋・関節点を更新します。DFSのスタックを使い回し、辺が0本の頂点は直接、孤立成分に数えます。
 
 **計算量**
 

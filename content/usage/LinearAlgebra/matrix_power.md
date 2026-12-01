@@ -38,6 +38,8 @@ $h,w,d$ は行列の次元、$N$ は正方行列の一辺です。$T(N)$ は正�
 | `A.pow_apply(k, v)` | `vector<value_type>` で $A^kv$ | $O(N+\max(0,L-1)T(N)+qN^2)$ |
 | `A.pow_sum(k)` | `pair<M, M>` で $\bigl(A^k,\sum_{0\le i<k}A^i\bigr)$ | $O(N^2+(L+q)T(N))$ |
 
+`MatrixBool` の積では、$h\ge8$ かつ $w\ge64$ のとき、右辺の行を必要に応じて64ビット単位に詰めて論理和を取ります。この経路の時間は $O(dw+hw+hd\lceil w/64\rceil)$ です。左辺の各行に真が4個以下なら、右辺を詰めずに $O(hd+hw)$ 時間で処理します。`apply` は各行で最初に真の寄与を見つけた時点で、その行の計算を終えます。
+
 `MatrixMod<Mod> A(a)` の `a` には、`vvl` や `vector<vmi>` を直接渡せます。各行の長さは同じにしてください。外側の `vector` が空なら $0\times 0$、$h$ 個の行がすべて空なら $h\times 0$ になります。
 
 - 整数型の要素は、負の値も含めて $[0,\mathrm{Mod})$ に正規化します。

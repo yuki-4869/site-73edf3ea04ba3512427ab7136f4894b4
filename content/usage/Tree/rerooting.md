@@ -1,6 +1,6 @@
 # 全方位木DP
 
-[説明書の目次](../index.md) · [コード](../../../Tree/rerooting.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/rerooting.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/rerooting.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Tree/rerooting.cpp)
 
 各頂点を根とした木DPの答えを、1回の全方位DPで計算します。
 
@@ -61,7 +61,7 @@ int add_edge(int a, int b, const E& data);
 vector<DP> build(int root = 0);
 ```
 
-全頂点についてDPを求め、answerのコピーを返します。rootは内部の探索根で、最終的な各頂点の答えの意味には影響しません。
+全頂点についてDPを求め、`answer` のコピーを返します。`root` は内部の探索根です。親側と子側の寄与を隣接リストの登録順に結合し、前方・後方の累積に使う配列を頂点間で再利用します。
 
 **計算量**
 

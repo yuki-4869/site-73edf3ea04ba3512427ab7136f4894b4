@@ -1,6 +1,6 @@
 # 第二種スターリング数
 
-[説明書の目次](../index.md) · [コード](../../../MathCombinatorics/stirling_second.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/MathCombinatorics/stirling_second.cpp)
+[説明書の目次](../index.md) · [コード](../../../MathCombinatorics/stirling_second.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/MathCombinatorics/stirling_second.cpp)
 
 第二種スターリング数S(n,k)、すなわちn個の区別される要素をk個の空でない区別されない集合に分割する方法の数を求めます。
 
@@ -22,7 +22,7 @@ struct StirlingSecond;
 
 ## この実装の注意点
 
-dynamic_modint<-1>の法は同じIDを使う全インスタンスで共有されます。別の法で新しいStirlingSecondを初期化すると、既存インスタンスの値の扱いにも影響します。
+各行の漸化式で使う係数 $j\bmod\mathrm{MOD}$ は、直前の係数に1を加えて求めます。`dynamic_modint<-1>` の法は同じIDを使う全インスタンスで共有されます。別の法で新しいStirlingSecondを初期化すると、既存インスタンスの値の扱いにも影響します。
 
 ## コンストラクタ
 

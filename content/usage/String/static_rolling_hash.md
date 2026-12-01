@@ -1,6 +1,6 @@
 # 静的Rolling Hash
 
-[説明書の目次](../index.md) · [コード](../../../String/static_rolling_hash.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/String/static_rolling_hash.cpp)
+[説明書の目次](../index.md) · [コード](../../../String/static_rolling_hash.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/String/static_rolling_hash.cpp)
 
 文字列や整数列の双方向・二重Rolling Hashを保持し、部分列比較や回文判定を行います。構築後の列は変更しません。
 
@@ -349,7 +349,7 @@ rhとotherの区間一致判定
 int lcp_with(const StaticRollingHash& o,int l1,int r1,int l2,int r2) const;
 ```
 
-rhとotherのLCP長を返す
+`[l1,r1)` と `o` の `[l2,r2)` の最長共通接頭辞の長さを返します。先頭要素が異なればすぐに0を返します。
 
 **計算量**
 
@@ -377,7 +377,7 @@ int lcp(int l1,int r1,int l2,int r2) const;
 int lcs_with(const StaticRollingHash& o,int l1,int r1,int l2,int r2) const;
 ```
 
-rhとotherのLCS長を返す
+`[l1,r1)` と `o` の `[l2,r2)` の最長共通接尾辞の長さを返します。末尾要素が異なればすぐに0を返します。
 
 **計算量**
 

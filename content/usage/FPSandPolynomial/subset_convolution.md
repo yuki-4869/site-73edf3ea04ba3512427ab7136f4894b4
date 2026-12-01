@@ -19,6 +19,8 @@ template<class T> std::vector<T> subset_convolution(const std::vector<T>& f, con
 
 **計算量**　時間 $O((N+1)^2 2^N)$、追加領域 $O((N+1)2^N)$。
 
+ACLの `static_modint` では、要素数ごとの積を符号なし64ビット整数に加算し、法に応じてオーバーフローしない個数ごとに剰余を取ります。
+
 ## 使用例
 
 ```cpp

@@ -1,6 +1,6 @@
 # Virtual Tree
 
-[説明書の目次](../index.md) · [コード](../../../Tree/virtual_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/virtual_tree.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/virtual_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/3aea479b07d8c63bcf2d531bc104f7768bd114f2/Tree/virtual_tree.cpp)
 
 指定頂点と必要なLCAだけを含む圧縮木を構築します。
 
@@ -30,7 +30,9 @@ struct VirtualTreeResult;
 VirtualTreeResult VirtualTree(vector<ll> v, const vector<ll>& tin,const vector<ll>& dep,F lca);
 ```
 
-VirtualTreeResult{vertex,edge,root}を返します。頂点番号は元の木の番号。edgeは親→子のpairで、1辺は元の木のパスに対応します。重みは含めません。空入力はroot=-1、列は空です。
+`VirtualTreeResult{vertex,edge,root}` を返します。頂点番号は元の木の番号です。各辺は圧縮木に含まれる最も近い祖先から子への有向辺です。頂点列は `tin` 順、辺列は子の `tin` 順です。空入力では `root=-1` で、頂点列と辺列も空です。
+
+入力をDFS順に一度ソートし、隣り合う頂点のLCAで枝が分かれる位置を求めて、スタックで親子関係を確定します。
 
 **計算量**
 
@@ -49,9 +51,11 @@ VirtualTreeResult{vertex,edge,root}を返します。頂点番号は元の木の
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
 
 ```cpp
-HLD h(4); h.add_edge(0,1); h.add_edge(1,2); h.add_edge(1,3); h.build();
-auto t=VirtualTree(vl{2,3},vl(h.in.begin(),h.in.end()),vl(h.depth.begin(),h.depth.end()),[&](ll a,ll b){return h.lca(a,b);});
-assert(t.root==1 && t.vertex.size()==3 && t.edge.size()==2);
+graph g={{1,2},{0,4,5,6},{0,3},{2},{1},{1},{1}};
+HLD h(g);
+vl tin(h.in.begin(),h.in.end()), depth(h.depth.begin(),h.depth.end());
+auto t=VirtualTree(vl{1,3},tin,depth,[&](ll a,ll b){return h.lca(a,b);});
+assert(t.root==0 && (t.edge==vector<pair<ll,ll>>{{0,1},{0,3}}));
 ```
 
 ## メモリ

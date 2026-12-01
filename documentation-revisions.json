@@ -44,7 +44,7 @@
   "Snippets/segtree_custom.cpp": "2f1a7daff2eb4c73fccc270401b9e0ac481b6218",
   "String/aho_corasick.cpp": "8c5d6403e5bc08459074f5dd423e933f401d9745",
   "String/binary_string_order_set.cpp": "24ed6653dcba96d48464dd8da956fa7bec024333",
-  "String/dynamic_rolling_hash.cpp": "642f96f684e159a6a0cf97e32a7bf95fe796c4cd",
+  "String/dynamic_rolling_hash.cpp": "e09c1d3010493e07e31340e61628739a422943f6",
   "String/palindrome_radius.cpp": "c1b4b23490a0fb2e69f59e5f1a7f05b20ffef59c",
   "String/static_rolling_hash.cpp": "0d5754f141e9396054a027a909ebab0857e7a2bf",
   "String/trie_digits.cpp": "a13ce344307bfc06942365e76ffc0f4c9a2855e9",

@@ -25,7 +25,7 @@ using Cell = std::pair<int, int>;
 template<class CanStep> void run(std::span<const Cell> starts, CanStep&& can_step);
 ```
 
-`can_step(from,to)` が真の移動だけを使って探索し、前回の距離と経路を上書きします。コールバックは隣り合う盤内座標を受け取り、辺の向きに応じて答えを変えられます。
+`can_step(from,to)` が真の移動だけを使って探索し、前回の距離と経路を上書きします。コールバックは隣り合う盤内座標を受け取り、辺の向きに応じて答えを変えられます。隣接セルの内部添字は、現在のセルからの差分で求めます。
 
 **制約**
 

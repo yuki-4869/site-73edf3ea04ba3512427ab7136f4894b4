@@ -1,6 +1,6 @@
 # 動的連結性（オフライン）
 
-[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Graph/offline_dynamic_connectivity.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/Graph/offline_dynamic_connectivity.cpp)
 
 時刻ごとに追加・削除される無向辺について、連結判定をオフラインでまとめて処理します。
 
@@ -78,11 +78,11 @@ ll query(ll t,ll u,ll v);
 vector<ll> solve();
 ```
 
-全クエリの答えを登録ID順のvector<ll>で返します。連結なら1、非連結なら0です。
+全クエリの答えを登録ID順の `vector<ll>` で返します。連結なら1、非連結なら0です。クエリが少ない場合は、照会時刻を含む時間セグメント木のノードだけを走査します。
 
 **計算量**
 
-- O(N+T+I log T log N+C log N)。
+- $O(N+T+I\log(T+1)\log(N+1)+C\log(N+1))$。疎な照会向けの走査では、照会がある時刻の個数に比例する領域を追加で使います。
 
 ## 登録情報と巻き戻し用の型
 

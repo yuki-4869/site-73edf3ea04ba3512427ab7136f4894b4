@@ -10,7 +10,7 @@
 BoundedShortestPaths dial_shortest_paths( const std::vector<std::vector<std::pair<int,int>>>& edges, std::span<const int> starts, int max_edge );
 ```
 
-`max_edge` を重みの上限として多始点最短路を計算します。循環バケットを使い、上限が4096以上で実際にも重み4096以上の辺がある場合は radix heap に切り替えます。
+`max_edge` を重みの上限として多始点最短路を計算します。循環バケットを使い、上限が4096以上で実際にも重み4096以上の辺がある場合は radix heap に切り替えます。循環バケットに使う上限が31以上なら、空のバケットをビット集合で飛ばします。
 
 **制約**
 

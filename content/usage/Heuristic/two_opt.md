@@ -10,7 +10,7 @@
 template<class Distance> std::vector<int> nearest_neighbor_tour(int n, int start, Distance&& distance);
 ```
 
-`start` を先頭に、現在位置から未訪問の頂点で距離が最小のものを選び続けて初期巡回を作ります。同距離なら頂点番号が小さい方を先に選びます。
+`start` を先頭に、現在位置から未訪問の頂点で距離が最小のものを選び続けて初期巡回を作ります。未訪問の頂点だけを番号順に調べるので、同距離なら頂点番号が小さい方を先に選びます。
 
 **制約**
 

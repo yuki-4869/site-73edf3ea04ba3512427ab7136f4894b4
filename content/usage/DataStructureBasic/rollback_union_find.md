@@ -1,6 +1,6 @@
 # Rollback Union-Find
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureBasic/rollback_union_find.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DataStructureBasic/rollback_union_find.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureBasic/rollback_union_find.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/DataStructureBasic/rollback_union_find.cpp)
 
 経路圧縮を行わず、併合を履歴から取り消せるUnion-Findです。
 
@@ -195,11 +195,11 @@ void rollback_all();
 vector<vector<int>> groups() const;
 ```
 
-全連結成分を列挙
+各連結成分の頂点を昇順に列挙し、成分を代表頂点の昇順で返します。列挙中は確定した代表頂点を使い回すため、呼び出し後も巻き戻し履歴をそのまま使えます。
 
 **計算量**
 
-- O(N log N)。
+- $O(N+1)$ 時間、返り値を含めて $O(N+1)$ 領域。
 
 ## 履歴・親配列
 

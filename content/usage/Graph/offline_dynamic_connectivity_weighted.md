@@ -1,6 +1,6 @@
 # 動的連結性（重み付き・オフライン）
 
-[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity_weighted.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Graph/offline_dynamic_connectivity_weighted.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/offline_dynamic_connectivity_weighted.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/Graph/offline_dynamic_connectivity_weighted.cpp)
 
 辺の追加・削除に加え、頂点の値を変更し、各時刻の連結成分の和を取得します。
 
@@ -191,7 +191,7 @@ void erase(int idx, int s, int t);
 void update_weight(int idx, int v, long long w);
 ```
 
-時刻idxから頂点vの値をwへ代入します。加算ではありません。
+時刻 `idx` から頂点 `v` の値を `w` に設定します。同じ値の再代入では有効区間を区切りません。
 
 **計算量**
 
@@ -205,7 +205,7 @@ void update_weight(int idx, int v, long long w);
 void build();
 ```
 
-未終了の辺・頂点値の区間を時間セグメント木へ登録します。
+未終了の辺と頂点値の区間を時間セグメント木へ登録します。頂点値のうち構築時の初期値と等しい区間は、巻き戻しUnion-Findの初期値をそのまま使います。
 
 **計算量**
 

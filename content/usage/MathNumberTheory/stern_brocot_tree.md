@@ -49,7 +49,7 @@ Fraction lca(Fraction a, Fraction b);
 
 根からの経路の最長共通接頭辞をたどった頂点を既約分数で返します。
 
-**計算量**　$O(K_a+K_b+1)$
+**計算量**　$O(1+\min(K_a,K_b))$ 時間、追加領域 $O(1)$。両方の圧縮経路を先頭から生成し、最初に異なる箇所で止めます。
 
 ### ancestor
 
@@ -63,7 +63,7 @@ std::optional<Fraction> ancestor(Fraction fraction, long long depth);
 
 - `depth >= 0`
 
-**計算量**　$O(K+1)$
+**計算量**　$O(K+1)$ 時間、追加領域 $O(1)$。指定深さまでの経路だけをたどります。
 
 ### range
 
@@ -73,7 +73,7 @@ std::pair<Fraction,Fraction> range(Fraction fraction);
 
 `fraction` を根とする部分木に含まれる分数全体を開区間として返します。下限0を `{0,1}`、上限の正の無限大を `{1,0}` で表します。
 
-**計算量**　$O(K+1)$
+**計算量**　$O(K+1)$ 時間、追加領域 $O(1)$。
 
 ## 使用例
 

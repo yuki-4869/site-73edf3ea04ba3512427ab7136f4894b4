@@ -1,6 +1,6 @@
 # 動的重み付きWavelet Matrix
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureSegment/dynamic_weighted_wavelet_matrix.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DataStructureSegment/dynamic_weighted_wavelet_matrix.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureSegment/dynamic_weighted_wavelet_matrix.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/DataStructureSegment/dynamic_weighted_wavelet_matrix.cpp)
 
 各位置のキーと重みを保持し、キーの点更新と、区間内の順位・キー条件による重み和を求めます。
 
@@ -56,6 +56,8 @@ class DynamicWeightedWaveletMatrix;
 ## この実装の注意点
 
 内部の動的bit列はTreapであり、検索・更新の対数計算量は優先度の乱数に関する期待値です。sum_k_smallestの同一キーは位置の小さい方を先に取ります。k個の和は0<=k<=r-l、k番目の値は0<=k<r-lです。
+
+`set_value` は各段で値の書き換えと次の段の位置計算を同じ走査で行います。`sum_less`、`sum_equal`、`lower_bound_by_sum` は必要な順位と部分和を同じ経路から取得します。
 
 <a id="api-1"></a>
 

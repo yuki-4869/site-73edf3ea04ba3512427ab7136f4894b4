@@ -1,6 +1,6 @@
 # 拡張ユークリッド互除法
 
-[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/extended_euclid.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/MathNumberTheory/extended_euclid.cpp)
+[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/extended_euclid.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/MathNumberTheory/extended_euclid.cpp)
 
 Bézout係数、逆元、一次不定方程式、一次合同式を計算します。
 
@@ -20,7 +20,7 @@ a,b,c=方程式の係数、mod=正の法。
 Result extgcd(ll a,ll b);
 ```
 
-Result{g,x,y}を返し、a*x+b*y=g>=0を満たします。gはgcd(a,b)。
+`Result{g,x,y}` を返し、$ax+by=g$ を満たします。`g` は非負の最大公約数です。商と剰余は通常64ビット整数で計算し、`LLONG_MIN` を含む場合は128ビット整数を使います。係数の途中計算は常に128ビットです。
 
 **計算量**
 
@@ -56,7 +56,7 @@ aのmod逆元を [0,mod) で返し、存在しなければnullopt。
 optional<Diophantine> solve(ll a,ll b,ll c);
 ```
 
-a*x+b*y=cの解がなければnullopt。存在すればDiophantine{x,y,dx,dy,g}。一般解は(x+dx*t,y+dy*t)。
+a*x+b*y=cの解がなければnullopt。存在すればDiophantine{x,y,dx,dy,g}。一般解は `(x+dx*t,y+dy*t)` です。`a=LLONG_MIN` でも、最大公約数・解・刻み幅が `long long` に収まる場合に使えます。
 
 **計算量**
 

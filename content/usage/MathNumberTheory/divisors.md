@@ -1,6 +1,6 @@
 # 約数列挙
 
-[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/divisors.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/MathNumberTheory/divisors.cpp)
+[説明書の目次](../index.md) · [コード](../../../MathNumberTheory/divisors.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/453ac9bf4aec23eb1c5a7ebdf6aef5778fc1c2f7/MathNumberTheory/divisors.cpp)
 
 正の整数nの正の約数を昇順で返します。
 
@@ -12,11 +12,11 @@ D=約数個数。
 
 **共通の前提**
 
-- 推奨する利用範囲はn>=1。i*iがlong longを超えない範囲で使用。n=0はこの実装では空vector。
+- 正の約数を列挙する用途では `n >= 1`。 `n == 0` では空の配列を返します。
 
 ## この実装の注意点
 
-負数の処理も含まれますが、負の完全平方数では重複します。例えば-4は {-4,-2,-2,-1,1,2,2,4}。LLONG_MINのabsと、大きなnでのi*iのオーバーフローにも対応していません。
+素因数のべきの組み合わせから約数を生成して昇順に並べます。素因数を見つけるたびに未分解の値を小さくします。負数の結果には互換性のため重複が残り、例えば `-4` では `{-4,-2,-2,-1,1,2,2,4}` です。`LLONG_MIN` の場合は `long long` に収まる値だけを返します。
 
 ## get_divisors
 

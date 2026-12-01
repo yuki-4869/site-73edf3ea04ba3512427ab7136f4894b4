@@ -1139,5 +1139,145 @@
     "description": "整数座標の点列をすべて含む最小の円を求め、円周上の点も判定できます。",
     "category": "幾何",
     "categoryId": "Geometry"
+  },
+  {
+    "title": "整数キーの連想配列（IntHashMap）",
+    "path": "DataStructureBasic/int_hash_map.cpp",
+    "description": "整数キーを値に対応付けるハッシュ表です。未登録キーの検索、登録、削除に使います。",
+    "category": "基礎データ構造",
+    "categoryId": "DataStructureBasic"
+  },
+  {
+    "title": "非可換群の重み付きUnion-Find",
+    "path": "DataStructureBasic/group_union_find.cpp",
+    "description": "可逆行列や置換など、積の順序が重要なポテンシャルをUnion-Findで管理します。",
+    "category": "基礎データ構造",
+    "categoryId": "DataStructureBasic"
+  },
+  {
+    "title": "区間ソート・区間積（SortableSegmentTree）",
+    "path": "DataStructureSegment/sortable_segment_tree.cpp",
+    "description": "キーと値の組を区間ごとに並べ替え、現在の並び順で区間積を取得します。",
+    "category": "区間データ構造",
+    "categoryId": "DataStructureSegment"
+  },
+  {
+    "title": "点追加・矩形アフィン更新・矩形和（KD木）",
+    "path": "Geometry/rectangle_affine_kd_tree.cpp",
+    "description": "登録済みの座標に点を追加し、矩形内にある有効点の値を一括更新・集計します。",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
+    "title": "オフラインの矩形加算・矩形和",
+    "path": "Geometry/rectangle_add_rectangle_sum.cpp",
+    "description": "空の整数格子に矩形加算をすべて行った後、指定された矩形ごとの総和を求めます。",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
+    "title": "彩色数",
+    "path": "Graph/chromatic_number.cpp",
+    "description": "小さな無向グラフの頂点を、隣接する頂点同士が異なる色になるように塗る最小色数を求めます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "K本の最短歩道",
+    "path": "Graph/k_shortest_walks.cpp",
+    "description": "有向グラフの始点から終点までのウォークを、長さが短いものから最大K本数えます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "有向最小全域木",
+    "path": "Graph/directed_mst.cpp",
+    "description": "指定した根から全頂点へ到達できる有向全域木のうち、総費用が最小の木を求めます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "辺追加に伴うSCC併合時刻",
+    "path": "Graph/incremental_scc.cpp",
+    "description": "有向辺を順に追加し、各辺が初めて強連結成分の内部に入る時刻を一括計算します。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "有向オイラー閉路の個数",
+    "path": "Graph/eulerian_circuit_count.cpp",
+    "description": "有向グラフの全辺をちょうど一度通る閉路を、巡回シフトを同一視して数えます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "動的な森の部分木加算・部分木和",
+    "path": "Tree/dynamic_subtree_add_sum.cpp",
+    "description": "辺を追加・削除できる無向森で、親の向きを指定して部分木への加算と部分木和を処理します。",
+    "category": "木",
+    "categoryId": "Tree"
+  },
+  {
+    "title": "根付き木の転倒費用最小順序",
+    "path": "Tree/minimum_inversion_tree_order.cpp",
+    "description": "親が子より先に現れる頂点順のうち、先行頂点と後続頂点の組ごとの費用を最小にします。",
+    "category": "木",
+    "categoryId": "Tree"
+  },
+  {
+    "title": "相異なる部分列の数",
+    "path": "String/distinct_subsequence_count.cpp",
+    "description": "添字を選ぶ方法が異なっても、得られる列が同じなら1通りとして数えます。",
+    "category": "文字列",
+    "categoryId": "String"
+  },
+  {
+    "title": "接頭辞と部分区間のLCS",
+    "path": "String/prefix_substring_lcs.cpp",
+    "description": "片方の文字列の接頭辞ともう片方の部分区間について、最長共通部分列の長さをまとめて求めます。",
+    "category": "文字列",
+    "categoryId": "String"
+  },
+  {
+    "title": "素数法の最小原始根",
+    "path": "MathNumberTheory/primitive_root.cpp",
+    "description": "素数法の乗法群を生成する最小の整数を求めます。",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "平方因子を持たない整数の個数",
+    "path": "MathNumberTheory/counting_squarefrees.cpp",
+    "description": "1以上N以下の整数のうち、素数の平方で割り切れないものを数えます。",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "特性多項式",
+    "path": "LinearAlgebra/characteristic_polynomial.cpp",
+    "description": "正方行列Aの特性多項式 det(xI−A) を求めます。",
+    "category": "線形代数",
+    "categoryId": "LinearAlgebra"
+  },
+  {
+    "title": "任意の法の行列式",
+    "path": "LinearAlgebra/matrix_det_arbitrary_mod.cpp",
+    "description": "合成数も含む任意の正の法で、整数行列の行列式を求めます。",
+    "category": "線形代数",
+    "categoryId": "LinearAlgebra"
+  },
+  {
+    "title": "疎な形式的冪級数",
+    "path": "FPSandPolynomial/sparse_fps.cpp",
+    "description": "非零項が少ない形式的冪級数に対して、逆数・対数・指数・整数乗・平方根を求めます。",
+    "category": "FPS・多項式・畳み込み",
+    "categoryId": "FPSandPolynomial"
+  },
+  {
+    "title": "等比数列上の多点評価・補間",
+    "path": "FPSandPolynomial/geometric_multipoint.cpp",
+    "description": "点列 first・first×ratio・first×ratio²・… における多項式の値を一括評価し、値の列から係数を復元します。",
+    "category": "FPS・多項式・畳み込み",
+    "categoryId": "FPSandPolynomial"
   }
 ]

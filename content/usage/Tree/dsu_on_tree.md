@@ -1,6 +1,6 @@
 # DSU on Tree
 
-[説明書の目次](../index.md) · [コード](../../../Tree/dsu_on_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/dsu_on_tree.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/dsu_on_tree.cpp)
 
 部分木の頂点を追加・削除するコールバックで、全頂点の部分木クエリをまとめて処理します。
 
@@ -12,7 +12,7 @@ add(v)=頂点を追加、del(v)=頂点を削除、answer(v)=部分木全体が�
 
 **共通の前提**
 
-- N>=1、gは無向木。構築時とrun時に同じrootを指定。add/delは対になる操作で、run前の管理状態は空にします。
+- 頂点0始まり、N>=1。gは各辺を両方向に登録した無向木で、`graph` または `Graph`。辺重みは使いません。構築時とrun時に同じrootを指定。add/delは対になる操作で、run前の管理状態は空にします。
 
 ## 型・テンプレート引数
 
@@ -27,14 +27,15 @@ struct DSUonTree;
 ## コンストラクタ
 
 ```cpp
-DSUonTree(vector<vector<ll>> g,ll root=0);
+DSUonTree(graph g,ll root=0);
+DSUonTree(const Graph& g,ll root=0);
 ```
 
 無向木 `g` を `root` で根付け、Euler 順・部分木サイズ・heavy child を前計算します。
 
 **計算量**
 
-- $O(N)$。隣接リストを引数で受け取った後、内部へムーブします。元のリストが不要なら `DSUonTree(std::move(g),root)` で渡せます。
+- $O(N)$。`graph` は値渡しです。元のリストが不要なら `DSUonTree(std::move(g),root)` で渡せます。`Graph` は隣接頂点を取り出して内部に保持します。
 
 ## DSUonTree::run
 
@@ -66,10 +67,11 @@ void run(Add add,Del del,Ans answer,ll root=0);
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
 
 ```cpp
-graph g={{1,2},{0},{0}}; DSUonTree d(g);
+Graph g={{{1,8},{2,4}},{{0,8}},{{0,4}}};
+DSUonTree d(g,1);
 ll cnt=0; vl ans(3);
-d.run([&](ll v){cnt++;},[&](ll v){cnt--;},[&](ll v){ans[v]=cnt;});
-assert((ans==vl{3,1,1}));
+d.run([&](ll v){cnt++;},[&](ll v){cnt--;},[&](ll v){ans[v]=cnt;},1);
+assert((ans==vl{2,3,1}));
 ```
 
 ## メモリ
@@ -78,6 +80,6 @@ O(N)。
 
 ## 使用例の確認状況
 
-GCC 13.3.0、`-std=c++23` とACLで、掲載例のコンパイル・実行および `assert` の成功を確認しました。
+C++23とACLで、`graph` 版と `Graph` 版のコンパイル・実行を確認しました。
 
 元コードの未修正時の結果・検証条件は [C++23での確認結果](../validation.md) を参照してください。

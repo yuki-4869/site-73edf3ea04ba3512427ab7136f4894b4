@@ -34,6 +34,7 @@ HEADERS = {
     'Geometry/manhattan_mst.cpp':['atcoder/dsu'],
     'String/run_enumerate.cpp':['atcoder/string'],
     'DataStructureSegment/segtree_wrappers.cpp':['atcoder/segtree'],
+    'DataStructureSegment/sortable_segment_tree.cpp':['atcoder/segtree'],
     'DataStructureSegment/lazy_segtree_wrappers.cpp':['atcoder/lazysegtree'],
     'Snippets/segtree_custom.cpp':['atcoder/segtree'],
     'Snippets/lazy_segtree_custom.cpp':['atcoder/lazysegtree'],
@@ -48,8 +49,12 @@ PASTE_DEPENDENCIES = {
     'Graph/incremental_minimum_spanning_forest.cpp':'Tree/link_cut_tree.cpp',
     'Graph/spanning_tree_count.cpp':'LinearAlgebra/matrix_det_inverse.cpp',
     'Tree/tree_contour_sum.cpp':'Tree/centroid_decomposition.cpp',
+    'Graph/eulerian_circuit_count.cpp':'Graph/spanning_tree_count.cpp',
+    'MathNumberTheory/primitive_root.cpp':'MathNumberTheory/miller_rabin_pollard_rho.cpp',
+    'FPSandPolynomial/sparse_fps.cpp':'MathNumberTheory/modular_sqrt.cpp',
 }
 FPS_EXTENSIONS = {
+    'FPSandPolynomial/geometric_multipoint.cpp',
     'FPSandPolynomial/bostan_mori.cpp',
     'FPSandPolynomial/multipoint.cpp',
     'FPSandPolynomial/polynomial_product.cpp',
@@ -121,8 +126,10 @@ def translation(path,template,example=False):
     if template=='codecf':
         prefix=''.join('#include <'+h+'>\n' for h in HEADERS.get(path,[]))+prefix
     text=implementation(path)
-    if path in PASTE_DEPENDENCIES:
-        text=implementation(PASTE_DEPENDENCIES[path])+'\n'+text
+    dependency=PASTE_DEPENDENCIES.get(path)
+    while dependency:
+        text=implementation(dependency)+'\n'+text
+        dependency=PASTE_DEPENDENCIES.get(dependency)
     if path in FPS_EXTENSIONS:
         text=implementation('FPSandPolynomial/fps.cpp')+'\n'+text
     code=basic(path)

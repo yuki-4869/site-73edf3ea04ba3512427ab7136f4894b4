@@ -1,5 +1,24 @@
 # C++23での確認結果
 
+## Library Checker対応20分野と木の隣接リスト入力（2026-12-02）
+
+公開コードは [Algorithm 8f9371e](https://github.com/yuki-4869/Algorithm/tree/8f9371e8e06f50b54b36739273abaf4c34c8f5d1) です。
+
+| 分野 | 追加したライブラリ |
+| --- | --- |
+| データ構造・平面クエリ | [整数キーの連想配列](DataStructureBasic/int_hash_map.md)、[非可換群の重み付きUnion-Find](DataStructureBasic/group_union_find.md)、[区間ソート・区間積](DataStructureSegment/sortable_segment_tree.md)、[点追加・矩形アフィン更新・矩形和](Geometry/rectangle_affine_kd_tree.md)、[オフラインの矩形加算・矩形和](Geometry/rectangle_add_rectangle_sum.md) |
+| グラフ | [彩色数](Graph/chromatic_number.md)、[K本の最短歩道](Graph/k_shortest_walks.md)、[有向最小全域木](Graph/directed_mst.md)、[辺追加に伴うSCC併合時刻](Graph/incremental_scc.md)、[有向オイラー閉路の個数](Graph/eulerian_circuit_count.md) |
+| 木 | [動的な森の部分木加算・部分木和](Tree/dynamic_subtree_add_sum.md)、[根付き木の転倒費用最小順序](Tree/minimum_inversion_tree_order.md) |
+| 文字列・数列 | [相異なる部分列の数](String/distinct_subsequence_count.md)、[接頭辞と部分区間のLCS](String/prefix_substring_lcs.md) |
+| 数論・線形代数 | [素数法の最小原始根](MathNumberTheory/primitive_root.md)、[平方因子を持たない整数の個数](MathNumberTheory/counting_squarefrees.md)、[特性多項式](LinearAlgebra/characteristic_polynomial.md)、[任意の法の行列式](LinearAlgebra/matrix_det_arbitrary_mod.md) |
+| 多項式 | [疎な形式的冪級数](FPSandPolynomial/sparse_fps.md)、[等比数列上の多点評価・補間](FPSandPolynomial/geometric_multipoint.md) |
+
+[重心分解](Tree/centroid_decomposition.md)、[DSU on Tree](Tree/dsu_on_tree.md)、[木の距離別頂点対数](Tree/tree_distance_frequency.md) は `Graph` を直接受け付けます。距離は辺数を数えます。
+
+- Library Checkerの公開25題・572ケースをC++23でローカル実行し、[公開テストの公式チェッカー](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3)で出力を照合しました。疎な形式的冪級数は5題、等比数列上の多点評価・補間は2題を確認しています。
+- 変更した23本の末尾使用例を `code`・`codet`・`codecf` で、詳細ページの使用例を `code` で実行し、計92件を確認しました。
+- UBSanを有効にして、区間ソート中の非可換な積、負座標と同じ座標の追加、零重みの閉路、負辺を含む有向全域木、動的な森、部分列の添字間隔、合成数・大きな法の行列式などを小入力の愚直解と比較しました。疎な形式的冪級数では法998244353・1000000007でも照合しています。
+
 ## 隣接リスト入力と新規20分野（2026-12-01）
 
 公開コードは [`182e499`](https://github.com/yuki-4869/Algorithm/tree/182e499813c3a16d83bdb4d03a7e1c7e6de25523) です。既存19本に、基本テンプレートの `graph` または `Graph` を渡せる構築・呼び出し方を追加しました。

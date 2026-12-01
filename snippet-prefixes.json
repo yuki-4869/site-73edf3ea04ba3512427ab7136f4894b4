@@ -800,5 +800,134 @@
       "最小包含円",
       "minimum_enclosing_circle"
     ]
+  },
+  "DataStructureBasic/group_union_find.cpp": {
+    "name": "GroupUnionFind",
+    "prefix": [
+      "GroupUnionFind",
+      "group_union_find"
+    ]
+  },
+  "DataStructureBasic/int_hash_map.cpp": {
+    "name": "IntHashMap",
+    "prefix": [
+      "IntHashMap",
+      "int_hash_map"
+    ]
+  },
+  "DataStructureSegment/sortable_segment_tree.cpp": {
+    "name": "SortableSegmentTree",
+    "prefix": [
+      "SortableSegmentTree",
+      "sortable_segment_tree"
+    ]
+  },
+  "FPSandPolynomial/geometric_multipoint.cpp": {
+    "name": "geometric_multipoint_evaluation",
+    "prefix": [
+      "geometric_multipoint_evaluation",
+      "geometric_multipoint"
+    ]
+  },
+  "FPSandPolynomial/sparse_fps.cpp": {
+    "name": "sparse_fps",
+    "prefix": [
+      "sparse_fps"
+    ]
+  },
+  "Geometry/rectangle_add_rectangle_sum.cpp": {
+    "name": "rectangle_add_rectangle_sum",
+    "prefix": [
+      "rectangle_add_rectangle_sum"
+    ]
+  },
+  "Geometry/rectangle_affine_kd_tree.cpp": {
+    "name": "RectangleAffineKDTree",
+    "prefix": [
+      "RectangleAffineKDTree",
+      "rectangle_affine_kd_tree"
+    ]
+  },
+  "Graph/chromatic_number.cpp": {
+    "name": "chromatic_number",
+    "prefix": [
+      "chromatic_number"
+    ]
+  },
+  "Graph/directed_mst.cpp": {
+    "name": "directed_mst",
+    "prefix": [
+      "directed_mst"
+    ]
+  },
+  "Graph/eulerian_circuit_count.cpp": {
+    "name": "eulerian_circuit_count",
+    "prefix": [
+      "eulerian_circuit_count"
+    ]
+  },
+  "Graph/incremental_scc.cpp": {
+    "name": "incremental_scc_times",
+    "prefix": [
+      "incremental_scc_times",
+      "incremental_scc"
+    ]
+  },
+  "Graph/k_shortest_walks.cpp": {
+    "name": "k_shortest_walks",
+    "prefix": [
+      "k_shortest_walks"
+    ]
+  },
+  "LinearAlgebra/characteristic_polynomial.cpp": {
+    "name": "characteristic_polynomial",
+    "prefix": [
+      "characteristic_polynomial"
+    ]
+  },
+  "LinearAlgebra/matrix_det_arbitrary_mod.cpp": {
+    "name": "matrix_det_arbitrary_mod",
+    "prefix": [
+      "matrix_det_arbitrary_mod"
+    ]
+  },
+  "MathNumberTheory/counting_squarefrees.cpp": {
+    "name": "count_squarefrees",
+    "prefix": [
+      "count_squarefrees",
+      "counting_squarefrees"
+    ]
+  },
+  "MathNumberTheory/primitive_root.cpp": {
+    "name": "primitive_root_prime",
+    "prefix": [
+      "primitive_root_prime",
+      "primitive_root"
+    ]
+  },
+  "String/distinct_subsequence_count.cpp": {
+    "name": "distinct_subsequence_count",
+    "prefix": [
+      "distinct_subsequence_count"
+    ]
+  },
+  "String/prefix_substring_lcs.cpp": {
+    "name": "prefix_substring_lcs",
+    "prefix": [
+      "prefix_substring_lcs"
+    ]
+  },
+  "Tree/dynamic_subtree_add_sum.cpp": {
+    "name": "DynamicSubtreeAddSum",
+    "prefix": [
+      "DynamicSubtreeAddSum",
+      "dynamic_subtree_add_sum"
+    ]
+  },
+  "Tree/minimum_inversion_tree_order.cpp": {
+    "name": "minimum_inversion_tree_order",
+    "prefix": [
+      "minimum_inversion_tree_order"
+    ]
   }
 }

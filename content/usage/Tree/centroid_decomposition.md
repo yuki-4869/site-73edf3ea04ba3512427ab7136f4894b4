@@ -17,12 +17,13 @@ using ll = long long;
 using vl = vector<ll>;
 using pll = pair<ll,ll>;
 using graph = vector<vl>;
+using Graph = vector<vector<pll>>;
 ```
 
-- 入力gは、頂点番号 `0..N-1` の重みなし無向木です。NはINT_MAX以下とします。
-- 各辺u-vは `g[u]` にv、`g[v]` にuをそれぞれ1回入れます。自己辺・多重辺・サイクル・非連結な入力は使えません。
+- 入力gは、頂点番号 `0..N-1` の無向木です。`graph` または `Graph` を渡せます。NはINT_MAX以下とします。
+- 各辺u-vは `g[u]` にv、`g[v]` にuをそれぞれ1回入れます。`Graph` の要素は `{隣接頂点, 辺重み}` です。自己辺・多重辺・サイクル・非連結な入力は使えません。
 - 空の木と1頂点の木にも対応します。
-- 距離は元の木における辺数で、llを使います。辺重み・頂点重み・森には対応しません。
+- 距離は元の木における辺数で、型は `ll` です。`Graph` の辺重みは計算に使いません。分解は頂点数を基準に行います。
 - 元の隣接リストは変更せず、構築後に参照も保持しません。入力の寿命や後の変更に依存しません。
 - 重心が2個ある成分では、どちらを選ぶかは保証しません。隣接リストの順序によって有効な別の分解になる場合があります。
 - 各段階で、頂点数Kの成分から重心を除いた後の各成分は高々floor(K/2)頂点です。
@@ -36,19 +37,20 @@ using graph = vector<vl>;
 
 ```cpp
 CentroidDecomposition cd;
-CentroidDecomposition cd(g);
+CentroidDecomposition cd(g); // graph または Graph
 ```
 
 既定構築では頂点数0の空状態です。gを渡す構築では、その場で分解と距離の前計算を行います。
 非空なら重心木の根は1個で、元の全頂点が重心木にも1回ずつ現れます。
 
 **計算量**：既定構築はO(1)。gを渡す構築はO(N log N)時間・領域で、Nが0または1ならO(1)です。
-元の入力の領域はO(N)です。分解の作業領域はO(N)、結果の距離一覧を含む保持領域はO(N log N)です。
+`Graph` の場合は内部で辺の接続だけを取り出します。元の入力の領域とこの変換の領域はそれぞれO(N)です。分解の作業領域はO(N)、結果の距離一覧を含む保持領域はO(N log N)です。
 
 ## build
 
 ```cpp
 void cd.build(const graph& g);
+void cd.build(const Graph& g);
 ```
 
 引数gの木で分解結果を置き換えます。既定構築後の初回構築にも使用できます。返り値はありません。
@@ -108,6 +110,16 @@ const vector<pll>& cd.ancestors(ll v) const;
 `const auto& path=cd.ancestors(v);` はコピーせず内部のvectorを参照します。
 
 ## 使用例
+
+次の例では `Graph` の辺重みに関係なく、祖先重心までの距離を辺数で数えます。
+
+```cpp
+Graph weighted={{{1,100}},{{0,100},{2,-5}},{{1,-5}}};
+CentroidDecomposition weighted_cd(weighted);
+assert((weighted_cd.ancestors(0).front()==pll{1,1}));
+weighted_cd.build(weighted);
+assert(weighted_cd.size()==3);
+```
 
 実装をグローバルに貼り付け、以下をmain内などで実行します。
 追加済み頂点がないときは-1を返し、頂点の追加と最近傍距離の取得をそれぞれO(log N)で行う例です。

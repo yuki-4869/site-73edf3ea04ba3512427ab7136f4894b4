@@ -1,6 +1,6 @@
 # 木の直径・最遠距離
 
-[説明書の目次](../index.md) · [コード](../../../Tree/tree_diameter.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/a2ef08353465224c5de4c272b476e42956374895/Tree/tree_diameter.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/tree_diameter.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/tree_diameter.cpp)
 
 木の直径・中心・各頂点からの最遠距離を前計算します。
 
@@ -287,6 +287,8 @@ weighted[1].push_back({2,0}); weighted[2].push_back({1,0});
 WeightedTreeDiameter w(weighted);
 assert((w.get_centers()==vl{0,1,2}));
 ```
+
+重み付き・重みなしのどちらも走査領域を使い回し、直径の経路を復元する走査でのみ親を保存します。
 
 ## メモリ
 

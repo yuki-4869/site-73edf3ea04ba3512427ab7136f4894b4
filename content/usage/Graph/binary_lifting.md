@@ -1,6 +1,6 @@
 # Binary Lifting
 
-[説明書の目次](../index.md) · [コード](../../../Graph/binary_lifting.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Graph/binary_lifting.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/binary_lifting.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Graph/binary_lifting.cpp)
 
 関数fによる繰り返し遷移と、各遷移で得る値の集約をダブリングで求めます。
 
@@ -47,7 +47,7 @@ vからk回進んだ頂点と、そのk回の値を順番にopで集約した結
 
 **計算量**
 
-- O(log k)、最大64段。
+- $O(1+\operatorname{popcount}(k))$。立っているビットを下位から処理します。
 
 ## BinaryLifting::jump
 
@@ -55,11 +55,11 @@ vからk回進んだ頂点と、そのk回の値を順番にopで集約した結
 ll jump(ll v,unsigned long long k);
 ```
 
-query(v,k).first、すなわちk回後の頂点を返します。
+k回後の頂点を返します。移動先の表だけを読みます。
 
 **計算量**
 
-- O(log k)。
+- $O(1+\operatorname{popcount}(k))$。
 
 ## BinaryLifting::prod
 
@@ -67,11 +67,11 @@ query(v,k).first、すなわちk回後の頂点を返します。
 T prod(ll v,unsigned long long k);
 ```
 
-query(v,k).second、すなわちk回分の集約値を返します。
+k回分の集約値を返します。
 
 **計算量**
 
-- O(log k)。
+- $O(1+\operatorname{popcount}(k))$。
 
 ## 前計算表
 

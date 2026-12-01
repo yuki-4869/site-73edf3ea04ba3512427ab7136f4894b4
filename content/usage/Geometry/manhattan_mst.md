@@ -12,6 +12,8 @@ ManhattanMSTResult manhattan_mst(const std::vector<std::pair<long long,long long
 
 `points[i]={x,y}` は頂点 `i` の座標です。同座標の入力は別々の頂点として扱います。座標変換と掃き出しで候補辺を絞り、Kruskal 法で全域木を構成します。
 
+座標の絶対値がすべて $\lfloor\mathrm{LLONG\_MAX}/4\rfloor$ 以下なら候補辺の計算に符号付き64ビット整数を使います。広い座標範囲では符号付き128ビット整数を使い、総重みはどちらでも `__int128` で返します。
+
 **制約**
 
 - 点数は `INT_MAX` 以下。各座標は `long long` の全範囲。

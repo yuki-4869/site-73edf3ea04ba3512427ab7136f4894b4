@@ -18,6 +18,8 @@ std::vector<int> maximum_independent_set(int n, const std::vector<std::pair<int,
 
 **計算量**　時間 $O(M+2^{\lceil N/2\rceil})$、領域 $O(N+2^{\lceil N/2\rceil})$。
 
+頂点を左右に分けます。右側の各部分集合で選べる最大個数を前計算し、左側の探索では、残り候補を全て選んでも最良値を超えない枝を打ち切ります。
+
 ## 使用例
 
 ```cpp

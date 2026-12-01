@@ -1,6 +1,6 @@
 # DSU on Tree
 
-[説明書の目次](../index.md) · [コード](../../../Tree/dsu_on_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/dsu_on_tree.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/dsu_on_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/dsu_on_tree.cpp)
 
 部分木の頂点を追加・削除するコールバックで、全頂点の部分木クエリをまとめて処理します。
 
@@ -34,7 +34,7 @@ DSUonTree(vector<vector<ll>> g,ll root=0);
 
 **計算量**
 
-- O(N)。
+- $O(N)$。隣接リストを引数で受け取った後、内部へムーブします。元のリストが不要なら `DSUonTree(std::move(g),root)` で渡せます。
 
 ## DSUonTree::run
 

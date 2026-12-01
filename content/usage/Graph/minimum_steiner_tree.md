@@ -20,6 +20,8 @@ std::optional<SteinerTreeResult> minimum_steiner_tree( int n, const std::vector<
 
 **計算量**　異なる指定頂点数 $K$ として、時間 $O(3^K N+2^K(N+M)\log(N+M+2))$、領域 $O(2^K N+M)$。
 
+指定頂点集合を2つに分ける際は左右の入れ替えを省きます。各集合の最短路計算では有限の暫定距離をまとめてヒープ化し、その領域を使い回します。
+
 ### SteinerTreeResult
 
 ```cpp

@@ -1,6 +1,6 @@
 # Cartesian Tree
 
-[説明書の目次](../index.md) · [コード](../../../Tree/cartesian_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/cartesian_tree.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/cartesian_tree.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/cartesian_tree.cpp)
 
 配列の添字順を中間順序とし、親の値が子以下であるCartesian Treeを構築します。
 
@@ -41,7 +41,7 @@ CartesianTree();
 CartesianTree(const vector<T>& v);
 ```
 
-`v` の各位置を頂点とする最小 Cartesian Tree を構築します。
+`v` の各位置を頂点とする最小 Cartesian Tree を構築します。新しい頂点を挿入する際は、直前の頂点から親をたどって接続先を探します。
 
 **計算量**
 

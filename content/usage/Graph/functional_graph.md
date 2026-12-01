@@ -1,6 +1,6 @@
 # Functional Graph
 
-[説明書の目次](../index.md) · [コード](../../../Graph/functional_graph.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Graph/functional_graph.cpp)
+[説明書の目次](../index.md) · [コード](../../../Graph/functional_graph.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Graph/functional_graph.cpp)
 
 各頂点の出次数が1である有向グラフについて、到達するサイクルとそこまでの距離を前計算します。
 
@@ -60,7 +60,7 @@ FunctionalGraph(const vl& _to);
 void build(const vl& _to);
 ```
 
-toから全情報を再構築します。
+toから全情報を再構築します。入次数が0になった頂点を順に取り除いて閉路を特定し、除いた順序の逆順に移動先から流入先と距離を求めます。
 
 **計算量**
 

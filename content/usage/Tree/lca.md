@@ -1,6 +1,6 @@
 # LCA
 
-[説明書の目次](../index.md) · [コード](../../../Tree/lca.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/lca.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/lca.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/lca.cpp)
 
 木の最小共通祖先、パスの距離、k番目の頂点をダブリングで求めます。
 
@@ -108,7 +108,7 @@ v から k 個上の祖先、存在しなければ -1
 
 **計算量**
 
-- O(log N)。
+- $O(1+\operatorname{popcount}(k))$。範囲外の `k` は $O(1)$ で判定します。
 
 <a id="api-5"></a>
 
@@ -122,7 +122,7 @@ N 頂点で初期化 0-index
 
 **計算量**
 
-- O(N log N)。
+- $O(\log(N+1))$。深さを揃えた後、その深さから到達できるダブリングの段だけを調べます。
 
 <a id="api-6"></a>
 

@@ -1,6 +1,6 @@
 # 座標圧縮 — Zip
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureBasic/coordinate_compression.cpp) · [確認対象の改訂版](https://github.com/yuki-4869/Algorithm/blob/0eacd5e38b1bf98e3870a77821d54cee82f011e0/DataStructureBasic/coordinate_compression.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureBasic/coordinate_compression.cpp) · [確認対象の改訂版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/DataStructureBasic/coordinate_compression.cpp)
 
 値を比較順に並べ、同値のものを1種類にまとめて0-indexedの番号を割り当てます。
 整数だけでなく、pair・tuple・stringや、独自の比較器で順序を定義した型も扱えます。
@@ -287,13 +287,13 @@ std::vector<std::pair<int,int>> zip2d(const std::vector<std::pair<X,Y>>& a,
                                     CompareX cx = CompareX{}, CompareY cy = CompareY{});
 ```
 
-zipは表の構築も行い、aの各値の圧縮番号を返します。入力した値はすべて登録するため、未登録値の問題はありません。
+入力 `a` の各値を圧縮し、元の入力順で番号を返します。比較器の順序に添字を並べ、先頭から走査して同値の要素に同じ番号を割り当てます。
 
 zip2dはpairの第一成分・第二成分を独立に圧縮します。`Zip<pair<X,Y>>` によるpair全体の辞書順圧縮とは、番号の意味が異なります。各軸の比較器も指定できます。
 
 **計算量**
 
-- O(M log M)。追加メモリO(M)。
+- 時間 $O(M\log(M+1))$、追加領域 $O(M)$。入力が比較器の順に整列済みなら `zip` は $O(M)$ 時間です。
 
 <a id="example"></a>
 

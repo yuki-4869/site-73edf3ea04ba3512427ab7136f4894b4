@@ -19,6 +19,8 @@ std::vector<int> dominator_tree(const std::vector<std::vector<int>>& graph, int 
 
 **計算量**　時間 $O((N+M)\log(N+1))$、領域 $O(N+M)$。
 
+始点から到達できる頂点の入辺を連続領域に置き、半支配頂点ごとの処理待ちは添字配列で管理します。
+
 ## 使用例
 
 ```cpp

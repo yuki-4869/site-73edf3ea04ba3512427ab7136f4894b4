@@ -1,6 +1,6 @@
 # 重み付きUnion-Find
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureBasic/weighted_union_find.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DataStructureBasic/weighted_union_find.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureBasic/weighted_union_find.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/DataStructureBasic/weighted_union_find.cpp)
 
 差分制約 potential[b]-potential[a]=w を管理するUnion-Findです。
 
@@ -68,11 +68,11 @@ explicit WeightedUnionFind(int n);
 int leader(int a);
 ```
 
-a の代表元を返す )
+`a` の代表元を返します。
 
 **計算量**
 
-- 償却 O(alpha(N)。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-3"></a>
 
@@ -86,7 +86,7 @@ potential[a]-potential[leader(a)]を返します。
 
 **計算量**
 
-- ならしO(alpha(N))。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-4"></a>
 
@@ -104,7 +104,7 @@ int merge(int a, int b, T w);
 
 **計算量**
 
-- ならしO(alpha(N))。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-5"></a>
 
@@ -114,11 +114,11 @@ int merge(int a, int b, T w);
 bool same(int a, int b);
 ```
 
-a,b が同じ連結成分なら true )
+`a` と `b` が同じ連結成分なら `true` を返します。
 
 **計算量**
 
-- 償却 O(alpha(N)。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-6"></a>
 
@@ -128,11 +128,11 @@ a,b が同じ連結成分なら true )
 int size(int a);
 ```
 
-a の属する連結成分のサイズ )
+`a` が属する連結成分の頂点数を返します。
 
 **計算量**
 
-- 償却 O(alpha(N)。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-7"></a>
 
@@ -150,7 +150,7 @@ potential[b]-potential[a]を返します。
 
 **計算量**
 
-- ならしO(alpha(N))。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-8"></a>
 
@@ -164,7 +164,7 @@ bool consistent(int a, int b, T w);
 
 **計算量**
 
-- ならしO(alpha(N))。
+- 償却 $O(\alpha(N))$。
 
 <a id="api-9"></a>
 
@@ -174,13 +174,15 @@ bool consistent(int a, int b, T w);
 vector<vector<int>> groups();
 ```
 
-全連結成分を列挙)
+全連結成分を列挙します。
 
 **計算量**
 
-- O(N alpha(N)。
+- $O(N\alpha(N))$。
 
 ## ポテンシャルと親配列
+
+`merge`、`diff`、`consistent` は各頂点の根を求めた際に経路圧縮で更新されたポテンシャルを使います。
 
 `n` は頂点数、`parent_or_size[v]` は根なら成分サイズの負値、それ以外なら親です。`diff_weight[v]` は親から `v` までのポテンシャル差で、経路圧縮で値が更新されます。代表元からのポテンシャルは `weight(v)`、2頂点間の差は `diff(a,b)` で取得します。
 

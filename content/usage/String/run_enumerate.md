@@ -16,7 +16,7 @@ std::vector<std::tuple<int,int,int>> enumerate_runs(std::string_view s);
 
 - 長さは `INT_MAX` 未満。`codecf` では `<atcoder/string>` を追加。
 
-**計算量**　時間・領域 $O(N\log(N+1))$。
+**計算量**　時間 $O(N\log(N+1))$、追加領域 $O(N)$。前後方向の共通長は、短い一致を直接調べ、長い一致をLCP配列のブロックRMQで求めます。結果は周期・左端・右端の順に整列して返します。
 
 ## 使用例
 

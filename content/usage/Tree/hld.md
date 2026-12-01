@@ -1,6 +1,6 @@
 # Heavy-Light Decomposition
 
-[説明書の目次](../index.md) · [コード](../../../Tree/hld.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/Tree/hld.cpp)
+[説明書の目次](../index.md) · [コード](../../../Tree/hld.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Tree/hld.cpp)
 
 木のパスをO(log N)個の連続区間に分け、セグメント木などと組み合わせます。
 
@@ -217,7 +217,7 @@ a-bパスを区間[l,r)の列で返します。区間の順序や向きは保証
 vector<tuple<int, int, bool>> path_ordered( int a, int b, bool edge = false ) const;
 ```
 
-aからbの順に {l,r,reversed} を返します。reversed=falseはl→r-1、trueはr-1→lの順です。
+`a` から `b` の順に `{l,r,reversed}` を返します。 `reversed=false` は `l` から `r-1`、`true` は `r-1` から `l` の順です。返す区間列は一時領域に集めてから1つのvectorにします。
 
 **計算量**
 

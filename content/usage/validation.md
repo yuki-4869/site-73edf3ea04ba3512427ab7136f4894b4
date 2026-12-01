@@ -2,7 +2,7 @@
 
 ## Library Checker対応20分野と木の隣接リスト入力（2026-12-02）
 
-公開コードは [Algorithm 8f9371e](https://github.com/yuki-4869/Algorithm/tree/8f9371e8e06f50b54b36739273abaf4c34c8f5d1) です。
+公開コードは [Algorithm 117e3d6](https://github.com/yuki-4869/Algorithm/tree/117e3d68001222a425ec0d728a4fe51a7a2e6ce7) です。
 
 | 分野 | 追加したライブラリ |
 | --- | --- |
@@ -16,7 +16,7 @@
 [重心分解](Tree/centroid_decomposition.md)、[DSU on Tree](Tree/dsu_on_tree.md)、[木の距離別頂点対数](Tree/tree_distance_frequency.md) は `Graph` を直接受け付けます。距離は辺数を数えます。
 
 - Library Checkerの公開25題・572ケースをC++23でローカル実行し、[公開テストの公式チェッカー](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3)で出力を照合しました。疎な形式的冪級数は5題、等比数列上の多点評価・補間は2題を確認しています。
-- 変更した23本の末尾使用例を `code`・`codet`・`codecf` で、詳細ページの使用例を `code` で実行し、計92件を確認しました。
+- 変更した23本の末尾使用例を `code`・`codet`・`codecf` で、詳細ページの使用例を `code` で実行し、計92件を確認しました。 重心分解は従来の `graph` 用の型定義だけを使った回帰テストでも確認しました。
 - UBSanを有効にして、区間ソート中の非可換な積、負座標と同じ座標の追加、零重みの閉路、負辺を含む有向全域木、動的な森、部分列の添字間隔、合成数・大きな法の行列式などを小入力の愚直解と比較しました。疎な形式的冪級数では法998244353・1000000007でも照合しています。
 
 ## 隣接リスト入力と新規20分野（2026-12-01）

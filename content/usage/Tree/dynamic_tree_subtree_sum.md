@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | `DynamicTreeSubtreeSum<T> st(N)` | 孤立頂点 `N` 個、全値0 | $O(N)$ |
 | `DynamicTreeSubtreeSum<T> st(values)` | `vector<T>` の頂点値、辺なし | $O(N)$ |
-| `DynamicTreeSubtreeSum<T> st(g,values={})` | `graph` / `Graph` の辺と任意の頂点値 | 償却 $O(N+M\log N)$ |
+| `DynamicTreeSubtreeSum<T> st(g,values={})` | `graph` / `Graph` の辺と任意の頂点値 | $O(N+M)$ |
 
 初期辺は各辺を両方向に登録した森です。`Graph` の重みは使いません。`values` が空なら全頂点を0で初期化し、空でなければ頂点数と長さを一致させます。保持領域 $O(N)$。
 
@@ -42,6 +42,8 @@ T st.component_sum(int v);
 ```
 
 `subtree_sum` は `root` を根として見たときの `v` の子孫と `v` 自身の値を合計します。両頂点が別成分なら `nullopt`。`component_sum` は `v` の成分全体の和で、`subtree_sum(v,v)` と同じ範囲です。時間は各償却 $O(\log N)$。照会のために内部の補助木は更新されます。
+
+森から初期化する際は、各頂点で部分木が最大の子への辺を優先し、各優先路を平衡な補助木として構築します。
 
 ## 使用例
 

@@ -29,7 +29,7 @@ FPSVector partition_numbers(ll n);
 | `lagrange_consecutive(y,x)` | 連続点0..N-1の値から求めたf(x) | O(N) |
 | `binomial_transform(a)` | b[n]=Σ C(n,k)a[k] | O(M(N)) |
 | `inverse_binomial_transform(a)` | b[n]=Σ(-1)^(n-k) C(n,k)a[k] | O(M(N)) |
-| `stirling2_row(n)` | S(n,0)..S(n,n) | O(M(n)+n log n) |
+| `stirling2_row(n)` | S(n,0)..S(n,n) | O(M(n)+n) |
 | `stirling1_signed(n)` | X(X-1)…(X-n+1)の係数0..n | O(M(n)) |
 | `stirling1_unsigned(n)` | 符号を除いた第一種Stirling数0..n | O(M(n)) |
 | `bernoulli_numbers(n)` | B_0..B_n | O(M(n)) |
@@ -92,6 +92,8 @@ Bernoulli数の分数は法上の逆元で表されます。例えば第2項は 
 第一種Stirling数は $P_{2m}(X)=P_m(X)P_m(X-m)$ の倍長化とTaylor shiftを使います。
 分割数はEulerの五角数定理から疎な分母を作り、FPSの逆数でまとめて求めます。どちらも元の積木・逐次DPから計算量を改善しています。
 前提違反はNDEBUG時もメッセージなしで停止します。入力配列は変更しません。
+
+Lagrange補間は接頭辞の積を保存し、接尾辞の積を逆順に更新します。第二種Stirling数では、素数の $n$ 乗を二乗法で求め、合成数については積の性質 $(ab)^n=a^n b^n$ を使って線形篩で計算します。
 
 ## 使用例
 

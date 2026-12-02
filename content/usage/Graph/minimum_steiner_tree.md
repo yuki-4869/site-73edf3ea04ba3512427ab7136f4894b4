@@ -48,6 +48,8 @@ std::optional<SteinerTreeResult> minimum_steiner_tree(
 
 入力変換に $O(N+M)$ 時間、$O(M)$ 領域を使います。
 
+指定頂点を1つ固定し、残りだけを部分集合DPの添字に使います。最後は固定した頂点に到達した最小コストを返します。
+
 ## 使用例
 
 ```cpp

@@ -28,7 +28,7 @@ std::vector<int> dominator_tree(const graph& g, int root);
 std::vector<int> dominator_tree(const Graph& g, int root);
 ```
 
-基本テンプレートの隣接リストを渡せます。各行の項目は頂点から出る有向辺で、`Graph` では `{行き先,重み}` の第1要素を使います。結果は `vector<vector<int>>` 版と同じです。`root` と行き先は0始まりの有効な頂点とし、空グラフは使えません。内部形式への変換は $O(N+M)$ 時間・領域です。
+基本テンプレートの隣接リストを渡せます。各行の項目は頂点から出る有向辺で、`Graph` では `{行き先,重み}` の第1要素を使います。結果は `vector<vector<int>>` 版と同じです。`root` と行き先は0始まりの有効な頂点とし、空グラフは使えません。graph / Graph の行き先は入力の隣接リストから読み取ります。
 
 ## 使用例
 

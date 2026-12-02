@@ -20,6 +20,8 @@ template<class T> std::vector<int> static_range_count_distinct(const std::vector
 
 **計算量**　空区間を除いた最大右端を $R$ とすると、時間 $O((R+Q)\log R)$、領域 $O(R+Q)$。全クエリが空区間なら時間・領域 $O(Q)$。
 
+値の幅が広い整数列は、値と元の添字を一度ソートして順位を付けます。その接頭辞で値がすべて異なれば、照会ごとに区間長を返します。
+
 ## 使用例
 
 ```cpp

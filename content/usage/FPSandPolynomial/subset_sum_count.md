@@ -24,9 +24,11 @@ std::vector<FPS::value_type> subset_sum_count(const vl& values, int limit);
 
 **制約**　$0\le \mathit{limit}<p$。$p$ は使用するFPSの法です。内部のFPS指数計算が使う畳み込み長を環境の上限内に収めます。
 
-**計算量**　入力長 $N$、答えの係数数 $D=\mathit{limit}+1$、畳み込み時間 $\mathcal M(D)$ として時間 $O(N+D\log D+\mathcal M(D))$、領域 $O(D)$。
+**計算量**　入力長を $N$、`limit` を $L$、$L$ と対象の正の値の合計の小さい方を $D$、畳み込み時間を $\mathcal M(D)$ とします。時間 $O(N+L+D\log D+\mathcal M(D))$、領域 $O(L)$。$D\le 1$ の指数計算は $O(1)$ です。
 
 母関数 $\prod_i(1+x^{a_i})$ の対数を集計し、形式的指数で係数に戻します。値0による定数倍は別に扱います。
+
+正で $L$ 以下の値だけから作れる和には上限があるため、形式的指数は $D$ 次まで計算し、それより大きい添字の答えを0で埋めます。
 
 ## 使用例
 

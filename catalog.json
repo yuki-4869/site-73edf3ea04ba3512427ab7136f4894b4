@@ -210,9 +210,9 @@
     "categoryId": "DiscreteConvexity"
   },
   {
-    "title": "Alien Trick（回数制約付き最小化）",
+    "title": "Alien Trick（回数制約付き最適化）",
     "path": "DiscreteConvexity/alien_trick.cpp",
-    "description": "離散凸な回数別最小費用を罰金の二分探索で復元するDP最適化",
+    "description": "離散凸な最小費用・離散凹な最大得点を罰金の二分探索で復元",
     "category": "CHT・離散凸性",
     "categoryId": "DiscreteConvexity"
   },

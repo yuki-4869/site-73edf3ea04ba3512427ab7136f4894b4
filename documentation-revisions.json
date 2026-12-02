@@ -180,5 +180,6 @@
   "String/distinct_subsequence_count.cpp": "63fce993476f7468392ba87954d7d0622ff312d3",
   "String/prefix_substring_lcs.cpp": "1d263ad898d2d813990ec7bda22a389f65e1e521",
   "Tree/dynamic_subtree_add_sum.cpp": "68b4b86aba2af619ae52e15b2024e7f8169e47d1",
-  "Tree/minimum_inversion_tree_order.cpp": "763f13e21b23f042d3feedaf8130153378b6b558"
+  "Tree/minimum_inversion_tree_order.cpp": "763f13e21b23f042d3feedaf8130153378b6b558",
+  "DiscreteConvexity/alien_trick.cpp": "625b140fa2bac1be6a12cadcaeb322156b1a0b80"
 }

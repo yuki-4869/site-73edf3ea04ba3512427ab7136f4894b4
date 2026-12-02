@@ -210,6 +210,13 @@
     "categoryId": "DiscreteConvexity"
   },
   {
+    "title": "Alien Trick（回数制約付き最小化）",
+    "path": "DiscreteConvexity/alien_trick.cpp",
+    "description": "離散凸な回数別最小費用を罰金の二分探索で復元するDP最適化",
+    "category": "CHT・離散凸性",
+    "categoryId": "DiscreteConvexity"
+  },
+  {
     "title": "Convex Hull Trick",
     "path": "DiscreteConvexity/convex_hull_trick.cpp",
     "description": "傾きの追加順に制約。query の x の順序は任意",

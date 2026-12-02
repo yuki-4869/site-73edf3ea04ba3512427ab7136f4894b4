@@ -1,4 +1,11 @@
 {
+  "DiscreteConvexity/alien_trick.cpp": {
+    "name": "Alien Trick（回数制約付き最小化）",
+    "prefix": [
+      "Alien Trick（回数制約付き最小化）",
+      "alien_trick"
+    ]
+  },
   "DataStructureAdvanced/dynamic_connectivity.cpp": {
     "name": "削除可能なUnionFind",
     "prefix": [

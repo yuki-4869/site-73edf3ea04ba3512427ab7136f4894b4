@@ -28,7 +28,7 @@ std::vector<FPS::value_type> shift_sampling_points(
 
 **計算量**　$Q=\mathit{count}$、係数列の長さ $D$ の畳み込み時間を $\mathcal M(D)$ とすると、時間 $O(\mathcal M(N+Q)+N+Q+\log p)$、領域 $O(N+Q)$。
 
-既知の標本点は値をそのまま使います。残りの標本点ではLagrange補間の和を畳み込みで一括計算します。
+既知の標本点は値をそのまま使います。未知の標本点はLagrange補間で計算します。連続する未知点が4点以下なら必要な係数だけを直接計算し、それより長い区間では畳み込みを使います。
 
 ## 使用例
 

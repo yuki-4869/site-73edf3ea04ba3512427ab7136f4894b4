@@ -16,7 +16,7 @@
 PointAddRectangleSum<X,W> rs(const std::vector<std::pair<X,X>>& points);
 ```
 
-各登録点の初期重みは0です。同じ座標が登録列に複数あっても、1つの点に対する加算として管理します。登録長 $P$ に対し時間 $O(P\log^2P)$、領域 $O(P\log P)$。
+各登録点の初期重みは0です。同じ座標が登録列に複数あっても、1つの点に対する加算として管理します。登録長 $P$ に対し時間 $O(P\log P)$、領域 $O(P\log P)$。
 
 ### add
 
@@ -33,6 +33,8 @@ W rs.sum(const X& xl, const X& yl, const X& xr, const X& yr) const;
 ```
 
 半開矩形 `[xl,xr)×[yl,yr)` 中の総和を返します。境界自体が登録済みである必要はありません。$xl\le xr$、$yl\le yr$ とします。同じ端点で幅または高さが0なら0です。時間 $O(\log^2 P)$。
+
+構築時に登録点を $y$ 座標順に処理し、各Fenwick木で使う圧縮座標を保存します。`add` は保存した位置を直接使います。
 
 ## 使用例
 

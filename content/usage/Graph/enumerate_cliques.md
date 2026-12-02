@@ -14,18 +14,20 @@
 
 ```cpp
 template<class F>
-void enumerate_cliques(int n, const std::vector<std::pair<int,int>>& edges, F&& visit);
+void enumerate_cliques(int n, const std::vector<std::pair<int,int>>& edges, F visit);
 template<class F>
-void enumerate_cliques(const graph& g, F&& visit);
+void enumerate_cliques(const graph& g, F visit);
 template<class F>
-void enumerate_cliques(const Graph& g, F&& visit);
+void enumerate_cliques(const Graph& g, F visit);
 ```
 
 空でないクリークを頂点の集合として1回ずつ列挙します。1頂点のクリークも含みます。各集合ごとに `visit(std::span<const int>)` を呼び、結果はコールバックで受け取ります。`span` は呼び出し中だけ有効なので、保存する場合は頂点列をコピーします。列挙順・各集合内の順序には依存しないでください。
 
 辺列は各無向辺を入力し、隣接リストでは両方向に登録します。`Graph` の辺重みは使いません。
 
-**計算量**　頂点数 $N$、辺数 $M$、退化度 $D$、列挙数 $C$ として、時間 $O((N+M)\log(N+M)+C+DC)$ とコールバック時間の和。領域 $O(N+M+D^2)$。
+**計算量**　頂点数 $N$、辺数 $M$、退化度 $D$、列挙数 $C$ として、時間 $O(N+M\log M+C+DC)$ とコールバック時間の和。領域 $O(N+M+D^2)$。
+
+重複辺の除去後、次数バケットで退化順を求める処理は $O(N+M)$ です。クリーク候補の積集合を格納する配列は再帰の深さごとに再利用します。
 
 ## 使用例
 

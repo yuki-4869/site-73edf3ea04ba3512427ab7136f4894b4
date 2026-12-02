@@ -181,5 +181,5 @@
   "String/prefix_substring_lcs.cpp": "b51fe55c2813780e88adb1663c567b423de0f9cb",
   "Tree/dynamic_subtree_add_sum.cpp": "68b4b86aba2af619ae52e15b2024e7f8169e47d1",
   "Tree/minimum_inversion_tree_order.cpp": "763f13e21b23f042d3feedaf8130153378b6b558",
-  "DiscreteConvexity/alien_trick.cpp": "9c4c2d5de40ec716cd49f81a2faa321588c71a4a"
+  "DiscreteConvexity/alien_trick.cpp": "c6cc9b29887256a8439403de27cb01a6d9041823"
 }

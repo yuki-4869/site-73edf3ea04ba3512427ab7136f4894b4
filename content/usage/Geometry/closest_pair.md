@@ -77,7 +77,7 @@ $$
 $$
 
 型はllではなく `LL = __int128` です。組が存在しない場合と既定構築時は0です。
-通常の `cout << result.squared_distance` は使用できません。128 bit整数用の出力処理を使うか、llの範囲に収まることを確認して変換してください。
+基本テンプレートでは `cout << result.squared_distance` や `p(result.squared_distance)` で十進出力できます。
 
 **計算量**：参照はO(1)時間。
 
@@ -112,6 +112,7 @@ assert((closest_pair(vector<pll>{}).indices==pll{-1,-1}));
 const ll B=1000000000000000000LL;
 auto wide=closest_pair(vector<pll>{{-B,-B},{B,B}});
 assert(wide.squared_distance==LL(8)*B*B);
+p(wide.squared_distance);
 
 long double approximate=sqrtl(static_cast<long double>(result.squared_distance));
 assert(approximate==1.0L);

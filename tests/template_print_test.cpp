@@ -24,6 +24,21 @@ void template_print_test_all(){
     if(cout.flags()!=scientific_flags || cout.precision()!=4) abort();
     p(1.25L);
     if(buffer.str()!="1.250000000000 2.000000000000\n1.2500e+00\n") abort();
+    buffer.str("");
+    const LL wide=LL(1)<<64;
+    cout<<numeric_limits<LL>::min()<<'\n';
+    p(numeric_limits<LL>::max());
+    p2(LL(0),mint(7));
+    cout_vl(vector<LL>{wide,-wide});
+    cout_ver(vector<LL>{wide,0,-wide});
+    if(buffer.str()!=
+       "-170141183460469231731687303715884105728\n"
+       "170141183460469231731687303715884105727\n"
+       "0 7\n18446744073709551616 -18446744073709551616\n"
+       "18446744073709551616\n0\n-18446744073709551616\n") abort();
+    ostringstream other;
+    other<<hex<<LL(255)<<' '<<255;
+    if(other.str()!="255 ff") abort();
     cout.flags(flags);cout.precision(precision);cout.rdbuf(previous);
-    cout<<"Output tests passed: p, pld1-4, pe1-4 flushes, cout_ver, and restored formatting.\n";
+    cout<<"Output tests passed: p, pld1-4, pe1-4 flushes, LL boundaries, vector output, and restored formatting.\n";
 }

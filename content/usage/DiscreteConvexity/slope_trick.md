@@ -19,7 +19,7 @@ class SlopeTrick;
 - 初期関数は定数です。以後、以下のAPIで関数を構築・変形します。任意の関数を配列から取り込むAPIはありません。
 - 引数の座標・移動量・定数と、返す関数値は符号付き128bit整数 `LL` です。`ll` や `int` はそのまま渡せます。
 - 全中間演算を符号付き128bitの範囲内に収めてください。関数値だけでなく、遅延オフセット、保存する座標、座標差、加算途中の値も含みます。
-- 基本テンプレートにはLLを直接出力する演算子がありません。結果がllに収まると確認できるときは `(ll)st.min_value()` などに変換できます。
+- 基本テンプレートでは `p(st.min_value())` や `cout << st.eval(x)` で `LL` の結果を十進出力できます。
 - 状態を添字で参照するAPIはありません。`size()` の折れ点数には重複を含み、異なる座標の個数ではありません。
 - 重み付きコストの一括追加、追加済みコストの任意削除、最適な遷移経路の復元には対応しません。整数重みwのコストはw回の追加で表現でき、その分だけ時間・領域を使います。
 
@@ -230,6 +230,7 @@ auto range=st.argmin();
 assert(range.first && range.second && *range.first==-1 && *range.second==8);
 st.add_abs(10);
 assert(st.min_value()==6);
+p(st.min_value());
 
 SlopeTrick cost(7);cost.add_abs(0);
 LL expected=st.eval(3)+cost.eval(3);

@@ -20,6 +20,7 @@
 using namespace std;
 using namespace atcoder;
 using ll = long long;
+using LL = __int128;
 using mint = modint998244353;
 using vl = vector<ll>;
 using vb = vector<bool>;
@@ -109,4 +110,4 @@ Nは要素・頂点数、Mは辺数、sigmaは異なる値数など、各ペー�
 
 `codecf` の展開コマンド案内は `// python /home/yuki4869/expander.py    .cpp` の1行コメントで、`void solve();` の前に配置します。3種類とも記入用の `main` / `solve` は閉じず、最終行のTab1つを維持します。
 
-出力APIは [p・pld・pe・cout_ver](template.md#print-line) を参照してください。
+基本テンプレートでは `LL = __int128` の値を `cout << x` や `p(x)` で十進出力できます。詳しくは [operator<<](template.md#api-5) と [出力関数・マクロ](template.md#print-line) を参照してください。

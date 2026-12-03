@@ -66,7 +66,7 @@ $$
 $$
 
 型はllではなく `LL = __int128` です。個々の費用がllに収まっていても、合計はllを超える場合があります。
-通常の `cout << result.cost` は使用できないため、128 bit整数用の出力処理を用意してください。llへ変換する場合は、値がllの範囲に収まることを確認します。
+基本テンプレートでは `cout << result.cost` や `p(result.cost)` で十進出力できます。
 
 ## HungarianResult::column
 
@@ -103,6 +103,7 @@ assert((best.column==vl{0,1}));
 vvl large={{LLONG_MAX,LLONG_MAX},{LLONG_MAX,LLONG_MAX}};
 auto wide=hungarian(large);
 assert(wide.cost==LL(2)*LLONG_MAX);
+p(wide.cost);  // 18446744073709551614
 assert(wide.column[0]!=wide.column[1]);
 auto empty=hungarian(vvl{});
 assert(empty.cost==0 && empty.column.empty());

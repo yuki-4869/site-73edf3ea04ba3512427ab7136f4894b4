@@ -1,6 +1,6 @@
 # Codeforces用テンプレート
 
-[説明書の目次](../index.md) · [コード](../../../Templates/codeforces.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/20809030ec2ae4d3840009cdee2bafbd7f7c7adc/Templates/codeforces.cpp)
+[説明書の目次](../index.md) · [コード](../../../Templates/codeforces.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/d8c6b4f74a8660fe56496bd7ac76080a3ce2bad7/Templates/codeforces.cpp)
 
 競技プログラミングの共通型・入出力・数学補助関数・最短距離をまとめたテンプレートです。
 
@@ -153,13 +153,14 @@ inline ll sz(const T& x);
 
 ```cpp
 ostream& operator<<(ostream& os,const mint& x);
+ostream& operator<<(ostream& os,LL x);
 ```
 
-mintのval()を標準ストリームへ出力します。
+`mint` は `val()` の値、`LL = __int128` は符号付きの十進表記を `os` に出力します。`LL` の最小値と最大値にも対応します。どちらも `os` を返します。
 
-**計算量**
+`LL` は `cout << x` や `p(x)` で出力できます。`vector<LL>` は `cout_vl` や `cout_ver` に渡せます。
 
-- O(1)。
+**計算量**　`mint` は $O(1)$。`LL` の変換は十進桁数を $D$ として時間 $O(D)$、追加領域 $O(1)$。
 
 <a id="api-6"></a>
 
@@ -1057,6 +1058,9 @@ pld(1.25L);                // 1.250000000000
 pld2(1,2.5);               // 1.000000000000 2.500000000000
 pe2("?",3);               // ? 3 と改行を出力してフラッシュ
 cout_ver(vl{3,1,4});       // 3、1、4をそれぞれ別の行へ出力
+LL wide=LL(1)<<64;
+cout << wide << '\n';      // 18446744073709551616
+p(-wide);                 // -18446744073709551616
 ```
 
 ## 取得できる情報

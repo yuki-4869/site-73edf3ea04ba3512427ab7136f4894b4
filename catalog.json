@@ -861,6 +861,13 @@
     "categoryId": "Geometry"
   },
   {
+    "title": "凸多角形の点位置判定",
+    "path": "Geometry/convex_polygon_location.cpp",
+    "description": "ConvexPolygonLocationで固定した凸多角形の内部・境界・外部をO(log N)で判定",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
     "title": "平面最近点対（整数座標）",
     "path": "Geometry/closest_pair.cpp",
     "description": "元の添字付きで最近点対を取得、128 bitの正確な二乗距離、O(N log N)",

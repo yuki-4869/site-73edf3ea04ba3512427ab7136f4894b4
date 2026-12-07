@@ -182,5 +182,6 @@
   "Tree/dynamic_subtree_add_sum.cpp": "68b4b86aba2af619ae52e15b2024e7f8169e47d1",
   "Tree/minimum_inversion_tree_order.cpp": "763f13e21b23f042d3feedaf8130153378b6b558",
   "DiscreteConvexity/alien_trick.cpp": "c6cc9b29887256a8439403de27cb01a6d9041823",
-  "Geometry/convex_polygon_location.cpp": "28a752009af34652cc233817be7e5f7357ed05d1"
+  "Geometry/convex_polygon_location.cpp": "28a752009af34652cc233817be7e5f7357ed05d1",
+  "Search/subset_sum_bitset.cpp": "e842b47f9cdb15c9253e05af03bcb8ff95a0a907"
 }

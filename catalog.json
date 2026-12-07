@@ -826,6 +826,13 @@
     "categoryId": "Search"
   },
   {
+    "title": "部分集合和の判定・復元（ビット集合DP）",
+    "path": "Search/subset_sum_bitset.cpp",
+    "description": "SubsetSumBitsetで指定の和を作れるか判定し、選んだ0-indexed添字を復元",
+    "category": "探索・オフライン処理",
+    "categoryId": "Search"
+  },
+  {
     "title": "Mo法",
     "path": "Search/mo.cpp",
     "description": "オフライン区間クエリ。add/remove/output を指定",

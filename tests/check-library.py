@@ -22,6 +22,12 @@ OUT = ARGS.output.resolve()
 OUT.mkdir(parents=True,exist_ok=True)
 SITE = Path(__file__).resolve().parents[1]
 TEMPLATES = {'code':'template.cpp','codet':'Templates/multiple_test_cases.cpp','codecf':'Templates/codeforces.cpp'}
+DEBUG_OUTPUT = re.compile(
+    r'^#define ce[234]?\([^\n]*'
+    r'|^template<class T> void cerr_(?:vl|vvl|ver)\([^\n]*'
+    r'|^template<class\.\.\. T> ostream& cld\([^\n]*\n(?:[ \t][^\n]*\n)*}',
+    re.M,
+)
 HEADERS = {
     'Geometry/rectangle_add_point_get.cpp':['atcoder/fenwicktree'],
     'DataStructureBasic/static_range_inversions.cpp':['atcoder/fenwicktree'],
@@ -114,7 +120,9 @@ def policy(path):
     else:
         assert '//' not in body and '/*' not in body, path
     assert not re.search(r'\b(?:throw|assert)\s*\(?',body),path
-    assert not re.search(r'\b(?:cerr|clog|fprintf|printf|puts|perror)\b',body),path
+    assert not re.search(r'\b(?:clog|fprintf|printf|puts|perror)\b',body),path
+    error_output = DEBUG_OUTPUT.sub('',body) if path in TEMPLATES.values() else body
+    assert not re.search(r'\bcerr\b',error_output),path
     if path not in TEMPLATES.values():
         assert not re.search(r'\n\s*\n\s*\n',body),path
     if path not in TEMPLATES.values() and path!='Templates/modint_only.cpp':

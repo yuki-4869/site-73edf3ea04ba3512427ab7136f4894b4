@@ -1,6 +1,6 @@
 # Codeforces用テンプレート
 
-[説明書の目次](../index.md) · [コード](../../../Templates/codeforces.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/d8c6b4f74a8660fe56496bd7ac76080a3ce2bad7/Templates/codeforces.cpp)
+[説明書の目次](../index.md) · [コード](../../../Templates/codeforces.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/8aae7c868061f60e583280d6d8014bb13b0e9187/Templates/codeforces.cpp)
 
 競技プログラミングの共通型・入出力・数学補助関数・最短距離をまとめたテンプレートです。
 
@@ -77,6 +77,7 @@ Nはvector長または二項係数の上側。ll=long long、LL=__int128。
 - [dijkstra](#dijkstra)
 - [Pow2](#pow2-table)
 - [p](#print-line)
+- [ce・cld・cerr_vl・cerr_vvl・cerr_ver](#debug-output)
 
 </details>
 
@@ -84,9 +85,31 @@ Nはvector長または二項係数の上側。ll=long long、LL=__int128。
 
 solveの処理を記入して使用します。名前にatcoder抜きやCodeforcesが含まれていてもACL modint依存は残っています。Graphはvector<vector<pair<ll,ll>>>の重み付き隣接リストです。基本テンプレートと型を統一しています。
 
-旧版にあった短い説明コメント53件を行末に復元しています。共通関数・定数・型定義の順序は `code` を基準として3種類で揃えています。 `vl_N` は `vl_n` の直後に配置しています。
+`code`・`codet`・`codecf` は、先頭に対応するGitHubコードページへのリンクを置き、共通関数・定数・型定義を同じ順序で配置しています。
 
-旧版のACLヘッダー候補11件を `//#include <atcoder/...>` の形で復元しています。必要なものだけコメントを外してください。`// python /home/yuki4869/expander.py    .cpp` の1行コメントは `void solve();` の前に配置し、末尾の `solve` は閉じずTab1つを維持しています。`.cpp` の部分に展開対象のファイル名を指定します。
+使用するライブラリに応じてACLのヘッダーを追加してください。以下は追加できるヘッダーの例です。
+
+```cpp
+#include <atcoder/fenwicktree>
+#include <atcoder/segtree>
+#include <atcoder/lazysegtree>
+#include <atcoder/string>
+#include <atcoder/math>
+#include <atcoder/convolution>
+#include <atcoder/dsu>
+#include <atcoder/maxflow>
+#include <atcoder/mincostflow>
+#include <atcoder/scc>
+#include <atcoder/twosat>
+```
+
+ACLの依存を提出ファイルに展開するときは、`source.cpp` を提出するファイル名に置き換えます。
+
+```sh
+python /home/yuki4869/expander.py source.cpp
+```
+
+`solve()` に処理を追記し、最後に閉じ括弧を加えてください。
 
 <a id="api-1"></a>
 
@@ -158,7 +181,7 @@ ostream& operator<<(ostream& os,LL x);
 
 `mint` は `val()` の値、`LL = __int128` は符号付きの十進表記を `os` に出力します。`LL` の最小値と最大値にも対応します。どちらも `os` を返します。
 
-`LL` は `cout << x` や `p(x)` で出力できます。`vector<LL>` は `cout_vl` や `cout_ver` に渡せます。
+`LL` は `cout << x`、`p(x)`、`ce(x)` で出力できます。`vector<LL>` は `cout_vl` や `cout_ver` に渡せます。
 
 **計算量**　`mint` は $O(1)$。`LL` の変換は十進桁数を $D$ として時間 $O(D)$、追加領域 $O(1)$。
 
@@ -961,7 +984,7 @@ N!/(N-r)!をmintで返します。範囲外では0。
 
 ## dijkstra（単一始点・複数始点の最短距離）
 
-6個のオーバーロードを各1行にまとめています。行番号の基準となる `code`（`template.cpp`）では98〜103行目です。`codet`・`codecf` は `code` と共通関数の順序を揃え、行数の一致は要求しません。
+6個のオーバーロードを各1行にまとめています。行番号の基準となる `code`（`template.cpp`）では122〜127行目です。`codet`・`codecf` は `code` と共通関数の順序を揃え、行数の一致は要求しません。
 
 ```cpp
 vl dijkstra(const graph& g,ll s);
@@ -1017,7 +1040,7 @@ assert((dijkstra(wg,{0,2})==vl{0,5,0,inf}));
 const vl Pow2;
 ```
 
-`Pow2[i]` は `2^i`（`0<=i<=60`）です。61個の値をすべて `ll` 型の整数リテラルとして展開し、`code`（`template.cpp`）の104行目に配置しています。`codet`・`codecf` では行数より共通宣言の順序を優先します。利用時の前計算関数の呼び出しは不要です。
+`Pow2[i]` は `2^i`（`0<=i<=60`）です。61個の値をすべて `ll` 型の整数リテラルとして展開し、`code`（`template.cpp`）の128行目に配置しています。`codet`・`codecf` では行数より共通宣言の順序を優先します。利用時の前計算関数の呼び出しは不要です。
 
 `Pow2[0]=1LL`、`Pow2[60]=1152921504606846976LL` です。全要素が `ll` の正数範囲内に収まります。
 
@@ -1061,6 +1084,35 @@ cout_ver(vl{3,1,4});       // 3、1、4をそれぞれ別の行へ出力
 LL wide=LL(1)<<64;
 cout << wide << '\n';      // 18446744073709551616
 p(-wide);                 // -18446744073709551616
+```
+
+<a id="debug-output"></a>
+
+## デバッグ出力
+
+以下は標準エラー出力 `cerr` に書き込みます。
+
+| 呼び出し | 動作 | 返り値 |
+| --- | --- | --- |
+| `ce(x)` | 値を出力して改行 | `ostream&` |
+| `ce2(a,b)`, `ce3(a,b,c)`, `ce4(a,b,c,d)` | 値を空白区切りで出力して改行 | `ostream&` |
+| `cld(x, ...)` | 値を小数点以下12桁の固定小数点で空白区切りに出力して改行 | `ostream&` |
+| `cld2(a,b)`, `cld3(a,b,c)`, `cld4(a,b,c,d)` | 指定個数の値を `cld` と同じ書式で出力 | `ostream&` |
+| `cerr_vl(a, sep=' ', end='\n')` | `vector<T>` の要素を `sep` で区切り、最後に `end` を出力 | `void` |
+| `cerr_vvl(a)` | `vector<vector<T>>` の各行を `cerr_vl` で出力 | `void` |
+| `cerr_ver(a)` | `vector<T>` の各要素を1行ずつ出力 | `void` |
+
+`ce` 系とベクター出力は、`LL` や `mint` など `cerr << x` で出力できる型に対応します。`cld` 系は数値を `long double` に変換し、出力後に `cerr` の書式フラグと精度を復元します。
+
+空のベクターを `cerr_vl` に渡すと末尾文字だけを出力します。`cerr_vvl` では空の行も改行で表します。時間計算量は要素数と出力文字数に比例し、二次元ベクターでは行数も含みます。追加領域は $O(1)$ です。
+
+```cpp
+vl a={3,1,4};
+ce2("size",sz(a));          // size 3
+cld2(1,2.5L);               // 1.000000000000 2.500000000000
+cerr_vl(a,',');              // 3,1,4
+cerr_vvl(vvl{{3,1},{4}});    // 3 1 と 4 を別々の行に出力
+cerr_ver(a);                 // 3、1、4をそれぞれ別の行に出力
 ```
 
 ## 取得できる情報

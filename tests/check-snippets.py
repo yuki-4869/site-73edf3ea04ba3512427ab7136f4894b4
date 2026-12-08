@@ -55,33 +55,23 @@ if args.baseline:
         assert name in snippets and snippets[name]['prefix']==entry['prefix'],name
 policy=json.loads((site/'template-policy.json').read_text())
 shared=[]
+tokens=re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/')
 for path in policy['shared_templates']:
     full=(source/path).read_text()
     lines=full.splitlines()
     first=next(i for i,line in enumerate(lines) if line.startswith('vl vl_n('))
     assert lines[first+1].startswith('vl vl_N('),path
-    comments={}
-    for line in full.splitlines():
-        if '//' in line and not line.lstrip().startswith('//'):
-            code,comment=line.split('//',1)
-            key=re.sub(r'\s+','',code.partition('{')[0].strip())
-            comments[key]=comment.strip()
-    assert comments==policy['inline_comments'],path
+    assert not any(m[0].startswith(('//','/*')) for m in tokens.finditer('\n'.join(lines[1:]))),path
+    ll_output=[i for i,line in enumerate(lines) if line.startswith('ostream& operator<<(ostream& os,LL x)')]
+    assert len(ll_output)==1 and lines[ll_output[0]].startswith('ostream& operator<<(ostream& os,LL x){'),path
+    assert lines[ll_output[0]+4].startswith('template<class T> void cout_vl('),path
     marker='\nvoid solve();' if path.startswith('Templates/') else '\nsigned main(){'
     prefix=full.split(marker,1)[0]
     prefix=prefix[prefix.index('using namespace std;'):]
-    tokens=re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/')
-    prefix=tokens.sub(lambda m:'' if m[0].startswith(('//','/*')) else m[0],prefix)
     shared.append(re.sub(r'\s+','',prefix))
 assert len(set(shared))==1,'Common declarations must follow code order in codet/codecf.'
-cf=(source/'Templates/codeforces.cpp').read_text()
-assert [line for line in cf.splitlines() if line.startswith('//#include <atcoder/')]==policy['codeforces_header_candidates']
-assert policy['codeforces_expander_comment'] in cf
-assert cf.index(policy['codeforces_expander_comment'])<cf.index('\nvoid solve();')
 lines=(source/policy['line_reference']).read_text().splitlines()
 begin,end=policy['line_positions']['dijkstra']
 assert all(line.startswith('vl dijkstra(') for line in lines[begin-1:end])
 assert lines[policy['line_positions']['Pow2']-1].startswith('const vl Pow2={')
-assert cf.count(policy['codeforces_expander_comment'])==1
-assert '/*' not in cf and '*/' not in cf
 print(f'{len(seen)} literal snippets match the complete source bytes; names, prefixes, and template links verified.')

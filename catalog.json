@@ -2,7 +2,7 @@
   {
     "title": "template.cpp",
     "path": "template.cpp",
-    "description": "共通型・入出力・数学補助・最短距離・Pow2。旧版の短い説明コメント付き。 pは通常出力、pldは12桁、peはフラッシュ付き。",
+    "description": "共通型・入出力・数学補助・最短距離・Pow2。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
     "category": "基本テンプレート",
     "categoryId": "template"
   },
@@ -16,14 +16,14 @@
   {
     "title": "複数テストケース用テンプレート",
     "path": "Templates/multiple_test_cases.cpp",
-    "description": "複数テストケース用。共通関数はcodeと同順、solveの末尾へ追記。 pは通常出力、pldは12桁、peはフラッシュ付き。",
+    "description": "複数テストケース用。solveへ各ケースの処理を追記。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
     "category": "テンプレートの別版",
     "categoryId": "Templates"
   },
   {
     "title": "Codeforces用テンプレート",
     "path": "Templates/codeforces.cpp",
-    "description": "ACLヘッダー候補・expanderコマンド付き。共通関数はcodeと同順。 pは通常出力、pldは12桁、peはフラッシュ付き。",
+    "description": "Codeforces用。ACL modintを使用。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
     "category": "テンプレートの別版",
     "categoryId": "Templates"
   },

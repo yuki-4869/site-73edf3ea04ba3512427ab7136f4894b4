@@ -1211,6 +1211,13 @@
     "categoryId": "Graph"
   },
   {
+    "title": "ベルマン–フォード法（負閉路判定・経路復元）",
+    "path": "Graph/bellman_ford.cpp",
+    "description": "BellmanFordで負の辺がある有向グラフの単一始点最短距離を求め、負閉路の影響範囲を判定します。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
     "title": "有向最小全域木",
     "path": "Graph/directed_mst.cpp",
     "description": "指定した根から全頂点へ到達できる有向全域木のうち、総費用が最小の木を求めます。",

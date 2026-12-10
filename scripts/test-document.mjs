@@ -109,6 +109,22 @@ search.value = "fps7"; search.dispatchEvent(new home.window.Event("input")); awa
 assert(d.querySelector('.library-row[data-path="FPSandPolynomial/fps_mod1000000007.cpp"]:not([hidden])'),"Search must include snippet aliases");
 assert(d.querySelector('.snippet-reference-row[data-path="FPSandPolynomial/fps_mod1000000007.cpp"]:not([hidden])'),"Reference table must follow prefix searches");
 assert.equal(d.querySelectorAll(".snippet-reference-row:not([hidden])").length,1);
+for (const [keyword, slug, mainAnchor] of [
+  ["ちょうどK条件", "inclusion_exclusion_formulas", "grid-cover"],
+  ["鏡像原理", "binomial_coefficient_formulas", "reflection"],
+]) {
+  const sourcePath = "MathCombinatorics/" + slug + ".md";
+  search.value = keyword; search.dispatchEvent(new home.window.Event("input")); await tick();
+  const row = d.querySelector(`.library-row[data-path="${sourcePath}"]:not([hidden])`);
+  assert(row, sourcePath);
+  const formula = await page("library/" + sourcePath.replace(/\.md$/, ".html"));
+  assert(formula.document.getElementById(mainAnchor));
+  assert(formula.document.querySelector("#documentation .katex-display"));
+  assert(!formula.document.querySelector("#implementation, [data-copy-source], .snippet-trigger"));
+  assert(formula.document.querySelector(`.doc-heading [data-pin="${sourcePath}"]`));
+  assert(!reference.querySelector(`[data-path="${sourcePath}"]`));
+  formula.window.close();
+}
 search.value = "no-such-library-fixture-937"; search.dispatchEvent(new home.window.Event("input")); await tick();
 assert.equal(d.querySelectorAll(".library-row:not([hidden])").length,0);
 assert.equal(d.querySelectorAll(".category-index a:not([hidden])").length,0);

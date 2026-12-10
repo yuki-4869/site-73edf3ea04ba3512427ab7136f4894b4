@@ -567,6 +567,20 @@
     "categoryId": "MathNumberTheory"
   },
   {
+    "title": "包除原理の公式集",
+    "path": "MathCombinatorics/inclusion_exclusion_formulas.md",
+    "description": "全行・全列に黒マス、外接長方形、全射、固定点、上限制約、ちょうどK条件、メビウス反転。",
+    "category": "組合せ",
+    "categoryId": "MathCombinatorics"
+  },
+  {
+    "title": "二項係数の公式集",
+    "path": "MathCombinatorics/binomial_coefficient_formulas.md",
+    "description": "Pascal、ホッケースティック、Vandermonde、鏡像原理、投票問題、Catalan、格子経路。",
+    "category": "組合せ",
+    "categoryId": "MathCombinatorics"
+  },
+  {
     "title": "第二種スターリング数",
     "path": "MathCombinatorics/stirling_second.cpp",
     "description": "ACL dynamic_modint を使用",

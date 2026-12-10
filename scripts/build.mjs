@@ -29,7 +29,7 @@ const plain = value => String(value).replace(/<[^>]*>/g, " ").replace(/!?\[([^\]
 const searchText = value => String(value).replace(/<\/?(?:a|details|summary|br)\b[^>]*>/gi," ").replace(/!?\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[\x60*#]/g,"").replace(/\s+/g," ").trim();
 const hrefPath = value => value.split("/").map(encodeURIComponent).join("/");
 const docPathFor = source => "usage/" + source.replace(/\.(cpp|txt)$/, ".md");
-const pagePathFor = source => "library/" + source.replace(/\.(cpp|txt)$/, ".html");
+const pagePathFor = source => "library/" + source.replace(/\.(cpp|txt|md)$/, ".html");
 function snippetFor(entry) {
   if (!entry.path.endsWith(".cpp")) return null;
   const definition = snippetPrefixes[entry.path] || {
@@ -61,7 +61,7 @@ const codePaths = (await walk(sourceRoot)).filter(p=>p.endsWith(".cpp"));
 if (!codePaths.length) throw new Error("Source repository contains no C++ sources");
 const codeSet = new Set(codePaths);
 const dataItems = catalog.filter(x=>x.path.endsWith(".txt"));
-const entries = catalog.filter(x=>codeSet.has(x.path) || x.path.endsWith(".txt"));
+const entries = catalog.filter(x=>codeSet.has(x.path) || /\.(txt|md)$/.test(x.path));
 for (const source of codePaths) if (!entries.some(x=>x.path===source)) {
   const folder=source.includes("/") ? source.split("/")[0] : "追加ライブラリ";
   const peer=catalog.find(x=>x.categoryId===folder);
@@ -195,29 +195,33 @@ for(const entry of entries) {
   const snippet=snippetFor(entry);
   let raw;
   try {raw=await fs.readFile(path.join(ROOT,"content",docPathFor(entry.path)),"utf8");}
-  catch {raw="# "+entry.title+"\n\nこのライブラリの実装を参照できます。\n\n## 使い方\n\nページ末尾の実装でコードを確認してください。API・制約・計算量の説明は追記予定です。\n";}
+  catch (error) {if(entry.path.endsWith(".md")||error.code!=="ENOENT")throw error;raw="# "+entry.title+"\n\nこのライブラリの実装を参照できます。\n\n## 使い方\n\nページ末尾の実装でコードを確認してください。API・制約・計算量の説明は追記予定です。\n";}
   raw=prepareDocument(raw);
   const rendered=renderMarkdown(raw,"docs/"+docPathFor(entry.path));
   const source=codeBuffers.get(entry.path);
-  const text=source.toString("utf8");
-  const blob=createHash("sha1").update("blob "+source.length+"\0").update(source).digest("hex");
-  const stale=!isData && documentationRevisions[entry.path]!==blob;
+  const text=source?.toString("utf8");
+  const blob=source&&createHash("sha1").update("blob "+source.length+"\0").update(source).digest("hex");
+  const stale=source && !isData && documentationRevisions[entry.path]!==blob;
   const codeUrl=isData ? config.siteOrigin+base+"assets/data/"+path.basename(entry.path) : sourceUrl+hrefPath(entry.path);
   const sourceName=isData ? "データ" : "実装";
+  const implementation=source?'<details id="implementation" class="implementation"><summary>'+sourceName+'</summary><div class="source-panel-bar"><span>'+esc(entry.path)+' · '+text.split("\n").length+' lines</span><div class="source-actions"><button class="text-button" data-copy-source>コードをコピー</button><button class="text-button" data-copy-url="'+esc(codeUrl)+'">参照URLをコピー</button><a href="'+esc(codeUrl)+'" target="_blank" rel="noopener noreferrer">'+(isData?"データを開く":"GitHubで開く ↗")+'</a><a href="'+base+'sources/'+hrefPath(entry.path)+'" download>ダウンロード</a><button class="pin-button" data-pin="'+esc(entry.path)+'" aria-pressed="false" aria-label="ピン留めする">☆</button></div></div><pre class="source-code"><code id="full-source">'+(isData?esc(text):highlightCpp(text))+'</code></pre><p class="source-note">'+(isData?"素数表はテキストデータです。先頭の説明行を除いて利用してください。":"公開コードの固定版を表示しています。必要な型エイリアス・マクロは共通設定を参照してください。")+'</p></details>':"";
+  const actions=source
+    ? '<a href="#implementation">'+sourceName+'を見る</a><button class="text-button" data-copy-source>コードをコピー</button>'
+    : '<button class="pin-button" data-pin="'+esc(entry.path)+'" aria-pressed="false" aria-label="ピン留めする">☆</button>';
   const content='<nav class="breadcrumb" aria-label="現在の位置"><a href="'+base+'">一覧</a><span aria-hidden="true">/</span><a href="'+base+'#category-'+(categories.findIndex(x=>x.id===entry.categoryId)+1)+'">'+esc(entry.category)+"</a></nav>"+
-    '<header class="doc-heading"><h1>'+esc(entry.title)+'</h1><div class="doc-tools"><a href="#implementation">'+sourceName+'を見る</a><button class="text-button" data-copy-source>コードをコピー</button><a href="'+base+'guide/common.html">共通設定</a>'+tableOfContents(rendered)+'</div></header>'+
+    '<header class="doc-heading"><h1>'+esc(entry.title)+'</h1><div class="doc-tools">'+actions+'<a href="'+base+'guide/common.html">共通設定</a>'+tableOfContents(rendered)+'</div></header>'+
     '<div class="doc-main"><article id="documentation" class="doc-body">'+
     (stale?'<blockquote><p>公開コードが更新されています。この説明は更新前の内容を含む可能性があります。ページ末尾の実装で現在のコードを確認してください。</p></blockquote>':"")+
     (snippet?'<div class="snippet-trigger" data-snippet-path="'+esc(entry.path)+'"><span>スニペット呼び出し語</span>'+snippetWords(snippet)+'</div>':"")+rendered.html+'</article>'+
-    '<details id="implementation" class="implementation"><summary>'+sourceName+'</summary><div class="source-panel-bar"><span>'+esc(entry.path)+' · '+text.split("\n").length+' lines</span><div class="source-actions"><button class="text-button" data-copy-source>コードをコピー</button><button class="text-button" data-copy-url="'+esc(codeUrl)+'">参照URLをコピー</button><a href="'+esc(codeUrl)+'" target="_blank" rel="noopener noreferrer">'+(isData?"データを開く":"GitHubで開く ↗")+'</a><a href="'+base+'sources/'+hrefPath(entry.path)+'" download>ダウンロード</a><button class="pin-button" data-pin="'+esc(entry.path)+'" aria-pressed="false" aria-label="ピン留めする">☆</button></div></div><pre class="source-code"><code id="full-source">'+(isData?esc(text):highlightCpp(text))+'</code></pre><p class="source-note">'+(isData?"素数表はテキストデータです。先頭の説明行を除いて利用してください。":"公開コードの固定版を表示しています。必要な型エイリアス・マクロは共通設定を参照してください。")+'</p></details>'+
+    implementation+
     '<nav class="doc-pagination" aria-label="前後のライブラリ">'+
     (entries.indexOf(entry)>0?'<a href="'+base+pagePathFor(entries[entries.indexOf(entry)-1].path)+'"><small>← 前のライブラリ</small>'+esc(entries[entries.indexOf(entry)-1].title)+"</a>":"<span></span>")+
     (entries.indexOf(entry)<entries.length-1?'<a href="'+base+pagePathFor(entries[entries.indexOf(entry)+1].path)+'"><small>次のライブラリ →</small>'+esc(entries[entries.indexOf(entry)+1].title)+"</a>":"")+'</nav>'+footer()+'</div>';
   await write(pagePathFor(entry.path),layout({title:entry.title,description:entry.description,id:entry.path,content,current:entry}));
-  await write("sources/"+entry.path,source);
+  if(source)await write("sources/"+entry.path,source);
   if(isData)await write("assets/data/"+path.basename(entry.path),source);
   searchIndex.push({...entry,url:pagePathFor(entry.path),text:searchText(raw).slice(0,42000)+(snippet?" "+snippet.name+" "+snippet.prefixes.join(" "):"")});
-  if(!isData)manifest.push({path:entry.path,sha256:createHash("sha256").update(source).digest("hex"),blob:createHash("sha1").update("blob "+source.length+"\0").update(source).digest("hex"),bytes:source.length,url:codeUrl});
+  if(codeSet.has(entry.path))manifest.push({path:entry.path,sha256:createHash("sha256").update(source).digest("hex"),blob:createHash("sha1").update("blob "+source.length+"\0").update(source).digest("hex"),bytes:source.length,url:codeUrl});
   documentRecords.push({source:entry.path,output:pagePathFor(entry.path),headings:rendered.toc.length});
 }
 const header='<header class="page-heading"><h1>ライブラリ一覧</h1><p class="index-guides">C++23 · <a href="'+base+'guide/common.html">共通設定</a> · <a href="'+base+'guide/review-notes.html">確認事項・既知の制約</a> · <a href="#snippet-reference">スニペット早見表</a></p></header>'+

@@ -178,7 +178,7 @@
   "MathNumberTheory/counting_squarefrees.cpp": "bf105aeabc7864c753811ff91005cd6371e8c04d",
   "MathNumberTheory/primitive_root.cpp": "b82d67e9443cde5e20bc08ed3a419d7fe20b56e7",
   "String/distinct_subsequence_count.cpp": "a2024dad061682a7ba66a25639627b2a3ae54420",
-  "String/prefix_substring_lcs.cpp": "3bc5d934d0f28be91932483bd465e47dcd319c8a",
+  "String/prefix_substring_lcs.cpp": "195fe1aaf18783be8965025ac1e098297f87c53c",
   "Tree/dynamic_subtree_add_sum.cpp": "68b4b86aba2af619ae52e15b2024e7f8169e47d1",
   "Tree/minimum_inversion_tree_order.cpp": "763f13e21b23f042d3feedaf8130153378b6b558",
   "DiscreteConvexity/alien_trick.cpp": "c6cc9b29887256a8439403de27cb01a6d9041823",

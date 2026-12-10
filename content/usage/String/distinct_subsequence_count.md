@@ -31,7 +31,7 @@ template<class Count = mint, class Sequence>
 Count distinct_subsequence_count(const Sequence& a, std::size_t gap = 1);
 ```
 
-列全体での個数だけを返します。空列の答えは0です。両APIとも時間は期待 $O(N)$、追加領域は $O(N)$。
+列全体での個数だけを返します。空列の答えは0です。時間は期待 $O(N)$。`gap=1` の全体照会は直前の総数だけでDPを進め、バイト列なら追加領域 $O(1)$、それ以外は現れた要素の種類数 $U$ に対し $O(U)$ です。他の場合の追加領域は $O(N)$ です。
 
 ## 計算方法
 

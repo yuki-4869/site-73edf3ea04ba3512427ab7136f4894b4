@@ -1321,5 +1321,75 @@
     "description": "点列 first・first×ratio・first×ratio²・… における多項式の値を一括評価し、値の列から係数を復元します。",
     "category": "FPS・多項式・畳み込み",
     "categoryId": "FPSandPolynomial"
+  },
+  {
+    "title": "トポロジカルソート（Kahn法）",
+    "path": "Graph/topological_sort.cpp",
+    "description": "有向グラフのトポロジカル順序を求めます。頂点番号について辞書順最小の順序も選べます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "区間辺グラフ",
+    "path": "Graph/range_to_range_graph.cpp",
+    "description": "点から区間、区間から点、区間から区間への完全な有向辺を、少ない補助頂点・辺で表します。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "辺追加と橋・二辺連結成分",
+    "path": "Graph/incremental_bridge_connectivity.cpp",
+    "description": "無向グラフに辺を追加しながら、橋の本数と二辺連結性をオンラインで求めます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "安定マッチング",
+    "path": "Graph/stable_matching.cpp",
+    "description": "相互の希望順位から、左側を提案側とする安定マッチングを求めます。",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "整数の前後探索（FastSet）",
+    "path": "DataStructureBasic/fast_set.cpp",
+    "description": "密な整数範囲の集合に対し、追加・削除・直前／直後の値の探索を行います。",
+    "category": "基礎データ構造",
+    "categoryId": "DataStructureBasic"
+  },
+  {
+    "title": "Prüfer列・ラベル付き木",
+    "path": "Tree/prufer_code.cpp",
+    "description": "ラベル付き無向木をPrüfer列に符号化し、列から元の木を復元します。",
+    "category": "木",
+    "categoryId": "Tree"
+  },
+  {
+    "title": "KMP法・接頭辞関数",
+    "path": "String/kmp.cpp",
+    "description": "各接頭辞の最長の真の接頭辞兼接尾辞を求め、パターンの全出現を線形時間で検索します。",
+    "category": "文字列",
+    "categoryId": "String"
+  },
+  {
+    "title": "GCD・LCM畳み込み",
+    "path": "MathNumberTheory/gcd_lcm_convolution.cpp",
+    "description": "重み付きの添字ペアを、最大公約数または最小公倍数ごとに集計します。",
+    "category": "整数論",
+    "categoryId": "MathNumberTheory"
+  },
+  {
+    "title": "Pickの定理・多角形内の格子点",
+    "path": "Geometry/pick_lattice_points.cpp",
+    "description": "格子多角形の面積の2倍、境界の格子点数、内部の格子点数を整数で求めます。",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
+    "title": "de Bruijn列",
+    "path": "MathCombinatorics/de_bruijn_sequence.cpp",
+    "description": "$K$ 種類の記号で作れる長さ $N$ の列が、巡回する連続区間として各1回現れる列を構成します。",
+    "category": "組合せ",
+    "categoryId": "MathCombinatorics"
   }
 ]

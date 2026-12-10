@@ -46,6 +46,7 @@ HEADERS = {
     'Snippets/lazy_segtree_custom.cpp':['atcoder/lazysegtree'],
 }
 PASTE_DEPENDENCIES = {
+    'MathNumberTheory/gcd_lcm_convolution.cpp':'MathNumberTheory/divisor_multiple_transforms.cpp',
     'DataStructureBasic/static_range_inversions.cpp':'Search/mo.cpp',
     'Geometry/furthest_pair.cpp':'Geometry/convex_hull.cpp',
     'Tree/tree_distance_frequency.cpp':'Tree/centroid_decomposition.cpp',

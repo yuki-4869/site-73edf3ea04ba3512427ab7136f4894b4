@@ -184,5 +184,15 @@
   "DiscreteConvexity/alien_trick.cpp": "c6cc9b29887256a8439403de27cb01a6d9041823",
   "Geometry/convex_polygon_location.cpp": "6a9118f5f8b2c9b3145e7460d9728af1cc08e7e4",
   "Search/subset_sum_bitset.cpp": "53e9b2822cb4942ccaf664a1e5501137d66b6254",
-  "Graph/bellman_ford.cpp": "75e3816428169998b9517831ae659173c3181992"
+  "Graph/bellman_ford.cpp": "75e3816428169998b9517831ae659173c3181992",
+  "DataStructureBasic/fast_set.cpp": "b17e6ff3eb102966ee5d184e7929296c3efe0e52",
+  "Geometry/pick_lattice_points.cpp": "a6de64f0b3972b822b55f3175c5abbd29d414aeb",
+  "Graph/incremental_bridge_connectivity.cpp": "ce833b10ae7fdce8314c6e171f17b86f441ded47",
+  "Graph/range_to_range_graph.cpp": "4cbfe58ab3d3ab9605a583d28f690e07f9287aec",
+  "Graph/stable_matching.cpp": "ee7571718cbf5275b398657611b8710ed2acbb07",
+  "Graph/topological_sort.cpp": "e2b380ca44bec0a7d778aa6b4caf714ffa16e068",
+  "MathCombinatorics/de_bruijn_sequence.cpp": "dc96b6d6f778581fa6cc6324f4acb6ef023f7111",
+  "MathNumberTheory/gcd_lcm_convolution.cpp": "2974e7ae0dcf4ebb53b580d10138c4ee1eb544b7",
+  "String/kmp.cpp": "18d02222b0a1d3dcb597e3fe1bcf7b1c97e9443d",
+  "Tree/prufer_code.cpp": "069cb3c3696dc9e39c9799863516109e2d3210bf"
 }

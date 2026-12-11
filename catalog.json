@@ -1391,5 +1391,12 @@
     "description": "$K$ 種類の記号で作れる長さ $N$ の列が、巡回する連続区間として各1回現れる列を構成します。",
     "category": "組合せ",
     "categoryId": "MathCombinatorics"
+  },
+  {
+    "title": "重複順列の辞書順順位",
+    "path": "MathCombinatorics/multiset_permutation.cpp",
+    "description": "重複を含む要素から作れる異なる順列の総数を数え、辞書順の順位と順列を相互に変換します。",
+    "category": "組合せ",
+    "categoryId": "MathCombinatorics"
   }
 ]

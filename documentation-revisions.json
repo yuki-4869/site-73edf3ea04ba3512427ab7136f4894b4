@@ -194,5 +194,6 @@
   "MathCombinatorics/de_bruijn_sequence.cpp": "dc96b6d6f778581fa6cc6324f4acb6ef023f7111",
   "MathNumberTheory/gcd_lcm_convolution.cpp": "2974e7ae0dcf4ebb53b580d10138c4ee1eb544b7",
   "String/kmp.cpp": "18d02222b0a1d3dcb597e3fe1bcf7b1c97e9443d",
-  "Tree/prufer_code.cpp": "069cb3c3696dc9e39c9799863516109e2d3210bf"
+  "Tree/prufer_code.cpp": "069cb3c3696dc9e39c9799863516109e2d3210bf",
+  "MathCombinatorics/multiset_permutation.cpp": "e8f1dbbef0f4af6b332bef2224957955afd8c771"
 }

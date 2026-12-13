@@ -1,190 +1,79 @@
-# Functional Graph
+# DoublingFunctional
 
-[説明書の目次](../index.md) · [コード](../../../Graph/functional_graph.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/6a2c2c416c8c9876548fa52bd453746cc24823a1/Graph/functional_graph.cpp)
+各頂点の移動先が1つのグラフで、k回後の頂点や2人が同時に移動して初めて出会う時刻を求めます。
 
-各頂点の出次数が1である有向グラフについて、到達するサイクルとそこまでの距離を前計算します。
+[DoublingFunctionalProd](binary_lifting.md) · [DoublingDag](doubling_dag.md) · [DoublingDagProd](doubling_dag_prod.md)
 
-型エイリアス・マクロとコードの置き方は [共通設定](../common.md) を参照してください。
+## 引数と制約
 
-**記号**
+- `to` は長さ $N$ の `vl` です。頂点は 0 始まりで、$N$ は `int` に収まるものとします。
+- 各頂点から出る辺は 1 本です。$0 \le \mathrm{to}[v] < N$ を満たす必要があります。自己ループも使えます。
+- `distance` と `meet` は 0 回目を含みます。始点が同じなら両方とも `0` です。
+- `jump` と `jump_all` の回数は `unsigned long long` で、最大 $2^{64}-1$ です。`get(v,i)` の指数は $0 \le i < 64$ です。
+- `get(v,i)` は $2^i \le N$ なら定数時間で、それを超えても `jump` を使って求められます。
 
-N=to.size()。v は頂点番号。
+## 構築と再構築
 
-**共通の前提**
+個別の辺の更新には対応していません。変更後は `build` で再構築します。保持領域は構築時間と同じオーダーです。
 
-- to は vector<ll>。0<=to[v]<N。頂点vは0-indexed。
+| 呼び出し | 返り値 | 内容 | 計算量 |
+| --- | --- | --- | --- |
+| `DoublingFunctional db(to);` | `—` | 構築 | $O(N \log N)$ |
+| `db.build(to)` | `void` | 再構築 | $O(N \log N)$ |
 
-<details>
-<summary>API一覧</summary>
+## 移動と到達判定
 
-- [コンストラクタ](#api-1)
-- [FunctionalGraph::build](#api-2)
-- [FunctionalGraph::is_cycle](#api-3)
-- [FunctionalGraph::get_cycle_id](#api-4)
-- [FunctionalGraph::get_dist](#api-5)
-- [FunctionalGraph::get_root](#api-6)
-- [FunctionalGraph::get_cycle_len](#api-7)
-- [FunctionalGraph::get_cycle_pos](#api-8)
+| 呼び出し | 返り値 | 内容 | 計算量 |
+| --- | --- | --- | --- |
+| `db.jump(v,k)` | `ll` | v から k 回移動した頂点 | $O(\log N)$ |
+| `db.jump_all(k)` | `vl` | 全始点の k 回後の頂点を添字順に返す | $O(N \log N)$ |
+| `db.get(v,i)` | `ll` | $2^i$ 回後の頂点（表の範囲内なら定数時間） | $O(\log N)$ |
+| `db.distance(u,v)` | `ll` | u から初めて v に着く回数。到達不能なら -1 | $O(\log N)$ |
+| `db.reachable(u,v)` | `bool` | u から v に到達できるか | $O(\log N)$ |
+| `db.meet(u,v)` | `ll` | 2人が同時に進み初めて一致する時刻。会えなければ -1 | $O(\log N)$ |
+| `db.orbit_size(v)` | `ll` | v を含めて到達できる異なる頂点数 | $O(1)$ |
 
-</details>
+## サイクル情報
 
-## 型・テンプレート引数
+| 呼び出し | 返り値 | 内容 | 計算量 |
+| --- | --- | --- | --- |
+| `db.is_cycle(v)` | `bool` | v 自身がサイクル上にあるか | $O(1)$ |
+| `db.get_cycle_id(v)` | `ll` | 最終的に入るサイクルの番号 | $O(1)$ |
+| `db.get_cycle_len(v)` | `ll` | そのサイクルの頂点数 | $O(1)$ |
+| `db.get_dist(v)` | `ll` | 最初にサイクルに入るまでの辺数 | $O(1)$ |
+| `db.get_root(v)` | `ll` | 最初に到達するサイクル上の頂点 | $O(1)$ |
+| `db.get_cycle_pos(v)` | `ll` | 入口のサイクル内の位置（0 始まり） | $O(1)$ |
 
-```cpp
-struct FunctionalGraph;
-```
+分解結果は直接参照できます。構築後に書き換えると前計算と矛盾するため、読み取り専用として扱います。
 
-## この実装の注意点
-
-閉路情報の前計算は $O(N)$ です。任意回数の遷移後の頂点を求めるには [Binary Lifting](binary_lifting.md) を使います。
-
-<a id="api-1"></a>
-
-## コンストラクタ
-
-```cpp
-FunctionalGraph(const vl& _to);
-```
-
-`_to[v]` を頂点 `v` の次の頂点とし、閉路と各頂点からの距離を前計算します。
-
-**計算量**
-
-- O(N)。
-
-<a id="api-2"></a>
-
-## FunctionalGraph::build
-
-```cpp
-void build(const vl& _to);
-```
-
-toから全情報を再構築します。入次数が0になった頂点を順に取り除いて閉路を特定し、除いた順序の逆順に移動先から流入先と距離を求めます。
-
-**計算量**
-
-- O(N)。
-
-<a id="api-3"></a>
-
-## FunctionalGraph::is_cycle
-
-```cpp
-bool is_cycle(ll v);
-```
-
-v自身がサイクル上にあるかを返します。
-
-**計算量**
-
-- O(1)。
-
-<a id="api-4"></a>
-
-## FunctionalGraph::get_cycle_id
-
-```cpp
-ll get_cycle_id(ll v);
-```
-
-vから進んで最終的に入るサイクルの番号を返します。
-
-**計算量**
-
-- O(1)。
-
-<a id="api-5"></a>
-
-## FunctionalGraph::get_dist
-
-```cpp
-ll get_dist(ll v);
-```
-
-vから初めてサイクルに入るまでの辺数を返します。
-
-**計算量**
-
-- O(1)。
-
-<a id="api-6"></a>
-
-## FunctionalGraph::get_root
-
-```cpp
-ll get_root(ll v);
-```
-
-vから初めて到達するサイクル上の頂点を返します。
-
-**計算量**
-
-- O(1)。
-
-<a id="api-7"></a>
-
-## FunctionalGraph::get_cycle_len
-
-```cpp
-ll get_cycle_len(ll v);
-```
-
-vが到達するサイクルの長さを返します。
-
-**計算量**
-
-- O(1)。
-
-<a id="api-8"></a>
-
-## FunctionalGraph::get_cycle_pos
-
-```cpp
-ll get_cycle_pos(ll v);
-```
-
-到達先のサイクル入口が、そのサイクル内で何番目かを返します。
-
-**計算量**
-
-- O(1)。
-
-## 取得できる情報
-
-| 名前 | 内容 |
+| メンバ | 内容 |
 | --- | --- |
-| `to[v]` | 次の頂点 |
-| `on_cycle[v]` | サイクル上か |
-| `cycle_id[v]` | 到達するサイクルのID |
-| `cycle_len[c]` | サイクルcの長さ |
-| `dist[v]` | サイクルまでの距離 |
-| `root_cycle[v]` | 入口の頂点 |
-| `root_pos[v]` | 入口のサイクル内位置 |
-| `n` | 頂点数 |
-| `indeg[v]` | 閉路外の頂点を除去した後の入次数。閉路上なら1、閉路外なら0 |
-| `cycle_pos[v]` | 頂点 `v` 自身の閉路内位置。閉路外なら `-1` |
-| `rev[v]` | `to[u] == v` を満たす入力上の頂点 `u` の列 |
+| `n`, `to[v]`, `rev[v]` | 頂点数、次の頂点、逆向き隣接リスト |
+| `indeg[v]`, `on_cycle[v]` | 流入木を除いた後の入次数と、サイクル上かどうか |
+| `cycle_id[v]`, `cycle_len[c]` | 到達するサイクルの番号と、サイクル c の長さ |
+| `cycle_pos[v]` | v 自身のサイクル内位置。サイクル外なら `-1` |
+| `dist[v]`, `root_cycle[v]`, `root_pos[v]` | 入口までの距離、入口の頂点とその位置 |
+
+## 以前のクラス名を使う場合
+
+| 呼び出し | 返り値 | 内容 | 計算量 |
+| --- | --- | --- | --- |
+| `FunctionalGraph fg(to);` | `—` | サイクル分解のみ。上記のサイクル情報を取得可能 | $O(N)$ |
+| `fg.build(to)` | `void` | サイクル分解の再構築 | $O(N)$ |
+
+## サイクルに入った後の移動
+
+入口までの距離を $D$、サイクル長を $L$ とします。$k \ge D$ のとき、移動先は $D+(k-D)\bmod L$ 回進んだ頂点と一致します。これにより移動先の表は $O(\log N)$ 段で済みます。
+
+同時に出発した 2 人の入口までの距離が異なるとき、出会える最初の候補は両者がサイクルに入った時刻です。その時刻に別の頂点にいれば、以後も同じ間隔を保ちます。
 
 ## 使用例
 
-必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
-
 ```cpp
-vl to={1,2,3,4,5,2,1};
-FunctionalGraph fg(to);
-assert(fg.get_dist(0)==2);
-assert(fg.get_root(0)==2);
-assert(fg.get_cycle_len(0)==4);
-assert(fg.is_cycle(2) && !fg.is_cycle(0));
+vl to={1,2,3,2,1};
+DoublingFunctional db(to);
+assert(db.jump(0,1000000000000000000ULL)==2);
+assert(db.get_root(0)==2 && db.get_cycle_len(0)==2);
+assert(db.distance(0,3)==3 && db.distance(3,0)==-1);
+assert(db.meet(0,4)==1 && db.meet(2,3)==-1);
 ```
-
-## メモリ
-
-O(N)。
-
-## 使用例の確認状況
-
-GCC 13.3.0、`-std=c++23` とACLで、掲載例のコンパイル・実行および `assert` の成功を確認しました。
-
-元コードの未修正時の結果・検証条件は [C++23での確認結果](../validation.md) を参照してください。

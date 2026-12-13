@@ -280,9 +280,30 @@
     "categoryId": "Graph"
   },
   {
-    "title": "Functional Graph",
+    "title": "DoublingFunctional",
     "path": "Graph/functional_graph.cpp",
-    "description": "サイクル情報、到達可能性、距離",
+    "description": "ダブリング｜サイクル分解・距離・同時移動の合流",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "DoublingFunctionalProd",
+    "path": "Graph/binary_lifting.cpp",
+    "description": "ダブリング｜サイクルを含む移動の累積値と条件探索",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "DoublingDag",
+    "path": "Graph/doubling_dag.cpp",
+    "description": "ダブリング｜右方向の移動回数と境界探索",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
+    "title": "DoublingDagProd",
+    "path": "Graph/doubling_dag_prod.cpp",
+    "description": "ダブリング｜右方向の累積値と条件探索",
     "category": "グラフ",
     "categoryId": "Graph"
   },
@@ -290,13 +311,6 @@
     "title": "オイラー路・閉路",
     "path": "Graph/euler_trail.cpp",
     "description": "有向／無向グラフ。全辺を使えない場合は空vector",
-    "category": "グラフ",
-    "categoryId": "Graph"
-  },
-  {
-    "title": "Binary Lifting",
-    "path": "Graph/binary_lifting.cpp",
-    "description": "遷移のダブリングと結合則を満たす集計",
     "category": "グラフ",
     "categoryId": "Graph"
   },

@@ -162,8 +162,10 @@
     ]
   },
   "Graph/binary_lifting.cpp": {
-    "name": "BinaryLifting",
+    "name": "DoublingFunctionalProd",
     "prefix": [
+      "DoublingFunctionalProd",
+      "doubling_functional_prod",
       "BinaryLifting",
       "binary_lifting"
     ]
@@ -176,8 +178,10 @@
     ]
   },
   "Graph/functional_graph.cpp": {
-    "name": "FunctionalGraph",
+    "name": "DoublingFunctional",
     "prefix": [
+      "DoublingFunctional",
+      "doubling_functional",
       "FunctionalGraph",
       "functional_graph"
     ]
@@ -935,6 +939,20 @@
     "name": "minimum_inversion_tree_order",
     "prefix": [
       "minimum_inversion_tree_order"
+    ]
+  },
+  "Graph/doubling_dag.cpp": {
+    "name": "DoublingDag",
+    "prefix": [
+      "DoublingDag",
+      "doubling_dag"
+    ]
+  },
+  "Graph/doubling_dag_prod.cpp": {
+    "name": "DoublingDagProd",
+    "prefix": [
+      "DoublingDagProd",
+      "doubling_dag_prod"
     ]
   }
 }

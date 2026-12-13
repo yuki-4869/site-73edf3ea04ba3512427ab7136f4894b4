@@ -141,7 +141,7 @@ LazyAffineSumの既定modは998244353です。別mod、内部フィールド、S
 
 | 対象 | 確認事項 |
 | --- | --- |
-| [Functional Graph](usage/Graph/functional_graph.md) | 末尾コメントにあるjump/distance等は未実装。実際のget_* APIを説明 |
+| [旧Functional Graph（統合済み）](usage/Graph/functional_graph.md) | 初版で未実装だった `jump` と `distance` は DoublingFunctional で利用可能。旧クラス名はサイクル分解用に維持 |
 | [旧RangeSet（改訂済み）](usage/DataStructureBasic/range_set.md) | 旧版でeraseのコンパイルエラー、隣接区間の被覆・mexと削除数の不一致を再現。現在は修正済み |
 | [オンライン動的連結性](usage/DataStructureAdvanced/dynamic_connectivity.md) | コメント外の全角空白がコンパイルエラー |
 | [オフライン動的連結性](usage/Graph/offline_dynamic_connectivity.md) | 出力マクロpと内部vector pの初期化が衝突 |

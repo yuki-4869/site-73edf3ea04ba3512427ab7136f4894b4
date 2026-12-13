@@ -19,9 +19,9 @@
   "DiscreteConvexity/li_chao_tree.cpp": "dac9182d01a67c08367ee93c348d7b53078378a6",
   "FPSandPolynomial/xor_convolution.cpp": "767d61cc6daded91a558309d576ac5c08ac5a10d",
   "Geometry/argument_sort.cpp": "82b7060feadc6c51feb6bde70b77e27b9d6e5398",
-  "Graph/binary_lifting.cpp": "1e0275c55bd699ab4db21bbb53ba09894d46d15e",
+  "Graph/binary_lifting.cpp": "527fbeab1425cb180314a7828902aae94a733a3d",
   "Graph/euler_trail.cpp": "b5879a143a3338a8ae190af079516b98bb5857c9",
-  "Graph/functional_graph.cpp": "35fbedc2e19a15083cb8d7dc91bdb600a9e6fbf1",
+  "Graph/functional_graph.cpp": "f316e1fc774241905e4159febba57b5fda504f48",
   "Graph/lowlink.cpp": "2c945807e808a0f6c4560808040603f1a2b5bed1",
   "Graph/offline_dynamic_connectivity.cpp": "0785ae0710b39abe26a981f34b17e0cb85d66dea",
   "Graph/offline_dynamic_connectivity_weighted.cpp": "cb1f687b36e915c86e2d2ba3b96c2258464794cf",
@@ -195,5 +195,7 @@
   "MathNumberTheory/gcd_lcm_convolution.cpp": "2974e7ae0dcf4ebb53b580d10138c4ee1eb544b7",
   "String/kmp.cpp": "18d02222b0a1d3dcb597e3fe1bcf7b1c97e9443d",
   "Tree/prufer_code.cpp": "069cb3c3696dc9e39c9799863516109e2d3210bf",
-  "MathCombinatorics/multiset_permutation.cpp": "e8f1dbbef0f4af6b332bef2224957955afd8c771"
+  "MathCombinatorics/multiset_permutation.cpp": "e8f1dbbef0f4af6b332bef2224957955afd8c771",
+  "Graph/doubling_dag.cpp": "c584f6b1570a1e72439519c80dfa540f7e929347",
+  "Graph/doubling_dag_prod.cpp": "ddf0f544d6d1d4e0e1167e33264e0476a952a094"
 }

@@ -71,6 +71,14 @@
     return searchIndex;
   }
   const inlineSearch = $("#catalog-search");
+  const viewButtons = $$(".catalog-views button");
+  let catalogView = /^#(category-|snippet-reference)/.test(location.hash) ? "all" : "frequent";
+  let filterView = "all";
+  function selectView(view) {
+    if (inlineSearch.value.trim() || pinsOnly) filterView = view;
+    else catalogView = view;
+    applyFilter();
+  }
   const detailsToggle = $("#catalog-details");
   if (detailsToggle) {
     function showDetails(show) {
@@ -85,13 +93,25 @@
   async function applyFilter() {
     if (!inlineSearch) return;
     const request=++filterRequest;
-    const query = inlineSearch.value;
-    let index;
-    try { index = await loadIndex(); }
-    catch { index = $$(".library-row").map(row => ({ path: row.dataset.path, title: row.dataset.title, category: row.dataset.category, description: row.dataset.description, text: row.dataset.snippetPrefixes || "" })); }
-    if(request!==filterRequest)return;
-    const paths = new Set(index.filter(item => matches(item, query) && (!pinsOnly || pins.has(item.path))).map(item => item.path));
-    $$(".library-row").forEach(row => { row.hidden = !paths.has(row.dataset.path); });
+    const query = inlineSearch.value.trim();
+    const rows = $$(".library-row");
+    if (!query && !pinsOnly) filterView = "all";
+    const view = query || pinsOnly ? filterView : catalogView;
+    viewButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
+    let results;
+    if (query) {
+      let index;
+      try { index = await loadIndex(); }
+      catch { index = rows.map(row => ({ ...row.dataset, text: row.dataset.snippetPrefixes || "" })); }
+      if(request!==filterRequest)return;
+      results = new Set(index.filter(item => matches(item, query)).map(item => item.path));
+    }
+    const paths = new Set();
+    for (const row of rows) {
+      const {path, group} = row.dataset;
+      row.hidden = (view !== "all" && group !== view) || (pinsOnly && !pins.has(path)) || (results && !results.has(path));
+      if (!row.hidden) paths.add(path);
+    }
     const snippetRows=$$(".snippet-reference-row");
     snippetRows.forEach(row => { row.hidden = !paths.has(row.dataset.path); });
     const snippetEmpty=$("#snippet-reference-empty");
@@ -105,6 +125,10 @@
     $("#catalog-empty").hidden = paths.size > 0;
   }
   if (inlineSearch) {
+    viewButtons.forEach(button => button.addEventListener("click", () => selectView(button.dataset.view)));
+    $$("#sidebar .nav-category > a").forEach(link => link.addEventListener("click", () => selectView("all")));
+    $(".catalog-views").hidden = false;
+    applyFilter();
     inlineSearch.addEventListener("input", applyFilter);
     $("#pins-filter").addEventListener("click", () => {
       pinsOnly = !pinsOnly; $("#pins-filter").setAttribute("aria-pressed", String(pinsOnly)); applyFilter();

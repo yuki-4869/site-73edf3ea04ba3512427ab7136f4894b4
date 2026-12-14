@@ -74,6 +74,10 @@ body.nav-open{overflow:hidden}
 .page-heading h1,.doc-heading h1{font-weight:400;margin:0 0 20px;letter-spacing:normal;overflow-wrap:anywhere}
 .page-lead{margin:0 0 20px;font-size:16px;line-height:1.5;color:#666}
 .index-guides{margin:0 0 20px;font-size:14px;color:#666}
+.catalog-views{display:flex;gap:8px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.catalog-views button{min-height:44px;padding:0 16px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:15px}
+.catalog-views button:hover{color:var(--accent-hover)}
+.catalog-views button[aria-pressed=true]{color:var(--accent-hover);border-color:var(--accent);font-weight:600}
 .inline-search{display:flex;align-items:center;gap:10px;max-width:600px;height:40px;padding:0 10px;border:1px solid #e5e5e5;background:#fff}
 .inline-search>span{font-size:24px;color:#999}
 .inline-search input{flex:1;min-width:0;width:100%;padding:0;border:0;outline:none;background:#fff;color:#666;font-size:16px}

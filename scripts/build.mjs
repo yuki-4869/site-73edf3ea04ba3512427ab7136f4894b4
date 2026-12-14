@@ -224,7 +224,30 @@ for(const entry of entries) {
   if(codeSet.has(entry.path))manifest.push({path:entry.path,sha256:createHash("sha256").update(source).digest("hex"),blob:createHash("sha1").update("blob "+source.length+"\0").update(source).digest("hex"),bytes:source.length,url:codeUrl});
   documentRecords.push({source:entry.path,output:pagePathFor(entry.path),headings:rendered.toc.length});
 }
+const frequentPaths = new Set([
+  "template.cpp", "Templates/multiple_test_cases.cpp", "Templates/codeforces.cpp",
+  "DataStructureBasic/coordinate_compression.cpp", "DataStructureBasic/weighted_union_find.cpp",
+  "DataStructureBasic/rollback_union_find.cpp", "DataStructureBasic/range_set.cpp", "DataStructureBasic/binary_trie.cpp",
+  "DataStructureSegment/segtree_wrappers.cpp", "DataStructureSegment/lazy_segtree_wrappers.cpp",
+  "DataStructureSegment/wavelet_matrix.cpp", "Snippets/segtree_custom.cpp", "Snippets/lazy_segtree_custom.cpp",
+  "DiscreteConvexity/convex_hull_trick.cpp", "DiscreteConvexity/li_chao_tree.cpp",
+  "Graph/topological_sort.cpp", "Graph/lowlink.cpp", "Graph/kruskal.cpp",
+  "Graph/functional_graph.cpp", "Graph/binary_lifting.cpp", "Graph/doubling_dag.cpp", "Graph/doubling_dag_prod.cpp",
+  "Tree/lca.cpp", "Tree/hld.cpp", "Tree/rerooting.cpp", "Tree/tree_diameter.cpp", "Tree/virtual_tree.cpp",
+  "MathNumberTheory/divisors.cpp", "MathNumberTheory/linear_sieve.cpp",
+  "MathNumberTheory/miller_rabin_pollard_rho.cpp", "MathNumberTheory/enumerate_quotients.cpp",
+  "LinearAlgebra/matrix_power.cpp", "LinearAlgebra/xor_basis.cpp",
+  "FPSandPolynomial/fps.cpp", "FPSandPolynomial/bitmask_transforms.cpp",
+  "String/static_rolling_hash.cpp", "String/dynamic_rolling_hash.cpp", "String/trie_lowercase.cpp", "String/palindrome_radius.cpp",
+  "Geometry/convex_hull.cpp", "Search/mo.cpp", "Search/longest_increasing_subsequence.cpp"
+]);
+function catalogGroup(item) {
+  if (item.categoryId === "Heuristic") return ' data-group="ahc"';
+  return frequentPaths.has(item.path) ? ' data-group="frequent"' : "";
+}
 const header='<header class="page-heading"><h1>ライブラリ一覧</h1><p class="index-guides">C++23 · <a href="'+base+'guide/common.html">共通設定</a> · <a href="'+base+'guide/review-notes.html">確認事項・既知の制約</a> · <a href="#snippet-reference">スニペット早見表</a></p></header>'+
+  '<div class="catalog-views" role="group" aria-label="表示するライブラリ" hidden>'+
+  '<button type="button" data-view="frequent">よく使う</button><button type="button" data-view="all">すべて</button><button type="button" data-view="ahc">AHC</button></div>'+
   '<label class="inline-search"><span aria-hidden="true">⌕</span><input type="search" id="catalog-search" placeholder="名前・関数・用途で検索…" aria-label="ライブラリを絞り込む" autocomplete="off"><kbd>/</kbd></label>'+
   '<div class="catalog-controls"><span id="catalog-count" aria-live="polite">'+entries.length+' 件</span><button class="text-button" id="catalog-details" aria-pressed="false">説明を表示</button><button class="text-button" id="pins-filter" aria-pressed="false">ピン留めのみ</button></div>'+
   '<nav class="category-index" aria-label="分類から探す">'+categories.map((c,i)=>'<a href="#category-'+(i+1)+'">'+esc(c.title)+'</a>').join("")+'</nav>';
@@ -232,7 +255,7 @@ let sections="";
 for(let i=0;i<categories.length;i++){
   const category=categories[i],items=entries.filter(x=>x.categoryId===category.id);
   sections+='<section class="category-section" id="category-'+(i+1)+'"><h2>'+esc(category.title)+'</h2><ul class="catalog-list">'+
-    items.map(item=>'<li class="library-row" data-path="'+esc(item.path)+'" data-title="'+esc(item.title)+'" data-description="'+esc(item.description)+'" data-category="'+esc(item.category)+'" data-snippet-prefixes="'+esc(snippetFor(item)?.prefixes.join(" ")||"")+'"><a class="library-link" href="'+base+pagePathFor(item.path)+'">'+esc(item.title)+(item.path.endsWith(".txt")?'<span class="data-tag">DATA</span>':"")+'</a><div class="row-details"><small>'+esc(item.path)+'</small><p>'+esc(item.description)+'</p><button class="pin-button" data-pin="'+esc(item.path)+'" aria-pressed="false" aria-label="ピン留めする">☆</button></div></li>').join("")+'</ul></section>';
+    items.map(item=>'<li class="library-row" data-path="'+esc(item.path)+'"'+catalogGroup(item)+' data-title="'+esc(item.title)+'" data-description="'+esc(item.description)+'" data-category="'+esc(item.category)+'" data-snippet-prefixes="'+esc(snippetFor(item)?.prefixes.join(" ")||"")+'"><a class="library-link" href="'+base+pagePathFor(item.path)+'">'+esc(item.title)+(item.path.endsWith(".txt")?'<span class="data-tag">DATA</span>':"")+'</a><div class="row-details"><small>'+esc(item.path)+'</small><p>'+esc(item.description)+'</p><button class="pin-button" data-pin="'+esc(item.path)+'" aria-pressed="false" aria-label="ピン留めする">☆</button></div></li>').join("")+'</ul></section>';
 }
 const snippetReference='<section class="snippet-reference" id="snippet-reference"><h2 id="snippet-reference-title">スニペット早見表</h2><p>エディターで呼び出し語を入力し、補完候補からスニペットを選択します。同じ行の呼び出し語は、どれも同じコードを展開します。</p><div class="table-wrap"><table aria-labelledby="snippet-reference-title"><thead><tr><th scope="col">ライブラリ／スニペット</th><th scope="col">呼び出し語（prefix）</th></tr></thead><tbody>'+
   entries.filter(item=>item.path.endsWith(".cpp")).map(item=>{const snippet=snippetFor(item);return '<tr class="snippet-reference-row" data-path="'+esc(item.path)+'"><th scope="row"><a href="'+base+pagePathFor(item.path)+'">'+esc(snippet.name)+'</a></th><td>'+snippetWords(snippet)+'</td></tr>';}).join("")+

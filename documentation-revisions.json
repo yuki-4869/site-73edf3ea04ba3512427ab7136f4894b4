@@ -198,5 +198,6 @@
   "MathCombinatorics/multiset_permutation.cpp": "e8f1dbbef0f4af6b332bef2224957955afd8c771",
   "Graph/doubling_dag.cpp": "c584f6b1570a1e72439519c80dfa540f7e929347",
   "Graph/doubling_dag_prod.cpp": "ddf0f544d6d1d4e0e1167e33264e0476a952a094",
-  "Geometry/largest_rectangle.cpp": "f91e764e2f954fc9e0cbc883f70551a7be24b8cd"
+  "Geometry/largest_rectangle.cpp": "f91e764e2f954fc9e0cbc883f70551a7be24b8cd",
+  "DiscreteConvexity/knuth_interval_dp.cpp": "b044e42364a87cbd2dcea85c49a00003064479f1"
 }

@@ -1419,5 +1419,12 @@
     "description": "ヒストグラムの下や、グリッドの利用可能なマスだけで作れる最大長方形の面積と位置を求めます。",
     "category": "幾何",
     "categoryId": "Geometry"
+  },
+  {
+    "title": "Knuth最適化（区間DP）",
+    "path": "DiscreteConvexity/knuth_interval_dp.cpp",
+    "description": "四角不等式を満たす区間合併DPで、全区間の最小コストと最適な分割位置を二乗時間で求めます。",
+    "category": "CHT・離散凸性",
+    "categoryId": "DiscreteConvexity"
   }
 ]

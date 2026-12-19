@@ -72,6 +72,6 @@ for path in policy['shared_templates']:
 assert len(set(shared))==1,'Common declarations must follow code order in codet/codecf.'
 lines=(source/policy['line_reference']).read_text().splitlines()
 begin,end=policy['line_positions']['dijkstra']
-assert all(line.startswith('vl dijkstra(') for line in lines[begin-1:end])
+assert all(line.startswith(('vl dijkstra(', 'vl dijkstra_dist(')) for line in lines[begin-1:end])
 assert lines[policy['line_positions']['Pow2']-1].startswith('const vl Pow2={')
 print(f'{len(seen)} literal snippets match the complete source bytes; names, prefixes, and template links verified.')

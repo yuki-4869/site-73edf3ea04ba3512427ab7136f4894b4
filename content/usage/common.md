@@ -96,7 +96,7 @@ Nは要素・頂点数、Mは辺数、sigmaは異なる値数など、各ペー�
 
 ## 基本テンプレート内の最短距離
 
-`dijkstra(g,s)` または `dijkstra(g,vl{s1,s2})` で、各頂点までの最短距離を `vl` で取得できます。`graph` は各辺を距離1、`Graph` は `(行き先, 非負重み)` として扱います。`dist[v]` が頂点 `v` の距離、未到達は `inf` です。返り値の長さは `g.size()` です。
+`dijkstra(g,s)` または `dijkstra(g,vl{s1,s2})` で、各頂点までの最短距離を `vl` で取得できます。`graph` は各辺を距離1、`Graph` は `(行き先, 非負重み)` として扱います。全頂点の初期距離を渡す場合は `dijkstra_dist(g,dist)` を使い、始点にしない頂点を `dijkstra_inf` で埋めます。どの関数も返り値は `g.size()` 項で、未到達は `dijkstra_inf`（`3000000000000000000LL`）です。
 
 全オーバーロード・制約・計算量は [基本テンプレートのdijkstra](template.md#dijkstra) を参照してください。
 

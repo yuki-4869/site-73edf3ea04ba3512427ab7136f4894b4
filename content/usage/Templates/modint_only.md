@@ -897,55 +897,59 @@ N!/(N-r)!をmintで返します。範囲外では0。
 
 <a id="dijkstra"></a>
 
-## dijkstra（単一始点・複数始点の最短距離）
+## dijkstra・dijkstra_dist（単一始点・複数始点・初期距離指定）
 
-6個のオーバーロードを各1行にまとめ、テンプレートの96〜101行目に配置しています。
+返り値は頂点番号順に距離を並べた `vl` です。**未到達の判定には `dist[v]==dijkstra_inf` を使います。** `dijkstra_inf` は `3000000000000000000LL` です。汎用定数の `inf` は引き続き `LLONG_MAX` です。
+
+| 呼び出し | 初期距離 |
+| --- | --- |
+| `dijkstra(g,s)` | 頂点 `s` だけが 0 |
+| `dijkstra(g,vl{0,2})` | 頂点 0 と 2 がともに 0 |
+| `dijkstra_dist(g,dist)` | すべての頂点に `dist[v]` を指定 |
+
+`dijkstra_dist` は、頂点 $v$ ごとに $\min_s (\mathrm{dist}[s]+\mathrm{cost}(s,v))$ を求めます。ここで $\mathrm{cost}(s,v)$ は $s$ から $v$ への最短距離です。始点にしたくない頂点には `dijkstra_inf` を入れます。初期距離を与えた頂点も、他の始点を経由した方が短ければ更新されます。
 
 ```cpp
-vl dijkstra(const graph& g,ll s);
-vl dijkstra(const graph& g,const vl& starts);
-vl dijkstra(const graph& g,initializer_list<ll> starts);
-vl dijkstra(const Graph& g,ll s);
-vl dijkstra(const Graph& g,const vl& starts);
-vl dijkstra(const Graph& g,initializer_list<ll> starts);
+Graph g={{{1,5}},{{2,7}},{},{}};
+vl dist(g.size(),dijkstra_inf);
+dist[0]=2;
+dist[1]=10;
+auto ans=dijkstra_dist(g,dist);
+assert((ans==vl{2,7,14,dijkstra_inf}));
 ```
 
-| 引数 | 内容 |
-| --- | --- |
-| `g` | `graph` は行き先の列、`Graph` は `(行き先, 重み)` の列からなる隣接リスト |
-| `s` | 単一の始点 |
-| `starts` | 複数の始点。`vl` または `{s1,s2,...}` で指定 |
+頂点 1 は、頂点 0 からの移動で $2+5=7$ に改善します。頂点 2 の距離は $7+7=14$、頂点 3 は未到達です。`dist` は値渡しなので元の配列は変わりません。元の値が不要なら `dist=dijkstra_dist(g,move(dist));` でコピーを省けます。
 
-`N=g.size()` 項の `vl` を返します。`dist[v]` は始点集合のいずれかから頂点 `v` までの最短距離で、各始点の距離は `0`、未到達は `inf`（`9223372036854775807LL`）です。始点の重複は無視し、始点集合が空なら全要素が `inf` になります。入力グラフは変更しません。
+**関数一覧**
 
-`graph` の各辺は距離 `1` としてBFSで処理します。`Graph` は非負重みをダイクストラ法で処理します。有向グラフに対応し、無向グラフでは両方向の辺を登録してください。自己ループ・多重辺・重み `0` にも対応します。
+```cpp
+vl dijkstra(const graph& g,integral auto s);
+vl dijkstra(const graph& g,const vl& starts);
+vl dijkstra_dist(const graph& g,vl dist);
+vl dijkstra(const Graph& g,integral auto s);
+vl dijkstra(const Graph& g,const vl& starts);
+vl dijkstra_dist(const Graph& g,vl dist);
+```
 
 **制約・添字**
 
-- 頂点番号・始点・各辺の行き先は `0` 以上 `N` 未満です。`dist[0],...,dist[N-1]` が頂点番号順の距離です。
-- 1-indexedの隣接リストを `g(N+1)` で用意した場合、返り値も `N+1` 項になります。`dist[1],...,dist[N]` を使い、ちょうど `N` 項必要なら先頭要素を取り除いてください。
-- `Graph` の重みは `0` 以上 `inf` 以下です。必要な最短距離は `inf` 未満としてください。距離の和が `inf` 以上になる遷移は加算前に除外するため、符号付き整数のオーバーフローを起こしません。そのような距離しか持たない頂点も `inf` になります。
-- 頂点数 `0` の場合は空の始点集合を指定してください。
+- `N=g.size()`。頂点番号は 0 以上 `N` 未満。引数 `dist` と返り値はともに `N` 項です。1-indexed で使う場合はグラフ、初期距離ともに先頭に 1 要素余分に用意します。
+- `graph` は行き先の列で、各辺の重みは 1 です。`Graph` は `{行き先, 非負重み}` の列です。無向辺は両方向に登録します。自己ループ・多重辺も使えます。
+- `starts` の重複は無視します。始点が空なら全要素が `dijkstra_inf` になります。`initializer_list` 専用の関数はなく、波括弧で列挙した場合は `vl` に変換されます。
+- 初期距離には負の値も指定できます。初期距離が `dijkstra_inf` 以上の頂点は始点になりません。最短距離が `dijkstra_inf` 以上になる場合も返り値は `dijkstra_inf` です。辺の重みとの加算で `ll` を超える候補は無視します。
 
 **計算量**
 
-`M` は隣接リストに登録した辺の総数、`K` は始点リストの長さ（単一始点では `1`）です。
+$M$ は登録した辺の総数、$K$ は始点リストの長さ（単一始点では 1）です。追加メモリには返り値を含みます。
 
-| 型 | 時間 | 返り値を含む追加メモリ |
+| グラフ・関数 | 時間 | 追加メモリ |
 | --- | --- | --- |
-| `graph` | `O(N+M+K)` | `O(N)`。波括弧の始点指定では変換用に別途 `O(K)` |
-| `Graph` | `O(N+K+M log M)` | `O(N+M)`。波括弧の始点指定では変換用に別途 `O(K)` |
+| `graph` で `dijkstra` | $O(N+M+K)$ | $O(N)$ |
+| `graph` で `dijkstra_dist` | $O(M+N\log(N+2))$ | $O(N)$ |
+| `Graph` で `dijkstra` | $O(K+(N+M)\log(N+M+2))$ | $O(N+M)$ |
+| `Graph` で `dijkstra_dist` | $O((N+M)\log(N+M+2))$ | $O(N+M)$ |
 
-単純グラフの重み付き版は通常の `O((N+M) log N+K)` と表せます。既存の基本テンプレートに含まれる定義だけで利用でき、ヘッダーの追加は不要です。
-
-```cpp
-graph g={{1},{2},{},{}};
-assert((dijkstra(g,0)==vl{0,1,2,inf}));
-assert((dijkstra(g,vl{0,2})==vl{0,1,0,inf}));
-Graph wg={{{1,5},{2,20}},{{2,7}},{},{}};
-assert((dijkstra(wg,0)==vl{0,5,12,inf}));
-assert((dijkstra(wg,{0,2})==vl{0,5,0,inf}));
-```
+重み 1 かつ始点の距離がすべて 0 のときは `dijkstra` の BFS を使うと線形時間です。`dijkstra_dist` は初期距離の小さい順に処理するため、`graph` でもヒープを使います。重みが 1 なら各頂点は最初に緩和された時点で最短距離が決まるため、辺を通じたヒープへの追加は高々 $N$ 回です。波括弧から始点列を作る場合は別途 $O(K)$ の一時メモリが必要です。
 
 <a id="pow2-table"></a>
 
@@ -1031,6 +1035,7 @@ p(-wide);                 // -18446744073709551616
 
 | 名前 | 内容 |
 | --- | --- |
+| `dijkstra_inf` | `3000000000000000000LL`。最短距離の未到達を表す値 |
 | `Inf`, `Inf9`, `inf18`, `inf` | $2^{31}-1$、$10^9$、$10^{18}$、`LLONG_MAX`。番兵として使う場合は後続の加減算を範囲内に収める |
 | `mod` | `998244353` |
 | `dx,dy` | 4近傍の座標差。添字が対応する組を使う |
@@ -1048,11 +1053,14 @@ assert(ceil_div(-5,2)==-2 && floor_div(-5,2)==-3);
 factorial(10); assert(nCr(5,2).val()==10);
 assert(Pow2.size()==61 && Pow2[0]==1LL && Pow2[60]==1152921504606846976LL);
 graph g={{1},{2},{},{}};
-assert((dijkstra(g,0)==vl{0,1,2,inf}));
-assert((dijkstra(g,vl{0,2})==vl{0,1,0,inf}));
+assert((dijkstra(g,0)==vl{0,1,2,dijkstra_inf}));
+assert((dijkstra(g,vl{0,2})==vl{0,1,0,dijkstra_inf}));
 Graph wg={{{1,5},{2,20}},{{2,7}},{},{}};
-assert((dijkstra(wg,0)==vl{0,5,12,inf}));
-assert((dijkstra(wg,{0,2})==vl{0,5,0,inf}));
+assert((dijkstra(wg,0)==vl{0,5,12,dijkstra_inf}));
+assert((dijkstra(wg,vl{0,2})==vl{0,5,0,dijkstra_inf}));
+vl init={10,3,dijkstra_inf,dijkstra_inf};
+assert((dijkstra_dist(g,init)==vl{10,3,4,dijkstra_inf}));
+assert((dijkstra_dist(wg,init)==vl{10,3,10,dijkstra_inf}));
 ```
 
 ## メモリ
@@ -1061,7 +1069,7 @@ assert((dijkstra(wg,{0,2})==vl{0,5,0,inf}));
 
 ## 使用例の確認状況
 
-GNU C++23とACLで、掲載例のコンパイル・実行を確認しています。ダイクストラは4種類のテンプレートそれぞれで、境界条件とFloyd–Warshall法によるランダム比較を行っています。
+GNU C++23とACLで、掲載例のコンパイル・実行を確認しています。4種類のテンプレートで境界条件を検査し、通常の始点指定は Floyd–Warshall 法、初期距離指定は Bellman–Ford 法とランダムに比較します。
 
 検証の際の準備:
 

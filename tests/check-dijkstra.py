@@ -21,8 +21,10 @@ paths=['template.cpp','Templates/multiple_test_cases.cpp','Templates/codeforces.
 for path in paths:
     full=(source/path).read_text()
     lines=full.splitlines()
-    positions=[i for i,line in enumerate(lines) if line.startswith('vl dijkstra(')]
+    positions=[i for i,line in enumerate(lines) if line.startswith(('vl dijkstra(', 'vl dijkstra_dist('))]
     assert len(positions)==6 and positions==list(range(positions[0],positions[0]+6)),path
+    assert sum(line.startswith('vl dijkstra_dist(') for line in lines)==2,path
+    assert not any('initializer_list' in lines[i] for i in positions),path
     assert any(line.startswith('const vl Pow2={') for line in lines),path
     first=next(i for i,line in enumerate(lines) if line.startswith('vl vl_n('))
     assert lines[first+1].startswith('vl vl_N('),path

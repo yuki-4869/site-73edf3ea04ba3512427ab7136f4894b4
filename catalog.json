@@ -128,7 +128,7 @@
   {
     "title": "Segment Tree Beats",
     "path": "DataStructureSegment/segment_tree_beats.cpp",
-    "description": "区間のchmin/chmax・加算・代入など",
+    "description": "区間 chmin・chmax・clamp・加算・代入。区間和・極値・第2極値・個数・最左位置を取得。",
     "category": "区間データ構造",
     "categoryId": "DataStructureSegment"
   },

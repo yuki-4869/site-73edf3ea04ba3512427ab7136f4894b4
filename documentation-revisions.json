@@ -10,7 +10,7 @@
   "DataStructureSegment/dynamic_weighted_wavelet_matrix.cpp": "2d3ec6f6a67e050fbc31e9f034ded5e4de4b3652",
   "DataStructureSegment/lazy_segtree_wrappers.cpp": "37e2f5d9892c0fd15d6469cb177a693c34cbe275",
   "DataStructureSegment/persistent_segment_tree.cpp": "115a4ad35b67ae204fdb399e49f49983793b52ab",
-  "DataStructureSegment/segment_tree_beats.cpp": "b29d0103ec5f54d24b05a76ad56e1e48f9897704",
+  "DataStructureSegment/segment_tree_beats.cpp": "153d5fb1d3bcec3e01efd0d84ab70cea070bbda3",
   "DataStructureSegment/segment_tree_beats_extra.cpp": "9f89de99b3d7edb7054ec724fadf20e39c265851",
   "DataStructureSegment/segtree_wrappers.cpp": "5c6fbc0fb71e4643004a08b3c752e82b544279d5",
   "DataStructureSegment/wavelet_matrix.cpp": "524156330b0c8cd7546819ed5cb51052a6c6ec09",

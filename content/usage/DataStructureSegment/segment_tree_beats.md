@@ -1,18 +1,16 @@
 # Segment Tree Beats
 
-[説明書の目次](../index.md) · [コード](../../../DataStructureSegment/segment_tree_beats.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/933b86ab8c6dde6d09fbe6328e4778a780264ed3/DataStructureSegment/segment_tree_beats.cpp)
+[説明書の目次](../index.md) · [コード](../../../DataStructureSegment/segment_tree_beats.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/55706fcfe116b97a9d8d283c62304bdf63c71631/DataStructureSegment/segment_tree_beats.cpp)
 
-列の区間chmin/chmax、加算、代入と、和・極値・極値の位置を管理します。
+区間の `chmin`・`chmax`・`clamp`・加算・代入に対応します。和や極値を一つだけ求めるなら `sum`・`min`・`max`、第2極値や個数もまとめて求めるなら `prod` を使います。
 
-型エイリアス・マクロとコードの置き方は [共通設定](../common.md) を参照してください。
+型エイリアスとコードの置き方は [共通設定](../common.md) を参照してください。
 
-**記号**
+**制約**
 
-N=配列長、INF=1LL<<60。第2極値は異なる値の第2位です。
-
-**共通の前提**
-
-- 区間は0<=l<=r<=N、位置は0<=i<N。clampはlo<=hi。値は番兵±INF（1<<60）と区別できる範囲に置き、和や加算をllに収めます。
+- 配列長を $N$ とします。添字は 0 始まり、区間は半開区間 `[l,r)` です。$0\le l\le r\le N$、$0\le i<N$ としてください。
+- `INF = 1LL << 60` です。配列の値・代入値・更新の上下限は `-INF` より大きく `INF` より小さい値にします。`clamp` には `lo <= hi` が必要です。
+- 区間和、遅延加算、値の差と個数の積など、中間演算も `long long` に収めてください。
 
 <details>
 <summary>API一覧</summary>
@@ -57,7 +55,10 @@ struct SegBeats;
 
 ## この実装の注意点
 
-単一のchmin/chmaxが常にO(log N)とは限りません。一般に操作列に対する償却評価です。空区間の極値は番兵になるので、通常は非空区間で極値・位置を取得します。
+- `chmin`・`chmax`・`clamp` は操作列に対して償却 $O(\log^2 N)$ です。1 回の更新で多数のノードを訪れる場合があります。
+- 第2極値は重複を除いた第2位です。同じ極値が複数あるとき、`argmin`・`argmax` は最左の位置を返します。
+- 空区間では和と個数は 0、最小値と第2最小値は `INF`、最大値と第2最大値は `-INF`、極値の位置は `INT_MAX`、位置検索の結果は `-1` です。
+- 高速化に伴い `Node` の末尾に `dirty` を追加しました。`Node` 全体を構造化束縛していた場合は、`t.sum` などのメンバ名で参照できます。`argmin`・`argmax` の返り値は従来どおり 2 要素です。
 
 <a id="api-1"></a>
 
@@ -199,7 +200,7 @@ void assign(int l,int r,ll x);
 void clamp(int l,int r,ll lo,ll hi);
 ```
 
-[l,r)を[lo,hi]に丸める
+`[l,r)` の各値を `min(max(A[i],lo),hi)` に置き換えます。上下限を 1 回の走査で適用し、`lo == hi` なら区間代入を行います。
 
 **計算量**
 
@@ -369,9 +370,7 @@ pair<ll,int> argmin(int l,int r);
 
 区間の {最小値,その最左位置} を返します。
 
-**制約**
-
-- 非空区間
+空区間の場合、位置は `INT_MAX` です。
 
 **計算量**
 
@@ -387,9 +386,7 @@ pair<ll,int> argmax(int l,int r);
 
 区間の {最大値,その最左位置} を返します。
 
-**制約**
-
-- 非空区間
+空区間の場合、位置は `INT_MAX` です。
 
 **計算量**
 
@@ -495,24 +492,46 @@ ll all_max()const;
 
 ## Node の集約と遅延情報
 
-`st` は区間ノードの配列です。`Node` の `mx1,mn1` は最大・最小、`mx2,mn2` はそれぞれ異なる次点、`mxc,mnc` は最大・最小の個数です。`mxid,mnid` はその最左位置、`lidx` は区間左端、`len` は区間の長さです。`add` と `setv,has_set` は遅延加算・代入タグです。ノードに残るタグは区間更新の表現なので、値の取得には `prod`、`get` や目的別の問い合わせを使います。
+`prod(l,r)` と `all_prod()` は `SegBeats::Node` を返します。
+
+| メンバ | 内容 |
+| --- | --- |
+| `sum`, `len`, `lidx` | 区間和、長さ、左端の添字 |
+| `mn1`, `mn2`, `mnc`, `mnid` | 最小値、第2最小値、最小値の個数、最小値の最左位置 |
+| `mx1`, `mx2`, `mxc`, `mxid` | 最大値、第2最大値、最大値の個数、最大値の最左位置 |
+
+`add`, `setv`, `has_set`, `dirty` は遅延伝播に使う内部情報です。`dirty` が偽なら子への伝播を省略します。値を読むときは `st` を直接参照せず、公開関数を使ってください。
+
+## 更新を打ち切れる条件
+
+更新区間に完全に含まれるノードに `chmin(l,r,x)` を適用する場合を考えます。
+
+- `mx1 <= x` なら値は変わりません。
+- `mn1 >= x` なら全要素が `x` になるため、区間代入だけで済みます。
+- 残りのうち `mx2 < x` なら、最大値の要素だけを更新できます。それ以外は子に降ります。
+
+`chmax` では最小値と最大値、不等号の向きを入れ替えます。
 
 ## 使用例
 
-必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。
-
 ```cpp
-SegBeats s(vl{1,5,3}); s.chmin(0,3,4); s.add(0,2,2);
-assert(s.sum(0,3)==12 && s.max(0,3)==6);
-auto [x,i]=s.argmin(0,3); assert(x==3 && i==0);
+SegBeats seg(vl{1,5,3});
+seg.chmin(0,3,4);              // {1,4,3}
+seg.add(0,2,2);                // {3,6,3}
+seg.clamp(0,3,4,5);            // {4,5,4}
+assert(seg.sum(0,3)==13);
+assert(seg.min(0,3)==4 && seg.max(0,3)==5);
+auto t=seg.prod(0,3);
+assert(t.mn1==4 && t.mnc==2 && t.mn2==5);
+auto [x,i]=seg.argmin(0,3);
+assert(x==4 && i==0);
+assert(seg.first_ge(0,3,5)==1);
+
+seg.chmin(0,3,2);              // {2,2,2}
+seg.add(1,3,3);                // {2,5,5}
+assert(seg.sum(0,2)==7 && seg.count_max(0,3)==2);
 ```
 
 ## メモリ
 
-O(N)。
-
-## 使用例の確認状況
-
-GCC 13.3.0、`-std=c++23` とACLで、掲載例のコンパイル・実行および `assert` の成功を確認しました。
-
-元コードの未修正時の結果・検証条件は [C++23での確認結果](../validation.md) を参照してください。
+$O(N)$ です。$\max(1,N)$ 以上の最小の 2 のべき乗を $B$ とすると、`st.size()` は $2B$ です。たとえば $N=200000$、`sizeof(SegBeats::Node)==88` の環境では、ノード配列は 524288 個で 44 MiB です。

@@ -70,11 +70,134 @@ void check(const graph&g,bool queries,mt19937_64&rng){
         }
     }
 }
+using WGraph=vector<vector<pll>>;
+long long path_checks=0,component_checks=0;
+void extended(const graph&g,const vl&w,bool weighted,int seed){
+    const int n=int(g.size());
+    WGraph wg(n);
+    for(int v=0;v<n;++v)for(ll u:g[v])
+        wg[v].push_back({u,(max<ll>(u,v)*13+min<ll>(u,v)*5+seed)%19-9});
+    CentroidDecomposition cd;
+    if(weighted)cd.build_weighted(wg,w);
+    else if(seed%2)cd.build(wg,w);
+    else cd.build(g,w);
+    require(cd.empty()==(n==0)&&cd.size()==n);
+    if(!n){require(cd.root()==-1&&cd.order().empty());return;}
+    require(cd.parent(cd.root())==-1);
+    vl sorted=cd.order();sort(sorted.begin(),sorted.end());
+    for(int i=0;i<n;++i)require(sorted[i]==i);
+    for(int c=0;c<n;++c){
+        const auto [l,r]=cd.range(c);
+        require(0<=l&&l<r&&r<=n&&cd.order()[l]==c);
+        const auto nodes=cd.vertices(c);
+        require(nodes.data()==cd.order().data()+l&&ll(nodes.size())==r-l&&cd.component_size(c)==r-l);
+        vector<int> part(n,-2);
+        for(ll x=cd.parent(c);x!=-1;x=cd.parent(x))part[x]=-3;
+        part[c]=-1;
+        vector<vl> groups;
+        for(ll s:g[c])if(part[s]==-2){
+            part[s]=int(groups.size());
+            vl q{s};
+            for(size_t i=0;i<q.size();++i)for(ll v:g[q[i]])if(part[v]==-2){
+                part[v]=part[s];q.push_back(v);
+            }
+            groups.push_back(q);
+        }
+        ll mass=w.empty()?1:w[c],cnt=1;
+        for(const auto&group:groups)for(ll x:group){mass+=w.empty()?1:w[x];++cnt;}
+        require(cd.component_weight(c)==mass&&cd.component_size(c)==cnt);
+        require(cd.children(c).size()==groups.size()&&cd.branch(c,c)==-1);
+        ll next=l+1;
+        for(ll child:cd.children(c)){
+            require(cd.parent(child)==c&&cd.range(child).first==next);
+            next=cd.range(child).second;
+            require(part[child]>=0);
+            const auto&group=groups[part[child]];
+            require(cd.component_size(child)==ll(group.size()));
+            ll sub=0;
+            for(ll x:group){
+                require(cd.branch(c,x)==child&&cd.is_ancestor(child,x));
+                sub+=w.empty()?1:w[x];
+            }
+            require(sub==cd.component_weight(child)&&sub<=mass/2);
+            if(!mass)require(ll(group.size())<=cnt/2);
+        }
+        require(next==r);
+        for(int v=0;v<n;++v){
+            require(cd.is_ancestor(c,v)==(part[v]>=-1));
+            if(part[v]<-1)require(cd.branch(c,v)==-1);
+        }
+        ++component_checks;
+    }
+    for(int u=0;u<n;++u){
+        vl q{u},par(n,-1),d(n);par[u]=u;
+        for(size_t i=0;i<q.size();++i)for(auto [v,cost]:wg[q[i]])if(par[v]==-1){
+            par[v]=q[i];d[v]=d[q[i]]+(weighted?cost:1);q.push_back(v);
+        }
+        const auto&a=cd.ancestors(u);
+        size_t t=0;
+        cd.for_each_ancestor(u,[&](ll c,ll len,ll child){
+            require(t<a.size()&&a[t]==pll(c,len)&&cd.depth(c)==ll(t));
+            require(d[c]==len&&cd.ancestor_dist(c,u)==len&&cd.branch(c,u)==child);
+            require(child==(t+1<a.size()?a[t+1].first:-1));++t;
+        });
+        require(t==a.size()&&a.front().first==cd.root()&&a.back()==pll(u,0));
+        vector<char> seen(n);
+        for(ll c=u;c!=-1;c=cd.parent(c))seen[c]=true;
+        for(int v=0;v<n;++v){
+            ll c=v;while(!seen[c])c=cd.parent(c);
+            require(cd.lca(u,v)==c&&cd.dist(u,v)==d[v]);
+            ll x=v;while(x!=u&&x!=c)x=par[x];require(x==c);
+            ++path_checks;
+        }
+    }
+}
+void extra_cases(){
+    extended({}, {},true,0);
+    mt19937_64 rng(719618);
+    for(int t=0;t<250;++t){
+        int n=1+int(rng()%70);
+        graph g(n);vl w(n);
+        for(int i=1;i<n;++i){
+            int p=int(rng()%i);g[p].push_back(i);g[i].push_back(p);
+        }
+        for(auto&row:g)shuffle(row.begin(),row.end(),rng);
+        for(ll&x:w)x=t%7==0?0:ll(rng()%23);
+        extended(g,{},true,t);extended(g,w,true,t);extended(g,w,false,t);
+    }
+    graph line(64);vl w(64);
+    for(int i=1;i<64;++i){
+        line[i-1].push_back(i);line[i].push_back(i-1);
+        w[i]=1LL<<(i-1);
+    }
+    extended(line,w,true,0);
+    CentroidDecomposition cd(line,w);
+    require(cd.component_weight(cd.root())==LLONG_MAX&&cd.depth(0)==63);
+    WGraph edge={{{1,LLONG_MIN}},{{0,LLONG_MIN}}};
+    cd.build_weighted(edge);require(cd.dist(0,1)==LLONG_MIN);
+    cd.build(edge);require(cd.dist(0,1)==1&&cd.component_weight(cd.root())==2);
+    cd.build_weighted({});require(cd.empty()&&cd.root()==-1);
+    graph g={{1},{0,2},{1}};
+    cd.build(g);
+    require(stops_silently([&]{cd.build(g,{1});}));
+    require(stops_silently([&]{cd.build(g,{1,-1,3});}));
+    require(stops_silently([&]{cd.build(g,{LLONG_MAX,1,0});}));
+    require(stops_silently([&]{cd.build_weighted({{{1,3}},{{0,4}}});}));
+    require(stops_silently([&]{cd.build_weighted({{{1,LLONG_MAX}},{{0,LLONG_MAX},{2,1}},{{1,1}}});(void)cd.dist(0,2);}));
+    require(stops_silently([&]{(void)cd.ancestor_dist(0,2);}));
+    require(stops_silently([&]{(void)cd.children(-1);}));
+    require(stops_silently([&]{(void)cd.vertices(3);}));
+    require(stops_silently([&]{(void)cd.lca(0,3);}));
+    cout<<"Centroid extensions: "<<path_checks<<" pair distances and LCAs, "<<component_checks<<" component checks, weighted edges and vertex masses, 9 silent-stop cases\n";
+}
 int main(){
+    extra_cases();
     mt19937_64 rng(4869);CentroidDecomposition empty;require(empty.size()==0);check({},false,rng);
     for(int n=1;n<=7;++n){
         size_t count=1;for(int i=0;i<n-2;++i)count*=size_t(n);
-        for(size_t code=0;code<count;++code){check(prufer(n,code),false,rng);++exhaustive_trees;}
+        for(size_t code=0;code<count;++code){auto tree=prufer(n,code);check(tree,false,rng);
+            extended(tree,{},false,int(code));
+            ++exhaustive_trees;}
     }
     for(int t=0;t<500;++t){
         const int n=1+int(rng()%80);graph g(static_cast<size_t>(n));
@@ -97,6 +220,8 @@ int main(){
         graph large(static_cast<size_t>(n));
         for(ll v=1;v<n;++v){ll p=shape==0?v-1:0;large[size_t(v)].push_back(p);large[size_t(p)].push_back(v);}
         CentroidDecomposition decomposition(large);require(decomposition.size()==n);
+        require(decomposition.dist(1,n-1)==(shape==0?n-2:2));
+        require(decomposition.vertices(decomposition.root()).size()==size_t(n));
         for(ll v=0;v<n;++v){
             const auto&path=decomposition.ancestors(v);require(path.size()==size_t(decomposition.depth(v)+1));require(path.size()<=size_t(bit_width(size_t(n))));
             ll above=-1;

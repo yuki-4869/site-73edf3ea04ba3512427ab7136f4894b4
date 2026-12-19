@@ -79,7 +79,7 @@
   "FPSandPolynomial/polynomial_product.cpp": "02666a0121b3e2af798f28a9814679b8e7c330a8",
   "FPSandPolynomial/combinatorial_fps.cpp": "85e22f6e882b3490c6610a7233e400aaf88e7605",
   "DataStructureSegment/persistent_lazy_segment_tree.cpp": "b382fd0c7fa41f0a9f28723a899d8a80ddf3e7a2",
-  "Tree/centroid_decomposition.cpp": "62c6ce99ae8116cdf899d64586ac812706b1425a",
+  "Tree/centroid_decomposition.cpp": "81ca1d316dd0077e732c09596cc86d2bc2d97ca4",
   "String/palindromic_tree.cpp": "b12145a7d42d685aa25487c87c289a3f9fdf7881",
   "Geometry/closest_pair.cpp": "5f986830f1fef1aee93769f1efedee8a3c85dd33",
   "Tree/link_cut_tree_basic.cpp": "52452a9373bc85df2c4a4a83e6e5d81b02a42cf3",

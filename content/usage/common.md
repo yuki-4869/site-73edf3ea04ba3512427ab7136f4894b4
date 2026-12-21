@@ -104,6 +104,10 @@ Nは要素・頂点数、Mは辺数、sigmaは異なる値数など、各ペー�
 
 `Pow2[i]` で `2^i`（`0<=i<=60`）を取得します。`code`（`template.cpp`）の128行目に61項を定数として展開済みで、型は `const vl` です。詳しくは [Pow2の説明](template.md#pow2-table) を参照してください。
 
+## 1 のビット数
+
+`code`・`codet`・`codecf` では `popcount(x)` で 1 の個数を取得できます。`popcount(-1LL)` は 64、`popcount(LL(-1))` は 128 です。[popcount の型と使用例](template.md#popcount) も参照してください。
+
 ## テンプレート間の順序と行番号
 
 `code` を共通関数・定数・型定義の順序の基準にします。`codet`・`codecf` も同じ順序に揃えます。説明ページの行番号は `code` を基準に記載します。

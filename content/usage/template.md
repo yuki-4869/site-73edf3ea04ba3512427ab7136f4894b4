@@ -1,6 +1,6 @@
 # 基本テンプレート
 
-[説明書の目次](index.md) · [コード](../../template.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/8aae7c868061f60e583280d6d8014bb13b0e9187/template.cpp)
+[説明書の目次](index.md) · [コード](../../template.cpp) · [確認対象の公開版](https://github.com/yuki-4869/Algorithm/blob/c0846f43d27346ece1d2e356361d55f861f132af/template.cpp)
 
 競技プログラミングの共通型・入出力・数学補助関数・最短距離をまとめたテンプレートです。
 
@@ -76,6 +76,7 @@ Nはvector長または二項係数の上側。ll=long long、LL=__int128。
 
 - [dijkstra](#dijkstra)
 - [Pow2](#pow2-table)
+- [popcount](#popcount)
 - [p](#print-line)
 - [ce・cld・cerr_vl・cerr_vvl・cerr_ver](#debug-output)
 
@@ -1037,6 +1038,27 @@ assert(p==1024LL);
 assert(Pow2.size()==61 && Pow2[60]==1152921504606846976LL);
 ```
 
+## popcount
+
+`popcount(x)` は整数 `x` のビット表現に含まれる 1 の個数を `int` で返します。計算時間・追加領域はともに $O(1)$ です。定数式でも使えます。
+
+| 引数の型 | 例 | 戻り値 |
+| --- | --- | --- |
+| `int` | `popcount(13)` | `3` |
+| `ll`（64 ビット） | `popcount(-1LL)` | `64` |
+| `LL`（符号付き 128 ビット） | `popcount(LL(-1))` | `128` |
+| `__uint128_t`（符号なし 128 ビット） | `popcount(__uint128_t(1)<<127)` | `1` |
+
+負数は引数の型と同じ幅の符号なし整数に変換して数えます。演算後の式を渡すと、その式の型が基準になります。例えば `1LL` は 64 ビットです。上位 64 ビットに 1 を立てるときはシフト前に `LL(1)` や `__uint128_t(1)` を使います。
+
+```cpp
+LL mask=(LL(1)<<100)|3;
+assert(popcount(mask)==3);
+static_assert(popcount(~__uint128_t(0))==128);
+```
+
+通常の符号なし整数には `std::popcount` を使います。128 ビットの場合は上位・下位 64 ビットの結果を加算します。符号付き整数を含めて呼び出すときは `popcount(x)` と書きます。
+
 <a id="print-line"></a>
 
 ## 出力関数・マクロ
@@ -1147,6 +1169,9 @@ assert((compress(a)==vl{1,0,1}));
 assert(ceil_div(-5,2)==-2 && floor_div(-5,2)==-3);
 factorial(10); assert(nCr(5,2).val()==10);
 assert(Pow2.size()==61 && Pow2[0]==1LL && Pow2[60]==1152921504606846976LL);
+static_assert(popcount(0)==0 && popcount(13)==3);
+static_assert(popcount(-1LL)==64 && popcount(LL(-1))==128);
+static_assert(popcount((LL(1)<<100)|3)==3 && popcount(__uint128_t(1)<<127)==1);
 graph g={{1},{2},{},{}};
 assert((dijkstra(g,0)==vl{0,1,2,dijkstra_inf}));
 assert((dijkstra(g,vl{0,2})==vl{0,1,0,dijkstra_inf}));

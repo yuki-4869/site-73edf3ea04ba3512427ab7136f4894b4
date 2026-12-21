@@ -2,7 +2,7 @@
   {
     "title": "template.cpp",
     "path": "template.cpp",
-    "description": "共通型・入出力・数学補助・最短距離（dijkstra、初期距離指定のdijkstra_dist）・Pow2。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
+    "description": "共通型・入出力・数学補助・最短距離（dijkstra、初期距離指定のdijkstra_dist）・Pow2。popcount は LL（128ビット）まで対応。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
     "category": "基本テンプレート",
     "categoryId": "template"
   },
@@ -16,14 +16,14 @@
   {
     "title": "複数テストケース用テンプレート",
     "path": "Templates/multiple_test_cases.cpp",
-    "description": "複数テストケース用。solveへ各ケースの処理を追記。dijkstra_distで初期距離を指定可能。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
+    "description": "複数テストケース用。solveへ各ケースの処理を追記。dijkstra_distで初期距離を指定可能。popcount は LL（128ビット）まで対応。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
     "category": "テンプレートの別版",
     "categoryId": "Templates"
   },
   {
     "title": "Codeforces用テンプレート",
     "path": "Templates/codeforces.cpp",
-    "description": "Codeforces用。ACL modintを使用。dijkstra_distで初期距離を指定可能。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
+    "description": "Codeforces用。ACL modintを使用。dijkstra_distで初期距離を指定可能。popcount は LL（128ビット）まで対応。ce、cld、cerr_vl、cerr_vvl、cerr_verでデバッグ出力。",
     "category": "テンプレートの別版",
     "categoryId": "Templates"
   },

@@ -868,6 +868,13 @@
     "categoryId": "Search"
   },
   {
+    "title": "並列二分探索",
+    "path": "Search/parallel_binary_search.cpp",
+    "description": "同じ更新列を共有し、各クエリの条件が初めて成立する時刻を一括で求める",
+    "category": "探索・オフライン処理",
+    "categoryId": "Search"
+  },
+  {
     "title": "二分探索の穴埋めテンプレート",
     "path": "Snippets/binary_search.cpp",
     "description": "ok/ng と check を記入。std::midpoint はC++20",

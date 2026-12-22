@@ -105,6 +105,14 @@
       "segment_tree_beats"
     ]
   },
+  "DataStructureSegment/segtree_beats.cpp": {
+    "name": "SegtreeBeats",
+    "prefix": [
+      "segtree_beats",
+      "SegtreeBeats",
+      "BeatsFail"
+    ]
+  },
   "DataStructureSegment/segment_tree_beats_extra.cpp": {
     "name": "Segment Tree Beats! Extra",
     "prefix": [

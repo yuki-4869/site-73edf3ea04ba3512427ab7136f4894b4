@@ -200,5 +200,6 @@
   "Graph/doubling_dag_prod.cpp": "ddf0f544d6d1d4e0e1167e33264e0476a952a094",
   "Geometry/largest_rectangle.cpp": "f91e764e2f954fc9e0cbc883f70551a7be24b8cd",
   "DiscreteConvexity/knuth_interval_dp.cpp": "b044e42364a87cbd2dcea85c49a00003064479f1",
-  "Search/parallel_binary_search.cpp": "750fc69da88e2c58988c5983b9cfb270d18a3c5b"
+  "Search/parallel_binary_search.cpp": "750fc69da88e2c58988c5983b9cfb270d18a3c5b",
+  "DataStructureSegment/segtree_beats.cpp": "6bf120f44258b156bd2b77da33ff26c8b570262a"
 }

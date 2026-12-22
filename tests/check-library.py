@@ -103,6 +103,10 @@ def basic(path):
 def documented_example(path):
     page=SITE/'content/usage'/Path(path).with_suffix('.md')
     section=page.read_text().split('## 使用例\n',1)[1]
+    if path=='DataStructureSegment/segtree_beats.cpp':
+        examples=re.findall(r'```cpp\n(.*?)\n```',section.split('\n## ',1)[0],re.S)
+        assert len(examples)==3, 'Expected three standalone Beats examples'
+        return '\n'.join('{\n'+code+'\n}' for code in examples)
     return re.search(r'```cpp\n(.*?)\n```',section,re.S)[1]
 
 

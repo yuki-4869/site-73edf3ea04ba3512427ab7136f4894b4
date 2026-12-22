@@ -15,7 +15,7 @@
 | [基本テンプレート](#category-1) | 1 |
 | [テンプレートの別版](#category-2) | 3 |
 | [基礎データ構造](#category-3) | 5 |
-| [区間データ構造](#category-4) | 9 |
+| [区間データ構造](#category-4) | 10 |
 | [高度なデータ構造](#category-5) | 3 |
 | [CHT・離散凸性](#category-6) | 3 |
 | [グラフ](#category-7) | 8 |
@@ -72,6 +72,7 @@
 | [Wavelet Matrix](DataStructureSegment/wavelet_matrix.md) | 静的列。k番目の k は 0-indexed | [コード](../../DataStructureSegment/wavelet_matrix.cpp) |
 | [動的重み付きWavelet Matrix](DataStructureSegment/dynamic_weighted_wavelet_matrix.md) | 変更に使う可能性のあるキーをuniverseに事前登録 | [コード](../../DataStructureSegment/dynamic_weighted_wavelet_matrix.cpp) |
 | [Segment Tree Beats](DataStructureSegment/segment_tree_beats.md) | 区間のchmin/chmax・加算・代入など | [コード](../../DataStructureSegment/segment_tree_beats.cpp) |
+| [汎用 Segment Tree Beats（fail 対応）](DataStructureSegment/segtree_beats.md) | mapping の失敗を許す遅延セグ木、左右探索、3 種類の実装例 | [コード](../../DataStructureSegment/segtree_beats.cpp) |
 | [Segment Tree Beats の拡張](DataStructureSegment/segment_tree_beats_extra.md) | 剰余・除算・平方根・AND/OR、境界検査・一括更新（改訂済み） | [コード](../../DataStructureSegment/segment_tree_beats_extra.cpp) |
 | [ACL segtree の各種ラッパー](DataStructureSegment/segtree_wrappers.md) | 最小／最大／和などの型と演算 | [コード](../../DataStructureSegment/segtree_wrappers.cpp) |
 | [ACL lazy_segtree の各種ラッパー](DataStructureSegment/lazy_segtree_wrappers.md) | 17種類の区間更新・取得、境界検査・全API一覧（改訂済み） | [コード](../../DataStructureSegment/lazy_segtree_wrappers.cpp) |

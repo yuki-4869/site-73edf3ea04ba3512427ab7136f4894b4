@@ -133,6 +133,13 @@
     "categoryId": "DataStructureSegment"
   },
   {
+    "title": "汎用 Segment Tree Beats（fail 対応）",
+    "path": "DataStructureSegment/segtree_beats.cpp",
+    "description": "segtree_beats。ACL 形式で mapping が fail なら子へ伝播。区間 chmin・切り捨て除算と代入・AND/OR と最大 popcount の実装例、償却計算量と左右探索。",
+    "category": "区間データ構造",
+    "categoryId": "DataStructureSegment"
+  },
+  {
     "title": "Segment Tree Beats の拡張",
     "path": "DataStructureSegment/segment_tree_beats_extra.cpp",
     "description": "剰余・除算・平方根・AND/OR、境界検査・一括更新（改訂済み）",

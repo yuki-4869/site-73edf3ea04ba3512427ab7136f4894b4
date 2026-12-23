@@ -1302,6 +1302,13 @@
     "categoryId": "String"
   },
   {
+    "title": "部分列オートマトン",
+    "path": "String/subsequence_automaton.cpp",
+    "description": "部分列の区間判定、異なる非空部分列の辞書順k番目、部分列に現れない最短文字列の復元",
+    "category": "文字列",
+    "categoryId": "String"
+  },
+  {
     "title": "接頭辞と部分区間のLCS",
     "path": "String/prefix_substring_lcs.cpp",
     "description": "片方の文字列の接頭辞ともう片方の部分区間について、最長共通部分列の長さをまとめて求めます。",

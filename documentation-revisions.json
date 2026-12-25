@@ -202,5 +202,6 @@
   "DiscreteConvexity/knuth_interval_dp.cpp": "b044e42364a87cbd2dcea85c49a00003064479f1",
   "Search/parallel_binary_search.cpp": "750fc69da88e2c58988c5983b9cfb270d18a3c5b",
   "DataStructureSegment/segtree_beats.cpp": "6bf120f44258b156bd2b77da33ff26c8b570262a",
-  "String/subsequence_automaton.cpp": "196e0518e163b2f3fe5a8ee8d383393cacafa23f"
+  "String/subsequence_automaton.cpp": "196e0518e163b2f3fe5a8ee8d383393cacafa23f",
+  "Graph/warshall_floyd.cpp": "c940a58960462c80d03e9ab959ba21297cfe479d"
 }

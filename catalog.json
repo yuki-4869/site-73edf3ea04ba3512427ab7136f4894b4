@@ -1260,6 +1260,13 @@
     "categoryId": "Graph"
   },
   {
+    "title": "ワーシャル–フロイド法（辺追加対応）",
+    "path": "Graph/warshall_floyd.cpp",
+    "description": "全点対最短路を求め、辺の追加ごとに距離を更新。負閉路の影響判定と経路復元に対応",
+    "category": "グラフ",
+    "categoryId": "Graph"
+  },
+  {
     "title": "有向最小全域木",
     "path": "Graph/directed_mst.cpp",
     "description": "指定した根から全頂点へ到達できる有向全域木のうち、総費用が最小の木を求めます。",

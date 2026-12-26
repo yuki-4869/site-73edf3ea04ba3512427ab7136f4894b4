@@ -75,6 +75,20 @@ std::pair<Fraction,Fraction> range(Fraction fraction);
 
 **計算量**　$O(K)$ 時間、追加領域 $O(1)$。
 
+## nullopt の扱い
+
+`ancestor(f,d)` は根からの深さ `d` を指定します。`f` の深さを超えると `nullopt` です。`d=0` では根の `1/1` が入ります。負の深さは制約外なので渡せません。
+
+```cpp
+SternBrocot::Fraction f{2,1};
+auto a = SternBrocot::ancestor(f,0);
+if (a) cout << a->first << '/' << a->second << '\n';  // 1/1
+assert(SternBrocot::ancestor(f,1) == f);
+assert(!SternBrocot::ancestor(f,2));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

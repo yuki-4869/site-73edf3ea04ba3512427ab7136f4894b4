@@ -979,6 +979,22 @@ void build_sorted(const vector<ll>& v);
 
 - 期待 O(N log N)。
 
+## nullopt の扱い
+
+`predecessor(x)` と `successor(x)` はそれぞれ `x` 未満と `x` より大きい側から探し、候補がなければ `nullopt` を返します。同じ値も候補に入れるなら `floor_value(x)` と `ceil_value(x)` を使います。負数も入るので、`-1` と見つからない場合を分けて扱います。
+
+```cpp
+SortedImplicitTreap t;
+t.build({-1,3,3});
+auto x = t.predecessor(3);
+if (x) cout << *x << '\n';             // -1 は存在する
+else cout << "None\n";
+assert(!t.successor(3));
+assert(t.ceil_value(3) == 3);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

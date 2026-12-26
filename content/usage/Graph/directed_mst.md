@@ -39,6 +39,22 @@ std::optional<DirectedMSTResult> directed_mst(const Graph& g, int root);
 
 各成分へ入る最小重み辺の候補を併合可能なヒープで管理します。選択辺に閉路ができた場合は縮約し、採用辺を決めた後に縮約を戻して各頂点の親と辺番号を復元します。ヒープでは未反映の重み補正が0なら子への伝播を省きます。
 
+## nullopt の扱い
+
+`directed_mst` は根から到達できない頂点があると `nullopt` を返します。`if (tree)` の中で `tree->cost` と `tree->parent` を使えます。負辺があると総費用 `-1` も有効な答えです。
+
+```cpp
+Graph g(2);
+g[0] = {{1,-1}};
+auto tree = directed_mst(g,0);
+if (tree) cout << tree->cost << '\n';    // -1
+else cout << "Impossible\n";
+assert(tree && tree->parent[1] == 0);
+assert(!directed_mst(g,1));              // 1 から 0 には届かない
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

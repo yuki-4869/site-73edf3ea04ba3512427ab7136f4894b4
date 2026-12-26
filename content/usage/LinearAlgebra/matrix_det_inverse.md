@@ -34,6 +34,21 @@ template<class T> optional<vector<vector<T>>> matrix_inverse(vector<vector<T>> a
 
 ACLの `static_modint` を使った64行以上の行列では、消去中の積を64ビット符号なし整数で貯めてから剰余を取ります。この経路では追加の64ビット作業行列を使います。
 
+## nullopt の扱い
+
+`matrix_inverse` は特異行列なら `nullopt` を返します。0行0列では空の逆行列を返すので、最初の要素を読むときは `inv` と行数の両方を確認します。`(*inv)[i][j]` の括弧は、先に逆行列を取り出すために必要です。
+
+```cpp
+vector<vector<mint>> a = {{1,2},{3,7}};
+auto inv = matrix_inverse(a);
+if (inv && !inv->empty()) cout << (*inv)[0][0].val() << '\n';  // 7
+assert(!matrix_inverse(vector<vector<mint>>{{1,2},{2,4}}));
+auto empty_inv = matrix_inverse(vector<vector<mint>>{});
+assert(empty_inv && empty_inv->empty());
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

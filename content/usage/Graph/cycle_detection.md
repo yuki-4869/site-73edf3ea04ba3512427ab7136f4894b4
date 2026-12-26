@@ -50,6 +50,25 @@ vector<int> vertices,edge_ids;
 有向では各項目を頂点順・行内順に辺として読み取ります。無向では、無向辺は両方向に登録し、自己ループ1本は同じ行に2項目で記します。 隣接リスト版の辺番号は、`u<v` の項目と各自己ループの先頭を頂点順・行内順で読んだ順です。
 `GraphCycle::edge_ids` はこの順番で付けた番号です。
 
+## nullopt の扱い
+
+`directed_cycle` と `undirected_cycle` は、閉路がないときに `nullopt` を返します。閉路があれば `cycle->vertices` で頂点列、`cycle->edge_ids` で辺番号列を読めます。どちらの入力形式でも同じです。
+
+```cpp
+vector<pair<int,int>> edges = {{0,1},{1,2}};
+auto cycle = directed_cycle(3,edges);
+if (!cycle) cout << "No cycle\n";
+edges.emplace_back(2,0);
+auto found = directed_cycle(3,edges);
+if (found) {
+    for (int id : found->edge_ids) cout << id << ' ';
+    cout << '\n';
+}
+assert(!cycle && found && found->edge_ids.size() == 3);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -102,12 +102,19 @@ def basic(path):
 
 def documented_example(path):
     page=SITE/'content/usage'/Path(path).with_suffix('.md')
-    section=page.read_text().split('## 使用例\n',1)[1]
+    text=page.read_text()
+    section=text.split('## 使用例\n',1)[1]
     if path=='DataStructureSegment/segtree_beats.cpp':
         examples=re.findall(r'```cpp\n(.*?)\n```',section.split('\n## ',1)[0],re.S)
         assert len(examples)==3, 'Expected three standalone Beats examples'
         return '\n'.join('{\n'+code+'\n}' for code in examples)
-    return re.search(r'```cpp\n(.*?)\n```',section,re.S)[1]
+    example=re.search(r'```cpp\n(.*?)\n```',section,re.S)[1]
+    if '## nullopt の扱い\n' in text:
+        guide=text.split('## nullopt の扱い\n',1)[1].split('\n## ',1)[0]
+        blocks=re.findall(r'```cpp\n(.*?)\n```',guide,re.S)
+        assert blocks, f'{path}: missing nullopt example'
+        return '\n'.join('{\n'+block+'\n}' for block in [*blocks,example])
+    return example
 
 
 def policy(path):

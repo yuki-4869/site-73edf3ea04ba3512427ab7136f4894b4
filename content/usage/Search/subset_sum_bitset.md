@@ -45,6 +45,21 @@ optional<vl> restore(ll target) const;
 
 復元する添字が $K$ 個なら時間・返り値を含む追加領域は $O(K)$ です。和0と到達不可の場合は時間・追加領域ともに $O(1)$ です。
 
+## nullopt の扱い
+
+`restore(target)` は和を作れないときに `nullopt` を返します。和 `0` は何も選ばずに作れるため、空の添字列が入ります。`if (ids)` で解の存在を、`ids->empty()` で選んだ項が0個かどうかを調べます。
+
+```cpp
+SubsetSumBitset dp(vl{3,5},8);
+auto ids = dp.restore(0);
+if (ids) cout << ids->size() << '\n';  // 0 個で作れる
+else cout << -1 << '\n';
+assert(ids && ids->empty());
+assert(!dp.restore(4));                // 4 は作れない
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

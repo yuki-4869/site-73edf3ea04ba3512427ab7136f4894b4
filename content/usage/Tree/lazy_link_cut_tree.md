@@ -150,6 +150,23 @@ setは、それまでの遅延更新を反映したうえで指定頂点だけ�
 隣接リストは無向の森で、辺を両方向に登録します。 `graph` と `Graph` の両方を渡せます。 `Graph` の辺重みは集計には使いません。
 入力の全辺を登録する時間は償却 $O(N+M\log N)$、保持領域は $O(N)$ です。
 
+## nullopt の扱い
+
+`LCTAssignMin` では `optional<ll>` を更新の指定に使います。`lct_lazy::no_assign()` が返す `nullopt` は「代入しない」という意味です。`optional<ll>{0}` を渡すと実際に `0` が代入されます。`get` と `prod` の返り値は `ll` なのでそのまま読めます。
+
+```cpp
+LCTAssignMin tree(vl{5,8});
+tree.link(0,1);
+auto tag = lct_lazy::no_assign();
+tree.apply(0,1,tag);
+assert(!tag && tree.prod(0,1) == 5);  // 変更なし
+tag = 0;
+tree.apply(0,1,tag);
+assert(tag && *tag == 0 && tree.prod(0,1) == 0);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

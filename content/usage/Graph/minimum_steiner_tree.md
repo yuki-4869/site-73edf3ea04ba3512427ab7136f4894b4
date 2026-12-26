@@ -50,6 +50,21 @@ std::optional<SteinerTreeResult> minimum_steiner_tree(
 
 指定頂点を1つ固定し、残りだけを部分集合DPの添字に使います。最後は固定した頂点に到達した最小コストを返します。
 
+## nullopt の扱い
+
+`minimum_steiner_tree` は指定頂点を結べない場合、または最小重みが `LLONG_MAX` 以上の場合に `nullopt` を返します。指定頂点が1個なら重み `0`、採用辺なしで成功します。辺の有無だけでは成否を判定できません。
+
+```cpp
+auto tree = minimum_steiner_tree(3,{{0,1,4}},{0,1});
+if (tree) cout << tree->weight << '\n';  // 4
+else cout << "Impossible\n";
+assert(!minimum_steiner_tree(3,{{0,1,4}},{0,2}));
+auto single = minimum_steiner_tree(3,{{0,1,4}},{2});
+assert(single && single->weight == 0 && single->edge_ids.empty());
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

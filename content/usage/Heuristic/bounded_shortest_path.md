@@ -57,6 +57,24 @@ std::optional<std::vector<int>> path(int target) const;
 
 **計算量**　経路長を $L$ として $O(L)$
 
+## nullopt の扱い
+
+`zero_one_bfs` と `dial_shortest_paths` の結果で、`path(t)` は未到達なら `nullopt` です。始点には頂点1個の経路が入ります。`parent[t]` はいずれも `-1` になるので、経路の有無で区別します。
+
+```cpp
+vector<vector<pair<int,int>>> g(3);
+g[0] = {{1,0}};
+array<int,1> starts{0};
+auto result = ahc::zero_one_bfs(g,starts);
+auto route = result.path(1);
+if (route) cout << route->size()-1 << '\n';  // 辺数 1、距離 0
+auto start = result.path(0);
+assert(start && start->size() == 1);
+assert(!result.path(2));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

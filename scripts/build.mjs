@@ -190,13 +190,14 @@ function layout({title,description="",id="",content,current=null,home=false,main
 const searchIndex=[];
 const manifest=[];
 const documentRecords=[];
+const optionalReference = (await fs.readFile("content/partials/optional.md","utf8")).trim();
 for(const entry of entries) {
   const isData=entry.path.endsWith(".txt");
   const snippet=snippetFor(entry);
   let raw;
   try {raw=await fs.readFile(path.join(ROOT,"content",docPathFor(entry.path)),"utf8");}
   catch (error) {if(entry.path.endsWith(".md")||error.code!=="ENOENT")throw error;raw="# "+entry.title+"\n\nこのライブラリの実装を参照できます。\n\n## 使い方\n\nページ末尾の実装でコードを確認してください。API・制約・計算量の説明は追記予定です。\n";}
-  raw=prepareDocument(raw);
+  raw=prepareDocument(raw).replace(/^<!-- optional-reference -->$/m, () => optionalReference);
   const rendered=renderMarkdown(raw,"docs/"+docPathFor(entry.path));
   const source=codeBuffers.get(entry.path);
   const text=source?.toString("utf8");

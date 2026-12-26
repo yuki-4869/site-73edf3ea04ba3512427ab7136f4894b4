@@ -255,6 +255,21 @@ int size() const;
 
 64ビット以下の整数型で最大値と最小値の差が $2N$ 未満なら、値の差を添字にした表で座標圧縮します。この場合の構築は $O(NB)$ です。幅が広い整数列は値と元の添字を一度ソートし、順位を割り当てます。
 
+## nullopt の扱い
+
+`prev_value(l,r,x)` は `x` 未満の最大値、`next_value(l,r,x)` は `x` 以上の最小値を探します。左右の候補は片方だけ存在することがあります。各戻り値を別々に確認します。
+
+```cpp
+WaveletMatrix<ll> w(vl{0,3,7});
+auto left = w.prev_value(0,3,0);
+auto right = w.next_value(0,3,0);
+if (!left) cout << "None\n";
+if (right) cout << *right << '\n';    // 0 も候補に入る
+assert(!left && right && *right == 0);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

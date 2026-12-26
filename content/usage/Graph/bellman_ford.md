@@ -62,6 +62,26 @@ optional<vl> path(ll vertex) const;
 
 頂点列の連続する2頂点間に多重辺があるときは、その向きの最小重みの辺を選ぶと最短距離になります。返す頂点数を $K$ として時間と返り値を含む追加領域は $O(K)$、`nullopt` の場合はどちらも $O(1)$ です。
 
+## nullopt の扱い
+
+`distance(v)` と `path(v)` は、未到達でも負閉路の影響で下限がない場合でも `nullopt` になります。空の理由は `state(v)` で判定します。有限距離に `-1` があり得るため、`value_or(-1)` でまとめると区別できません。
+
+```cpp
+Graph g(4);
+g[0] = {{1,-1},{2,0}};
+g[2] = {{2,-1}};
+BellmanFord bf(g,0);
+for (int v : {1,2,3}) {
+    auto d = bf.distance(v);
+    if (d) cout << *d << '\n';       // 頂点 1 は -1
+    else if (bf.state(v) == BellmanFord::State::unreachable) cout << "INF\n";
+    else cout << "-INF\n";
+}
+assert(bf.path(1) && !bf.path(2) && !bf.path(3));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

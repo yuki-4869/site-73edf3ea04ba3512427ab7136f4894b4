@@ -91,6 +91,23 @@ std::optional<std::string> path(Cell target) const;
 
 **計算量**　距離を $D$ として $O(D)$
 
+## nullopt の扱い
+
+`path` で始点を指定すると、移動が不要なので長さ0の文字列が入ります。到達不能なら `nullopt` です。`value_or("")` を使うとどちらも空文字列になるため、区別したいときは先に `if (moves)` で調べます。
+
+```cpp
+ahc::GridBfs bfs(1,3);
+array<ahc::GridBfs::Cell,1> starts{{{0,0}}};
+bfs.run_board(vector<string>{".#."},starts);
+auto moves = bfs.path({0,0});
+if (moves) cout << moves->size() << '\n';   // 0
+else cout << -1 << '\n';
+assert(moves && moves->empty());
+assert(!bfs.path({0,2}));                    // 壁の向こう
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -29,6 +29,20 @@ std::optional<std::pair<ll,int>> rm.mode(int l, int r) const;
 
 出現位置の構築では、値域の幅が配列長以下なら度数表を使います。広い値域では値と位置を組にして並べ、各要素の座標圧縮と出現順を同時に求めます。
 
+## nullopt の扱い
+
+`mode(l,r)` は空区間だけで `nullopt` を返します。値があれば `ans->first` が最頻値、`ans->second` が出現回数です。最頻値が `0` でも両方を取得できます。
+
+```cpp
+StaticRangeMode rm({0,4,0});
+auto ans = rm.mode(0,3);
+if (ans) cout << ans->first << ' ' << ans->second << '\n';  // 0 2
+else cout << "Empty\n";
+assert(!rm.mode(1,1));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

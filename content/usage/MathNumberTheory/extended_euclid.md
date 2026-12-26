@@ -68,7 +68,7 @@ a*x+b*y=cの解がなければnullopt。存在すればDiophantine{x,y,dx,dy,g}�
 optional<Congruence> congruence(ll a,ll b,ll mod);
 ```
 
-a*x≡b (mod mod)の解がなければnullopt。存在すればCongruence{x,m}を返し、全解はxをmで割った剰余として表します。
+a*x≡b (mod mod)の解がなければnullopt。存在すれば `Congruence` の `x` と `mod` に解の代表と周期が入ります。全解は整数 `t` に対する `x + mod * t` です。
 
 **計算量**
 
@@ -85,6 +85,21 @@ optional<ll> divide_mod(ll a,ll b,ll mod);
 **計算量**
 
 - O(log mod)。
+
+## nullopt の扱い
+
+`inverse` と `divide_mod` は必要な逆元がなければ、`solve` と `congruence` は解がなければ `nullopt` です。例えば法6で2の逆元は存在しませんが、合同式 `2x ≡ 4 (mod 6)` には解があります。合同式の解を求めたい場合は `congruence` を選びます。
+
+```cpp
+auto inv = ext_euclid::inverse(2,6);
+cout << inv.value_or(-1) << '\n';      // -1
+assert(!ext_euclid::divide_mod(4,2,6));
+auto sol = ext_euclid::congruence(2,4,6);
+if (sol) cout << sol->x << ' ' << sol->mod << '\n';  // 2 3
+assert(!ext_euclid::solve(6,9,1));
+```
+
+<!-- optional-reference -->
 
 ## 使用例
 

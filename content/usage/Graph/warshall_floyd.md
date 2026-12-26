@@ -86,6 +86,26 @@ optional<vl> path(ll s,ll t) const;
 
 **計算量**　返す頂点数を $K$ として、時間・返り値を含む領域ともに $O(K)$。`nullopt` の場合はともに $O(1)$。
 
+## nullopt の扱い
+
+`distance(s,t)` と `path(s,t)` は、未到達または負閉路の影響で距離に下限がないときに `nullopt` を返します。`state(s,t)` でその頂点対の状態を確認します。別の場所に負閉路があっても、距離が有限の組はあります。
+
+```cpp
+Graph g(3);
+g[0] = {{1,2}};
+g[1] = {{1,-1}};
+WarshallFloyd fw(g);
+for (int t : {0,1,2}) {
+    auto d = fw.distance(0,t);
+    if (d) cout << *d << '\n';        // 0 から 0 への距離は 0
+    else if (fw.state(0,t) == WarshallFloyd::State::unreachable) cout << "INF\n";
+    else cout << "-INF\n";
+}
+assert(fw.path(0,0) && !fw.path(0,1) && !fw.path(0,2));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -254,6 +254,25 @@ void swap(RangeSet& other) noexcept;
 
 - `O(1)`。
 
+## nullopt の扱い
+
+`covering_interval(x)` と `covering_interval(l,r)` は、条件を満たす保持区間があれば両端の組を返します。`if (seg)` の中で `seg->first` と `seg->second` を読むか、`*seg` を2変数に分けます。空区間 `[l,l)` には値 `{l,l}` が入ります。
+
+```cpp
+RangeSet<ll> rs;
+rs.insert(2,5);
+auto seg = rs.covering_interval(4);
+if (seg) {
+    auto [l,r] = *seg;
+    cout << l << ' ' << r << '\n';   // 2 5
+}
+assert(!rs.covering_interval(5));     // 右端は含まない
+assert(!rs.covering_interval(3,6));
+assert(rs.covering_interval(6,6).has_value());
+```
+
+<!-- optional-reference -->
+
 <a id="example"></a>
 
 ## 使用例

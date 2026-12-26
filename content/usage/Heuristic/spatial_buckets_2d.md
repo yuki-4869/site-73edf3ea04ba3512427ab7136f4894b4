@@ -60,6 +60,23 @@ $[x_0,x_1)\times[y_0,y_1)$ 内の点のIDを任意順で返します。空の箱
 
 所属バケットを各点に保存するため、同じバケット内の移動は座標の更新だけで済みます。登録済みバケットを走査するときは、箱と重なるバケットの点だけ座標を確認します。
 
+## nullopt の扱い
+
+範囲内の ID に対して、`get(id)` は未登録なら `nullopt`、登録済みなら座標の組を返します。原点 `(0,0)` や負の座標も有効です。`*point` を構造化束縛で分けると、両方の座標をまとめて取得できます。
+
+```cpp
+ahc::SpatialBuckets2D points(10,8);
+assert(!points.get(4));
+points.set(4,0,0);
+auto point = points.get(4);
+if (point) {
+    auto [x,y] = *point;
+    cout << x << ' ' << y << '\n';   // 0 0
+}
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

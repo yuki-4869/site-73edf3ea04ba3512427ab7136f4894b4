@@ -19,6 +19,25 @@
 
 入次数が0の頂点を取り出し、その頂点から出る辺を除くKahn法です。全頂点を取り出せればDAGです。辞書順最小の場合は、現在選べる中で最小番号の頂点を優先度付きキューから取り出します。どちらも返り値を含め追加領域 $O(N)$。強連結成分と縮約したDAGが必要な場合は [強連結成分分解・縮約DAG](scc_condensation.md) を使えます。
 
+## nullopt の扱い
+
+`topological_sort` は閉路がある場合に `nullopt` を返します。頂点が0個のときは空の順序を持つので `if (order)` は真になります。`*order` をそのまま範囲 `for` で走査できます。
+
+```cpp
+graph g = {{1},{2},{}};
+auto order = topological_sort(g,true);
+if (!order) cout << -1 << '\n';
+else {
+    for (ll v : *order) cout << v << ' ';
+    cout << '\n';
+}
+auto empty_order = topological_sort(graph{});
+assert(empty_order && empty_order->empty());
+assert(!topological_sort(graph{{1},{0}}));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

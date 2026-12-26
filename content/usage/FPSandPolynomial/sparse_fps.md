@@ -48,6 +48,21 @@ ACLの `static_modint` では、逆数・対数・指数の漸化式で剰余の
 
 定数と $x^d$ の二項からなる入力の逆数・対数、単項 $cx^d$ の指数級数では、$d$ の倍数の次数だけを計算します。長さ $n$ の出力を初期化した後の係数更新は $O(n/d)$ 回です。単項式の累乗・平方根では、最低次の係数だけを計算します。
 
+## nullopt の扱い
+
+`sparse_fps_sqrt` は指定精度で平方根が存在しないと `nullopt` を返します。例えば `mint` で `x` の平方根は`x^4` を法として存在しません。零多項式には全係数が `0` の平方根があります。
+
+```cpp
+using Terms = vector<pair<int,mint>>;
+auto g = sparse_fps_sqrt(Terms{{2,1}},4);
+if (g) cout << (*g)[1].val() << '\n';  // x^2 の平方根の一次係数
+assert(!sparse_fps_sqrt(Terms{{1,1}},4));
+auto z = sparse_fps_sqrt(Terms{},4);
+assert(z && z->size() == 4 && (*z)[0] == 0);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

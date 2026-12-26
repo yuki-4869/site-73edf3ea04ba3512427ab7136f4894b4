@@ -45,6 +45,22 @@ T st.component_sum(int v);
 
 森から初期化する際は、各頂点で部分木が最大の子への辺を優先し、各優先路を平衡な補助木として構築します。
 
+## nullopt の扱い
+
+`subtree_sum(root,v)` は `root` と `v` が異なる木にあると `nullopt` を返します。連結していて部分木の和が `0` なら値が入ります。辺の追加や削除の後は、改めて問い合わせます。
+
+```cpp
+DynamicTreeSubtreeSum<> st(vl{5,0});
+assert(!st.subtree_sum(0,1));
+st.link(0,1);
+auto sum = st.subtree_sum(0,1);
+if (sum) cout << *sum << '\n';       // 0
+else cout << "Disconnected\n";
+assert(sum && *sum == 0);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -53,6 +53,25 @@ std::optional<T> uf.diff(int u, int v);
 
 異なる成分を併合するとき、引数の頂点がその成分の代表であれば相対値は単位元です。その側の積や逆元を省きます。どちらの頂点も代表なら、向きを決める前の相対値はそのまま `w` です。
 
+## nullopt の扱い
+
+`merge` が空なら制約が矛盾しています。成功時は代表番号が `0` でも `if (root)` に入ります。`diff` が空なら2頂点はまだ別成分です。加法群で差が `0` の場合と区別できます。
+
+```cpp
+auto add = [](ll a,ll b){ return a+b; };
+auto zero = [](){ return 0LL; };
+auto neg = [](ll a){ return -a; };
+GroupUnionFind<ll,add,zero,neg> uf(3);
+auto root = uf.merge(0,1,0);
+if (root) cout << *root << '\n';
+auto d = uf.diff(0,1);
+assert(d && *d == 0);
+assert(!uf.diff(0,2));              // 別成分
+assert(!uf.merge(0,1,5));           // 差が 0 と確定済み
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -62,6 +62,23 @@ optional<vector<T>> kth(LL k) const;
 
 次の値ごとの順列は辞書順で連続するので、`rank` は実際の値より小さい値で始まる順列の個数を足します。`kth` は値の小さい順に個数を順位から引き、順位が含まれるまとまりの値を選びます。どちらも選んだ値の出現回数を1減らし、次の位置へ進みます。
 
+## nullopt の扱い
+
+`rank` は元の多重集合と一致しない列に、`kth` は範囲外の順位に `nullopt` を返します。順位は `0` 始まりで、最初の順列にも値が入っています。`rank` の結果を `kth` に渡すときは先に存在を確認します。
+
+```cpp
+MultisetPermutation<char> perm({'a','a','b'});
+auto pos = perm.rank({'a','a','b'});
+if (pos) {
+    auto order = perm.kth(*pos);
+    if (order) cout << string(order->begin(),order->end()) << '\n';  // aab
+}
+assert(pos && *pos == 0);
+assert(!perm.rank({'a','b','b'}) && !perm.kth(3));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 `aab` から作れる順列は `aab`, `aba`, `baa` の順です。問題が辞書順で前から $K$ 番目を尋ねる場合は `kth(K-1)` を呼びます。

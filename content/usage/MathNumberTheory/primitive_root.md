@@ -24,6 +24,21 @@ std::optional<std::uint64_t> primitive_root_prime(std::uint64_t prime);
 
 $p-1$ の各相異なる素因数 $q$ に対し、$g^{(p-1)/q}\not\equiv1\pmod p$ となる最小の候補 $g$ を探します。Pollard Rhoによる素因数分解の実行時間は乱数に依存します。
 
+## nullopt の扱い
+
+`primitive_root_prime` は素数以外で `nullopt` を返します。戻り値の中身は符号なしの `uint64_t` です。`value_or(-1)` だと `-1` が符号なしの最大値に変換されるので、`-1` を出力するときは分岐します。原始根は正なので、`0` を代替値にするなら `value_or(0)` が使えます。
+
+```cpp
+for (uint64_t n : {17,15}) {
+    auto g = primitive_root_prime(n);
+    if (g) cout << *g << '\n';     // 17 なら 3
+    else cout << -1 << '\n';       // 15 なら -1
+}
+assert(primitive_root_prime(15).value_or(0) == 0);
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

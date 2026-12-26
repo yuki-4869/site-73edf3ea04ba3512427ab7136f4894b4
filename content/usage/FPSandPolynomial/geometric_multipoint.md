@@ -44,6 +44,20 @@ std::optional<FPS> geometric_polynomial_interpolation(
 
 補間点が重複すれば `nullopt` です。公比 $1$ または $-1$ は点数から重複を判定でき、一般の公比は最初に $1$ に戻った時点で判定できます。
 
+## nullopt の扱い
+
+`geometric_polynomial_interpolation` は補間点が重複すると `nullopt` を返します。入力が空なら空の係数列が入ります。係数を読むときは、補間の成否と配列の長さを順に確認します。
+
+```cpp
+auto f = geometric_polynomial_interpolation(vmi{4,9},1,2);
+if (f && !f->empty()) cout << (*f)[0].val() << '\n';
+assert(!geometric_polynomial_interpolation(vmi{4,9},1,1));  // 点 1 が重複
+auto empty_result = geometric_polynomial_interpolation(vmi{},1,2);
+assert(empty_result && empty_result->empty());
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -449,6 +449,21 @@ optional<Key> lower_bound_by_sum(int l, int r, Val k) const;
 
 - 期待O(log sigma log N)。
 
+## nullopt の扱い
+
+`prev_key` は指定値未満、`next_key` は指定値以上の候補がないときに空になります。`min_key` と `max_key` は空区間なら空です。重みが非負のとき、`lower_bound_by_sum` は目標が正で、区間の重みの総和以下ならキーを返します。キー `0` も有効です。
+
+```cpp
+DynamicWeightedWaveletMatrix<ll,ll> w(vl{0,3},vl{2,5},vl{0,3});
+auto key = w.lower_bound_by_sum(0,2,2);
+if (key) cout << *key << '\n';       // 0
+assert(!w.lower_bound_by_sum(0,2,8));  // 総和は 7
+assert(!w.prev_key(0,2,0));
+assert(!w.max_key(1,1));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

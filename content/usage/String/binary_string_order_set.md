@@ -539,6 +539,21 @@ bool can_pass(int id, int M) const;
 
 - O(K)。
 
+## nullopt の扱い
+
+`lower_bound_key` と `next_key` は指定文字列以上、`upper_bound_key` は指定文字列より大きいキーを探します。`prev_key` は指定文字列未満を探し、いずれも候補がなければ `nullopt` です。`min_key` と `max_key` も空集合では `nullopt` です。
+
+```cpp
+StringWaveletMatrix w(vector<string>{"001","101"});
+auto key = w.next_key("101");
+if (key) cout << *key << '\n';                      // 101
+auto larger = w.upper_bound_key("101");
+cout << larger.value_or("None") << '\n';            // None
+assert(!larger && !w.prev_key("001"));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 必要な定義を用意して、次の処理を `main` 内で実行します。`assert` で結果を確認しています。

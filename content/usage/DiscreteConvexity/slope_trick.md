@@ -76,7 +76,7 @@ pair<optional<LL>, optional<LL>> argmin() const;
 両方が `nullopt` なら定数関数で、全ての位置が最適です。区間が空になることはありません。
 
 有限端点は必ず整数ですが、その間の実数も全て最適です。整数状態のDPでも同じ端点を使えます。
-`optional` の値は、存在を確認してから `*l` などで取得してください。
+端点ごとの判定例は [nullopt の扱い](#nullopt-の扱い) にあります。
 
 **計算量**：O(1)。
 
@@ -212,6 +212,23 @@ otherを残したいときは、先にコピーしてからそのコピーを渡
 結合中も全体でO(N+M)領域です。自己結合では内部でコピーを作ります。
 
 折れ点を移し替えるときは、移動元のヒープの根を新しい値に置換し、下向きの調整1回で順序を回復します。
+
+## nullopt の扱い
+
+`argmin()` の返り値は `pair<optional<LL>,optional<LL>>` です。左右を個別に判定します。左が空なら下限なし、右が空なら上限なしです。両方が空なら全ての位置で最小値を取ります。
+
+```cpp
+SlopeTrick st;
+st.add_a_minus_x(3);                 // max(3-x,0)
+auto [l,r] = st.argmin();            // 最小化するのは x >= 3
+if (l) cout << *l << ' ';
+else cout << "-INF ";
+if (r) cout << *r << '\n';
+else cout << "+INF\n";
+assert(l && *l == 3 && !r);
+```
+
+<!-- optional-reference -->
 
 ## 使用例
 

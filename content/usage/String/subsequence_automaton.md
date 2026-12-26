@@ -87,6 +87,21 @@ string shortest_absent() const;
 
 **計算量**　答えの長さを $L$ として時間 $O(L)$、返り値を含む領域 $O(L)$。
 
+## nullopt の扱い
+
+`kth_subsequence(k)` は異なる非空部分列を `0` 始まりで数え、順位が範囲外なら `nullopt` です。`"aba"` の場合は `a, aa, ab, aba, b, ba` の6通りです。答えが小文字だけなら `"None"` を代替の出力に使えます。
+
+```cpp
+SubsequenceAutomaton a("aba","ab");
+auto s = a.kth_subsequence(0);
+if (s) cout << *s << '\n';                          // a
+auto missing = a.kth_subsequence(6);
+cout << missing.value_or("None") << '\n';           // None
+assert(!missing && !a.kth_subsequence(-1));
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

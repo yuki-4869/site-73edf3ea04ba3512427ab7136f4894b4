@@ -58,6 +58,12 @@ for (const entry of index) {
   markdown.parse(original);
   const dom = new JSDOM(await fs.readFile(path.join(dist,entry.url),"utf8"));
   const doc = dom.window.document;
+  if (original.includes("## nullopt の扱い\n")) {
+    const refs=doc.querySelectorAll("#documentation details.optional-reference");
+    assert.equal(refs.length,1,`${entry.path}: missing or duplicate optional reference`);
+    assert(refs[0].querySelector("table") && refs[0].textContent.includes("x.value_or(d)"),entry.path);
+    assert([...doc.querySelectorAll(".toc a")].some(a=>a.textContent==="nullopt の扱い"),entry.path);
+  }
   const trigger=doc.querySelector("#documentation .snippet-trigger");
   const actualSnippet=actualSnippets.get(entry.path);
   if(actualSnippet) {

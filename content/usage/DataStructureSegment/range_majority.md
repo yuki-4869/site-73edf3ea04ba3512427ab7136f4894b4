@@ -40,6 +40,22 @@ std::optional<ll> rm.majority(int l, int r) const;
 
 構築では同じ値の添字が必ず昇順に届きます。その値のTreapの右端に新しい添字を結合できるので、構築中の分割を省きます。
 
+## nullopt の扱い
+
+`majority(l,r)` は過半数を占める値がないときに `nullopt` を返します。`if (x)` は値の有無を調べるので、過半数の値が `0` でも真です。この例では値がすべて非負なので、答えがないときの出力に `-1` を使えます。
+
+```cpp
+RangeMajority rm({0,1,0,2});
+auto x = rm.majority(0,3);
+if (x) cout << *x << '\n';           // 0
+else cout << -1 << '\n';
+auto y = rm.majority(0,4);           // 0 はちょうど半数
+assert(y == nullopt);
+cout << y.value_or(-1) << '\n';      // -1
+```
+
+<!-- optional-reference -->
+
 ## 使用例
 
 ```cpp

@@ -177,7 +177,7 @@
   {
     "title": "Implicit Treap",
     "path": "DataStructureAdvanced/implicit_treap.cpp",
-    "description": "位置をキーにした列の操作",
+    "description": "挿入・削除・区間加算・反転・区間和を扱う動的な数列。線形構築、双方向イテレータ、添字代入、splice による区間移動に対応。",
     "category": "高度なデータ構造",
     "categoryId": "DataStructureAdvanced"
   },
@@ -185,6 +185,13 @@
     "title": "Sorted Implicit Treap",
     "path": "DataStructureAdvanced/sorted_implicit_treap.cpp",
     "description": "昇順列の管理と集計",
+    "category": "高度なデータ構造",
+    "categoryId": "DataStructureAdvanced"
+  },
+  {
+    "title": "SortedSet",
+    "path": "DataStructureAdvanced/sorted_set.cpp",
+    "description": "重複を許さない順序付き集合。B+ 木で任意の比較順の順位・k 番目の値を求め、挿入・削除・併合に対応。",
     "category": "高度なデータ構造",
     "categoryId": "DataStructureAdvanced"
   },

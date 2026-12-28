@@ -910,6 +910,13 @@
     "categoryId": "Snippets"
   },
   {
+    "title": "線分の交差判定・交点（整数座標）",
+    "path": "Geometry/segment_intersection.cpp",
+    "description": "2線分の交差・接触・重なりを区別し、交点の有理数座標や共通部分の両端を取得",
+    "category": "幾何",
+    "categoryId": "Geometry"
+  },
+  {
     "title": "凸包（整数座標）",
     "path": "Geometry/convex_hull.cpp",
     "description": "整数点集合の凸包を反時計回りに構築、境界上の点の保持を選択、128 bit外積",

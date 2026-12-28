@@ -204,5 +204,6 @@
   "DataStructureSegment/segtree_beats.cpp": "6bf120f44258b156bd2b77da33ff26c8b570262a",
   "String/subsequence_automaton.cpp": "196e0518e163b2f3fe5a8ee8d383393cacafa23f",
   "Graph/warshall_floyd.cpp": "c940a58960462c80d03e9ab959ba21297cfe479d",
-  "DataStructureAdvanced/sorted_set.cpp": "d6e6e206f6668d1c166149165906f7510176f478"
+  "DataStructureAdvanced/sorted_set.cpp": "d6e6e206f6668d1c166149165906f7510176f478",
+  "Geometry/segment_intersection.cpp": "6c1f4b737d8f5bbc90f15b68d06e99ab2b1b5529"
 }

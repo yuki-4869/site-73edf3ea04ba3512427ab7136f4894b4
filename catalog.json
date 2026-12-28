@@ -665,6 +665,13 @@
     "categoryId": "LinearAlgebra"
   },
   {
+    "title": "パーマネント（二部完全マッチングの数え上げ）",
+    "path": "LinearAlgebra/matrix_permanent.cpp",
+    "description": "正方行列の各行・各列から1個ずつ選ぶ積の総和を、Ryserの公式とグレイコードで計算",
+    "category": "線形代数",
+    "categoryId": "LinearAlgebra"
+  },
+  {
     "title": "XOR畳み込み（FWHT）",
     "path": "FPSandPolynomial/xor_convolution.cpp",
     "description": "mod版の逆変換は gcd(N,mod)=1 が必要",

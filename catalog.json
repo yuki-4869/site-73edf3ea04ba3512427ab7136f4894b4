@@ -476,6 +476,13 @@
     "categoryId": "Tree"
   },
   {
+    "title": "木上のMo法（頂点・辺のパスクエリ）",
+    "path": "Tree/tree_mo.cpp",
+    "description": "TreeMoで静的な木のパスクエリを一括処理。向きを保ち、頂点や辺を両端から追加・削除",
+    "category": "木",
+    "categoryId": "Tree"
+  },
+  {
     "title": "根付き部分木の同型分類",
     "path": "Tree/rooted_subtree_isomorphism.cpp",
     "description": "子の順序を区別せず、各頂点の根付き部分木を決定的に分類",

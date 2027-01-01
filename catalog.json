@@ -889,6 +889,13 @@
     "categoryId": "Search"
   },
   {
+    "title": "部分集合和（半分全列挙・個数指定・復元）",
+    "path": "Search/subset_sum_mitm.cpp",
+    "description": "SubsetSumMITMで負数を含む列からちょうどK個または任意個を選び、範囲内の通り数や予算以下の最大和と添字を求める",
+    "category": "探索・オフライン処理",
+    "categoryId": "Search"
+  },
+  {
     "title": "Mo法",
     "path": "Search/mo.cpp",
     "description": "オフライン区間クエリ。add/remove/output を指定",
